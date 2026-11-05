@@ -6,7 +6,7 @@ A command line student records system written in Java for our CS4013 Object Orie
 
 | Name | Student ID | GitHub | Main areas |
 |---|---|---|---|
-|Patrick Rymarczyk|25458876 |PatrickRymTECH |Group organistaion/ Work delegation/ Project structure and reporting|
+|Patrick Rymarczyk|25458876 |PatrickRymTECH |Group organistaion/ Work delegation/ Project structure and reporting/ Github repo management/|
 |Sharwin Vishal Shah| | | |
 |Jo Eu Lim| |joEuLim | |
 |Glade Sarash | |forest-glade | |
