@@ -1,6 +1,6 @@
 # How to run the application
 
-(Part of the deliverables: a short help file. Update this as features are added.)
+Since the initial file conflift I created this to make it easier for team members to load the repo into their IDE, preferably intelliJ, Conflicts also are common as we are all using a different operating system, a mix of windows mac and linux.
 
 ## Requirements
 - Java JDK 17 or newer (`java -version` and `javac -version` should both work)
