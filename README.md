@@ -1,21 +1,16 @@
 # UL Student Records System
 
-CS4013 Software Development Project (AY 2026/27), University of Limerick.
-A command line student records system in Java: it stores module results in CSV
-files, calculates QCA, generates transcripts and identifies progression status.
+A command line student records system written in Java for our CS4013 Object Oriented Programming Module. It stores module results in CSV files, calculates semester and overall QCA, generates student transcripts and identifies students who don't meet the minimum standard for progression, using object-oriented design principles throughout.
 
 ## Team
 
 | Name | Student ID | GitHub | Main areas |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
-| | | | |
+|Patrick Rymarczyk|25458876 |PatrickRymTECH |Group organistaion/ Work delegation/ Project structure and reporting|
+|Sharwin Vishal Shah| | | |
+|Jo Eu Lim| |joEuLim | |
+|Glade Sarash | |forest-glade | |
 
-Groups are limited to **4** people. Everyone must write a substantial share of the
-**implementation code**. Documentation, testing or project management alone does
-not count.
 
 ## Quick start
 
@@ -27,9 +22,6 @@ You need a JDK (17 or newer) on your PATH.
 | Run | `./scripts/run.sh` | `scripts\run.bat` |
 | Test | `./scripts/test.sh` | `scripts\test.bat` |
 | Javadoc | `./scripts/javadoc.sh` | `scripts\javadoc.bat` |
-
-The Windows `.bat` scripts have not been tested yet. If one breaks, fix it and
-commit the fix.
 
 ## Project layout
 
