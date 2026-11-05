@@ -1,8 +1,5 @@
 # Design notes
-
-Analysis and OO design is worth 20 marks, and the interview asks you to justify
-decisions. Use this page to record the thinking, not just the result. These are
-prompts for the team to answer, not answers.
+Work to be done this is just a template for now and is subject to change 
 
 ## 1. Requirements and actors
 - Who uses the system (students, faculty, departments)? What can each do?
