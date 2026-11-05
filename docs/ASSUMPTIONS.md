@@ -1,10 +1,6 @@
 # Assumptions and rules used
 
-The brief says to implement a representative subset of the rules and to document the
-assumptions clearly. The authoritative source is the UL Handbook of Academic Regulations
-and Procedures for AY 2026/27 (chapters 2 and 3). **Check every row below against it.**
-
-## Values found while setting up this repo (verify before relying on them)
+## Values found while setting up this repo 
 
 | Item | Value | Where it came from | Verified against AY26/27 handbook? |
 |---|---|---|---|
