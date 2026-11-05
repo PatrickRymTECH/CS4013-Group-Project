@@ -1,30 +1,24 @@
-### IntelliJ IDEA ###
+# Build output
 out/
-!**/src/main/**/out/
-!**/src/test/**/out/
-.kotlin
+*.class
+*.jar
 
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
+# Generated Javadoc is rebuilt by scripts/javadoc.sh. Remove this line if you
+# want to commit the generated HTML as your submitted Javadoc.
+docs/javadoc/
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-
-### VS Code ###
+# IDEs
+.idea/
+*.iml
 .vscode/
+.settings/
+.classpath
+.project
+nbproject/
 
-### Mac OS ###
+# OS files
 .DS_Store
+Thumbs.db
+
+# Never commit personal data or secrets
+*.env
