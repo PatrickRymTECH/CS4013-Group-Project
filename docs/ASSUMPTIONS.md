@@ -14,8 +14,10 @@ Notes:
   near classification boundaries. Decide which you implement.
 - The percentage bands for each grade differ between sources, so none are used here.
 
+
+
 ## Our assumptions
-Add one row per assumption you make while implementing.
+
 
 | # | Assumption | Why | Who decided |
 |---|---|---|---|
