@@ -1,29 +1,18 @@
-# Contributions log (working record)
+# Development log
 
-The official file is `docs/templates/CS4013TeamContributions2627.xlsx` (the Brightspace
-template). It is completed **by the group**, must be **agreed by all members**, and an **F is
-awarded to every member** if it is missing, incomplete or inaccurate.
+This file is a factual record of work on the CS4013 group project (UL Student Records System). It is not the official team contributions declaration and must not be used to claim work that has not been completed.
 
-## What the spreadsheet asks for
-
-1. **Percentage contribution per member for each phase:** Design, Documentation,
-   Implementation, Testing. Each column must add up to **100%** (it has a SUM row).
-2. **Link to the GitHub repository.**
-3. **Meetings summary:** Date, Meeting type, Duration, Attendance.
-
-Remember the brief: every member must make a **substantial contribution to the implementation**.
-Contributions limited mainly to documentation, testing, project management or presentation
-are not normally sufficient. Make sure the implementation column reflects that, and that the
-numbers match the commit history.
-
-## Running log (fill in as you go, so the final numbers are truthful)
-
-| Date | Person | What I did (classes, files, tests, docs) | Phase (Design / Docs / Impl / Testing) | PR / commit |
-|---|---|---|---|---|
-| | | | | |
-
-## Meetings log (copy into the spreadsheet)
-
-| Date | Meeting type (in person / call / chat) | Duration | Attendance |
+| Date | Area | Work completed | Evidence / validation |
 |---|---|---|---|
-| | | | |
+| 2026-11-05 | Version control | Resolved a conflict between two versions of the project pushed from IntelliJ on separate machines; combined them into one structure and manually repaired the markdown formatting that the merge had broken | Repository history; project layout builds and runs in IntelliJ |
+| [date to confirm] | Project scaffold (AI-assisted) | Adopted a project scaffold generated with Claude: folder layout, build/test/Javadoc scripts, CI workflow, documentation templates, CSV headers with fictional sample data, and a menu skeleton in `Main.java`; reviewed the structure before using it | `scripts/`, `.github/`, `data/*.csv`, `src/main/java/ie/ul/records/Main.java`; commit history |
+| [date to confirm] | Documentation | Completed the team table and wrote the team agreement (Discord, meeting schedule, git rules); rewrote the design template note and the IntelliJ setup note in the help file; updated the assumptions notes | `README.md`, `docs/TEAM_AGREEMENT.md`, `docs/DESIGN.md`, `docs/HELP.md`, `docs/ASSUMPTIONS.md` |
+| 2026-11-14 | Team coordination | Online meeting on Discord (19:00 to 21:00), all four members attending; agreed to start the code and CRC cards the following Monday | `docs/TEAM_AGREEMENT.md` meeting entry; `docs/CONTRIBUTIONS.md` meetings log |
+| 2026-11-15 | Requirements analysis | Reviewed the existing project structure, the CS4013 project brief and the UL 2026/27 Handbook; identified the three user groups, academic data concepts, key regulatory constraints and the need to separate progression recommendations from board decisions | `docs/TEAM_AGREEMENT.md` meeting log (15/11/26); supplied project brief and handbook |
+| 2026-11-15 | Initial design planning | Established the need for a layered design, a taught-programme first release and explicit documentation of unresolved academic-rule assumptions | `docs/TEAM_AGREEMENT.md` meeting log (15/11/26); `docs/ASSUMPTIONS.md` |
+| 2026-11-17 | Declarations and documentation (AI-assisted) | Added the GenAI policy and contributions spreadsheet to the repo; restructured the GenAI log around Parts A, B and C and the contributions log around the spreadsheet; recorded the 14/11 meeting in the meetings log and the spreadsheet; added a deliverables and deadline checklist to the README| `docs/templates/`, `docs/GENAI_LOG.md`, `docs/CONTRIBUTIONS.md`, `README.md` |
+| 2026-11-18 | Scope and design | Confirmed undergraduate taught + taught postgraduate scope; revised the domain model, grade semantics, QCA, progression, award and CSV contracts | `docs/TEAM_AGREEMENT.md` meeting log (18/11/26); `docs/DESIGN.md`, `docs/CRC_CARDS.md`, `docs/ASSUMPTIONS.md` |
+| 2026-11-18 | Documentation and UML | Added the UML class diagram; updated help, README and project workflow documentation | `docs/uml/class-diagram.mmd`, `docs/HELP.md`, `README.md` |
+| 2026-11-18 | Data and tests | Updated sample CSV schemas and fixtures; updated the CSV header smoke test; ran the project test script successfully | `data/*.csv`, `src/test/java/ie/ul/records/DataFilesTest.java`; `./scripts/test.sh` passed |
+
+Add future work only after it has actually been completed. Keep implementation, testing and documentation activity distinct.

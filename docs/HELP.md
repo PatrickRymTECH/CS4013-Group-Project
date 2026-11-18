@@ -1,31 +1,38 @@
-# How to run the application
+# How to build and run the UL Student Records System
 
-Since the initial file conflift I created this to make it easier for team members to load the repo into their IDE, preferably intelliJ, Conflicts also are common as we are all using a different operating system, a mix of windows mac and linux.
+This is a Java command-line application using CSV files for persistence. It is not an official University of Limerick system.
 
 ## Requirements
-- Java JDK 17 or newer (`java -version` and `javac -version` should both work)
 
-## Build and run
-From the project folder:
+- JDK 17 or newer (`java -version` and `javac -version` should both work).
+- A terminal opened at the repository root.
 
-- macOS / Linux / Git Bash: `./scripts/run.sh`
-- Windows (cmd): `scripts\run.bat`
+## Build, test and run
 
-Always run from the project root so the program finds the `data/` folder.
+| Task | macOS / Linux / Git Bash | Windows Command Prompt |
+|---|---|---|
+| Build | `./scripts/build.sh` | `scripts\\build.bat` |
+| Test | `./scripts/test.sh` | `scripts\\test.bat` |
+| Run | `./scripts/run.sh` | `scripts\\run.bat` |
+| Generate Javadoc | `./scripts/javadoc.sh` | `scripts\\javadoc.bat` |
 
-## Using IntelliJ IDEA
-IDE settings are personal and are not committed, so each team member sets this up once after cloning:
+Run from the project root so relative paths to `data/` resolve correctly.
 
-1. Open the project folder (File > Open).
-2. Right-click `src/main/java` > Mark Directory as > **Sources Root**.
-3. Right-click `src/test/java` > Mark Directory as > **Test Sources Root**.
-4. Run `Main`. In its run configuration, keep the working directory as the project root
-   so the program can find the `data/` folder.
+## IntelliJ IDEA
 
-## Using the menu
-Type the number of an option and press Enter. Type `0` to exit.
-
-(Describe each menu option and the expected input here once it is implemented.)
+1. Clone the repository and open the project folder in IntelliJ IDEA.
+2. Ensure the project SDK is JDK 17 or newer.
+3. Mark `src/main/java` as Sources Root and `src/test/java` as Test Sources Root if IntelliJ does not detect them automatically.
+4. Run `ie.ul.records.Main` with the project root as the working directory.
 
 ## Data files
-CSV files live in `data/`. (Describe each file and its columns once the layouts are final.)
+
+The `data/` directory contains the CSV fixtures. Headers and field meanings are documented in `DESIGN.md`, section 5. Do not rename columns without updating the repositories, `DataFilesTest` and the documentation together.
+
+## Academic rules and limitations
+
+The first release targets undergraduate taught and taught postgraduate programmes. It implements only a representative subset of UL's 2026/27 regulations. It does not automate every programme-specific rule or replace an Examination Board. Read `DESIGN.md` and `ASSUMPTIONS.md` before interpreting a QCA or progression result.
+
+## Current implementation status
+
+The initial repository contains a menu skeleton and data-file smoke tests. Features shown in the menu may still be placeholders until their service layer is implemented. A successful build does not mean that the academic workflows are complete.
