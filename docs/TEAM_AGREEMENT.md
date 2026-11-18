@@ -31,4 +31,22 @@ We went through `DESIGN.md` together and:
 6. Created GitHub issues for the first week's work.
 
 
+### 14/11/26, 19:00–21:00, online (Discord): House keeping
+Attendees: Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim, Glade Sarash
+
+In this meeting we discussed how we are going to complete this project, since now we have the main skeleton for most of the write up
+and the new genai policy looked at thoroughly we are now confidently ready to work together and make a final push into completion.
+
+The last week we all had another project to complete and with that now submitted our scheduales are cleared to make this our main priority,
+
+we will have a meeting on monday where we will get started on code and CRC cards along with filling missing sections and updating all the write up files
+
+
+
+
+   
+
+
+
+
 
