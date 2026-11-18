@@ -1,3 +1,3 @@
-programmeCode,title,level,type,durationYears,department
-TEST-UG1,BSc Test Programme,UNDERGRADUATE,TAUGHT,4,Test Department
-TEST-PG1,MSc Test Programme,POSTGRADUATE,TAUGHT,1,Test Department
+programmeCode,title,level,programmeType,awardType,durationYears,departmentCode,progressionRuleSet,awardRuleSet
+TEST-UG1,BSc Test Programme,UNDERGRADUATE,TAUGHT,BACHELOR,4,CS,TAUGHT_STANDARD,UNDERGRADUATE_HONOURS
+TEST-PG1,MSc Test Programme,POSTGRADUATE,TAUGHT,TAUGHT_MASTERS,1,CS,TAUGHT_STANDARD,TAUGHT_MASTERS_HONOURS

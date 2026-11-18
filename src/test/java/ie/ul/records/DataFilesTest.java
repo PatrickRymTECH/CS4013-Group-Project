@@ -10,19 +10,22 @@ import java.util.Map;
  * Smoke test: checks every CSV file in data/ exists and has the agreed header.
  *
  * <p>If you change a CSV layout, change the expected header here too, and
- * document it in docs/DESIGN.md. You can swap this plain runner for JUnit
- * later if the team prefers; scripts/test.sh runs {@link AllTests}.</p>
+ * document it in docs/DESIGN.md. This plain runner can be replaced by JUnit
+ * later if the test suite grows; scripts/test.sh runs {@link AllTests}.</p>
  */
 public class DataFilesTest {
 
-    private static final Map<String, String> EXPECTED_HEADERS = Map.of(
-            "students.csv", "studentId,firstName,lastName",
-            "programmes.csv", "programmeCode,title,level,type,durationYears,department",
-            "modules.csv", "moduleCode,title,credits,department",
-            "programme_modules.csv", "programmeCode,yearOfStudy,semester,moduleCode,mandatory",
-            "registrations.csv", "studentId,programmeCode,academicYear,yearOfStudy",
-            "results.csv", "studentId,moduleCode,academicYear,semester,grade",
-            "grade_scale.csv", "grade,qpv");
+    private static final Map<String, String> EXPECTED_HEADERS = Map.ofEntries(
+            Map.entry("students.csv", "studentId,firstName,lastName"),
+            Map.entry("departments.csv", "departmentCode,name"),
+            Map.entry("programmes.csv", "programmeCode,title,level,programmeType,awardType,durationYears,departmentCode,progressionRuleSet,awardRuleSet"),
+            Map.entry("modules.csv", "moduleCode,title,credits,departmentCode,assessmentType"),
+            Map.entry("programme_modules.csv", "programmeCode,part,yearOfStudy,semester,moduleCode,required,componentType,qcaTreatment"),
+            Map.entry("programme_year_weights.csv", "programmeCode,part,yearOfStudy,qcaWeight"),
+            Map.entry("registrations.csv", "studentId,programmeCode,academicYear,part,yearOfStudy,registrationStatus"),
+            Map.entry("grade_scale.csv", "gradeCode,gradeType,qpv,creditsAwarded,compensationAllowed,deficient,qcaTreatment,description"),
+            Map.entry("results.csv", "resultId,studentId,programmeCode,moduleCode,academicYear,semester,part,yearOfStudy,attemptNumber,participationType,gradeCode,uncappedGradeCode,approved,recordedBy,recordedAt"),
+            Map.entry("progression_reviews.csv", "reviewId,studentId,programmeCode,academicYear,reviewStage,calculatedQca,meetsMinimumStandard,recommendation,boardDecision,boardName,decisionDate,notes"));
 
     /**
      * Runs the checks.

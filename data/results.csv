@@ -1,5 +1,6 @@
-studentId,moduleCode,academicYear,semester,grade
-26000001,XX1001,2026/27,1,A2
-26000001,XX1002,2026/27,1,B2
-26000002,XX1001,2026/27,1,C1
-26000002,XX1002,2026/27,1,F
+resultId,studentId,programmeCode,moduleCode,academicYear,semester,part,yearOfStudy,attemptNumber,participationType,gradeCode,uncappedGradeCode,approved,recordedBy,recordedAt
+R-0001,26000001,TEST-UG1,XX1001,2026/27,AUTUMN,1,1,1,NORMAL,A2,,true,faculty-demo,2026-11-10T12:00:00
+R-0002,26000001,TEST-UG1,XX1002,2026/27,AUTUMN,1,1,1,NORMAL,B2,,true,faculty-demo,2026-11-10T12:05:00
+R-0003,26000002,TEST-UG1,XX1001,2026/27,AUTUMN,1,1,1,NORMAL,C1,,true,faculty-demo,2026-11-10T12:10:00
+R-0004,26000002,TEST-UG1,XX1002,2026/27,AUTUMN,1,1,1,NORMAL,F,,true,faculty-demo,2026-11-10T12:15:00
+R-0005,26000003,TEST-PG1,XX1003,2026/27,AUTUMN,0,1,1,NORMAL,B1,,true,faculty-demo,2026-11-10T12:20:00

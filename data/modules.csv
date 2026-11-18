@@ -1,4 +1,5 @@
-moduleCode,title,credits,department
-XX1001,Test Module One,6,Test Department
-XX1002,Test Module Two,6,Test Department
-XX1003,Test Module Three,6,Test Department
+moduleCode,title,credits,departmentCode,assessmentType
+XX1001,Programming Fundamentals,6,CS,STANDARD
+XX1002,Computer Systems,6,CS,STANDARD
+XX1003,Research Methods,6,CS,STANDARD
+XX1004,Dissertation,30,CS,DISSERTATION

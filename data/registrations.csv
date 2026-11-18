@@ -1,3 +1,4 @@
-studentId,programmeCode,academicYear,yearOfStudy
-26000001,TEST-UG1,2026/27,1
-26000002,TEST-UG1,2026/27,1
+studentId,programmeCode,academicYear,part,yearOfStudy,registrationStatus
+26000001,TEST-UG1,2026/27,1,1,ACTIVE
+26000002,TEST-UG1,2026/27,1,1,ACTIVE
+26000003,TEST-PG1,2026/27,0,1,ACTIVE

@@ -1,4 +1,6 @@
-programmeCode,yearOfStudy,semester,moduleCode,mandatory
-TEST-UG1,1,1,XX1001,true
-TEST-UG1,1,1,XX1002,true
-TEST-UG1,1,2,XX1003,true
+programmeCode,part,yearOfStudy,semester,moduleCode,required,componentType,qcaTreatment
+TEST-UG1,1,1,AUTUMN,XX1001,true,NORMAL,QUALITY
+TEST-UG1,1,1,AUTUMN,XX1002,true,NORMAL,QUALITY
+TEST-UG1,1,1,SPRING,XX1003,true,NORMAL,QUALITY
+TEST-PG1,0,1,AUTUMN,XX1003,true,NORMAL,QUALITY
+TEST-PG1,0,1,SPRING,XX1004,true,DISSERTATION,QUALITY

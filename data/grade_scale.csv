@@ -1,13 +1,24 @@
-grade,qpv
-A1,4.0
-A2,3.6
-B1,3.2
-B2,3.0
-B3,2.8
-C1,2.6
-C2,2.4
-C3,2.0
-D1,1.6
-D2,1.2
-F,0.0
-NG,0.0
+gradeCode,gradeType,qpv,creditsAwarded,compensationAllowed,deficient,qcaTreatment,description
+A1,ACADEMIC,4.00,true,false,false,QUALITY,Outstanding performance
+A2,ACADEMIC,3.60,true,false,false,QUALITY,Excellent performance
+B1,ACADEMIC,3.20,true,false,false,QUALITY,Very good performance
+B2,ACADEMIC,3.00,true,false,false,QUALITY,Good performance
+B3,ACADEMIC,2.80,true,false,false,QUALITY,Competent performance
+C1,ACADEMIC,2.60,true,false,false,QUALITY,Satisfactory performance
+C2,ACADEMIC,2.40,true,false,false,QUALITY,Acceptable performance
+C3,ACADEMIC,2.00,true,false,false,QUALITY,Minimally acceptable performance
+D1,ACADEMIC,1.60,true,true,false,QUALITY,Weak performance (compensating fail)
+F,ACADEMIC,0.00,false,false,true,QUALITY,Fail (no compensation)
+NG,ACADEMIC,0.00,false,false,true,QUALITY,Fail (no compensation)
+P,ACADEMIC,,true,false,false,REVIEW_REQUIRED,Pass on a pass/fail basis
+N,ACADEMIC,,false,false,true,REVIEW_REQUIRED,Fail on a pass/fail basis
+EX,ADMINISTRATIVE,,true,false,false,REVIEW_REQUIRED,Exempted with full credits
+R,ADMINISTRATIVE,,false,false,false,REVIEW_REQUIRED,Repeating module status
+G,ADMINISTRATIVE,,false,false,false,NON_QUALITY,Audit
+I,ADMINISTRATIVE,,false,false,true,REVIEW_REQUIRED,Incomplete grade
+I2,ADMINISTRATIVE,,false,false,true,REVIEW_REQUIRED,Second incomplete grade following annual repeats
+M,ADMINISTRATIVE,,false,false,true,REVIEW_REQUIRED,Multi-semester project or linked-module status
+RE,ADMINISTRATIVE,,false,false,false,NON_QUALITY,Enrolment terminated; uncapped repeats
+X,ADMINISTRATIVE,,false,false,false,NON_QUALITY,Due to clear an incomplete grade
+Y,ADMINISTRATIVE,,false,false,false,NON_QUALITY,Due to clear a deficient grade
+W,ADMINISTRATIVE,,false,false,false,NON_QUALITY,Formal withdrawal

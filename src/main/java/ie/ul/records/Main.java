@@ -5,9 +5,9 @@ import java.util.Scanner;
 /**
  * Entry point for the UL Student Records System (command line interface).
  *
- * <p>This is only a menu skeleton. Each option below maps to one of the core
- * features in the project brief. As a team, decide which classes should do the
- * real work (see docs/DESIGN.md) and replace the placeholder calls.</p>
+ * <p>This is currently a menu skeleton for the group project. Each
+ * option maps to a target workflow described in docs/DESIGN.md. Implement the
+ * underlying behaviour in services and repositories rather than in this class.</p>
  */
 public class Main {
 
