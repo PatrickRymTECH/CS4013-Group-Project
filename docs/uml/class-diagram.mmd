@@ -1,0 +1,122 @@
+classDiagram
+    class Student {
+      +String studentId
+      +String firstName
+      +String lastName
+    }
+    class Department {
+      +String departmentCode
+      +String name
+    }
+    class Programme {
+      +String programmeCode
+      +String title
+      +ProgrammeLevel level
+      +ProgrammeType programmeType
+      +AwardType awardType
+      +int durationYears
+      +String progressionRuleSet
+      +String awardRuleSet
+    }
+    class Module {
+      +String moduleCode
+      +String title
+      +int credits
+      +String departmentCode
+    }
+    class ProgrammeModule {
+      +int part
+      +int yearOfStudy
+      +Semester semester
+      +boolean required
+      +String componentType
+      +String qcaTreatment
+    }
+    class ProgrammeYearWeight {
+      +int part
+      +int yearOfStudy
+      +BigDecimal qcaWeight
+    }
+    class Registration {
+      +String academicYear
+      +int part
+      +int yearOfStudy
+      +String registrationStatus
+    }
+    class ModuleResult {
+      +String resultId
+      +int attemptNumber
+      +String gradeCode
+      +boolean approved
+      +LocalDateTime recordedAt
+    }
+    class GradeDefinition {
+      +String gradeCode
+      +String gradeType
+      +BigDecimal qpv
+      +boolean creditsAwarded
+      +boolean compensationAllowed
+      +boolean deficient
+      +String qcaTreatment
+    }
+    class QcaResult {
+      +BigDecimal qca
+      +BigDecimal qualityCreditScore
+      +BigDecimal qualityHours
+      +BigDecimal nonQualityHours
+    }
+    class ProgressionReview {
+      +String reviewStage
+      +String recommendation
+      +String boardDecision
+      +String notes
+    }
+    class Transcript
+    class AwardEligibility
+    class ProgressionRule {
+      <<interface>>
+      +evaluate(...)
+    }
+    class TaughtProgressionRule
+    class AwardRule {
+      <<interface>>
+      +evaluate(...)
+    }
+    class UndergraduateAwardRule
+    class TaughtMastersAwardRule
+    class QcaService
+    class TranscriptService
+    class ProgressionService
+    class AwardService
+    class AccessPolicy
+    class UserContext
+    class UserRole {
+      <<enumeration>>
+      STUDENT
+      FACULTY
+      DEPARTMENT
+      ADMIN
+    }
+
+    Student "1" --> "0..*" Registration
+    Programme "1" --> "0..*" Registration
+    Programme "1" --> "1..*" ProgrammeModule
+    Programme "1" --> "1..*" ProgrammeYearWeight
+    ProgrammeModule "*" --> "1" Module
+    Student "1" --> "0..*" ModuleResult
+    Programme "1" --> "0..*" ModuleResult
+    Module "1" --> "0..*" ModuleResult
+    ModuleResult "*" --> "1" GradeDefinition
+    Programme "1" --> "0..*" ProgressionReview
+    ProgressionService --> ProgressionRule
+    TaughtProgressionRule ..|> ProgressionRule
+    AwardService --> AwardRule
+    UndergraduateAwardRule ..|> AwardRule
+    TaughtMastersAwardRule ..|> AwardRule
+    QcaService --> QcaResult
+    TranscriptService --> Transcript
+    TranscriptService --> QcaService
+    ProgressionService --> QcaService
+    AwardService --> QcaService
+    AccessPolicy --> UserContext
+    UserContext --> UserRole
