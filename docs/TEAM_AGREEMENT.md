@@ -1,5 +1,5 @@
 # Team agreement
-We have yet to work on team delegation as of writing this template
+Team work delegation and work distribuation and balance now in team contributions excel doc
 
 We have created a discord server to keep in touch with eachother and for online meetings, this is handy as we all are experienced in using discord.
 
@@ -9,8 +9,6 @@ We have agreed to use git and push/commit everything we do to the repo so there 
 twice a week, ideally one in person and one online,
 ## Git rules
 - `main` always builds and passes `./scripts/test.sh`.
-- Branch names: `feature/<short-name>` (e.g. `feature/semester-qca`), `docs/<name>`, `fix/<name>`.
-- Open a pull request for every merge. At least one teammate reviews it.
 - Commit messages: start with a verb, say what changed. Examples:
   `Add Module class with credit validation`, `Fix QCA rounding for 0-credit modules`.
 - Commit at least a few times a week each. Several small commits beat one huge one.
@@ -21,56 +19,76 @@ twice a week, ideally one in person and one online,
 ### 05/11/26, 19:00–21:00, online (Discord): first design meeting
 Attendees: Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim, Glade Sarash
 
-We went through `DESIGN.md` together and:
-1. Agreed the actors and how each chooses a role in the CLI.
-2. Agreed the final class list and chose the approach for programme types (Option A, B or C).
-3. Drafted a rough CRC card for each class, with everyone writing a couple.
-4. Gave each person one area to own (model / storage / service / ui). Each owner writes the
-   code **and tests** for their area and will explain it at the interview.
-5. Chose the extra features we will implement.
-6. Created GitHub issues for the first week's work.
+We went through DESIGN.md together and:
+
+Agreed on the system actors and how each user would select their role through the CLI.
+
+Discussed and agreed on the final class list and the approach to handling different programme types (Option A, B or C).
+
+Started drafting CRC cards for the proposed classes, with each member contributing to the initial cards.
+
+Assigned each member an area of responsibility: model, storage, service or UI. Each member would be responsible for developing and testing their assigned area and explaining their work during the interview.
+
+Selected the additional features we intended to implement.
+
+Created GitHub issues to organise the initial development tasks.
+
+The meeting established the initial design direction and divided responsibilities between the team members.
 
 
 ### 14/11/26, 19:00–21:00, online (Discord): House keeping
-Attendees: Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim, Glade Sarash
+We went through DESIGN.md together and:
 
-In this meeting we discussed how we are going to complete this project, since now we have the main skeleton for most of the write up
-and the new genai policy looked at thoroughly we are now confidently ready to work together and make a final push into completion.
+Agreed on the system actors and how each user would select their role through the CLI.
 
-The last week we all had another project to complete and with that now submitted our scheduales are cleared to make this our main priority,
+Discussed and agreed on the final class list and the approach to handling different programme types (Option A, B or C).
 
-we will have a meeting on monday where we will get started on code and CRC cards along with filling missing sections and updating all the write up files
+Started drafting CRC cards for the proposed classes, with each member contributing to the initial cards.
+
+Assigned each member an area of responsibility: model, storage, service or UI. Each member would be responsible for developing and testing their assigned area and explaining their work during the interview.
+
+Selected the additional features we intended to implement.
+
+Created GitHub issues to organise the initial development tasks.
+
+The meeting established the initial design direction and divided responsibilities between the team members.
+
+14/11/26, 19:00–21:00, online (Discord): Project planning and coordination
+
+Attendees: Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim and Glade Sarash.
+
+We discussed how we would organise the remaining work and bring the project towards completion.
+
+At this stage, we had developed the main structure of the documentation. We had also reviewed the new GenAI policy and considered its implications for the project and its documentation.
+
+During the previous week, all four members had been working on another project. With that project now submitted, everyone's schedules were clearer, allowing us to make the CS4013 project our main priority.
+
+We agreed to hold another meeting on Monday, 16 November, to begin the next stage of work. This would involve progressing the code and CRC cards, completing missing documentation sections and updating the existing project files.
 
 ### 15/11/26 7-10 online(discord): Project development
 Attendees: Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim, Glade Sarash
 
-We went through DESIGN.md together and reviewed the original project structure to establish what needed to be developed further. At this stage, the project mainly consisted of a basic Java CLI skeleton, draft design documentation, initial CRC cards and a small number of CSV files.
+We reviewed the existing project structure alongside the CS4013 project brief and the UL 2026/27 Handbook to establish the requirements and constraints that would shape the system.
 
-We discussed the different actors who would use the system and agreed how each user would select their role through the CLI. We also discussed the main classes required for the system and agreed on an approach for handling different programme types.
+We identified the three main user groups and discussed the academic information the system would need to manage. We also considered the relevant academic regulations and the distinction between system-generated progression recommendations and formal decisions made by examination boards.
 
-We started developing the CRC cards by identifying the responsibilities of each class and how the classes would interact with one another. Each person was assigned an area of responsibility: model, storage, service or UI. We agreed that each person would be responsible for writing the code and tests for their assigned area and explaining their work during the interview.
+We discussed the overall system architecture and established that a layered design would be appropriate. We also agreed that the first release should focus on taught programmes, with unresolved academic-rule assumptions documented separately rather than treated as confirmed requirements.
 
-We also discussed the additional features we wanted to include and created GitHub issues to organise the first stage of development.
+Following this meeting, the initial design documentation was developed further to provide a clearer foundation for the implementation stage.
 
 Following this meeting, the initial design was developed further. The original short DESIGN.md draft was expanded to document the system requirements, user roles, architecture, academic rules and proposed data structures. The CRC cards and assumptions documentation were also revised to provide a clearer foundation for implementation.
 
 ### 18/11/26 8-11 online(discord): futher project developement
 
-Attendees: Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim, Glade Sarash
+We continued developing and refining the system design, focusing on the scope of the project and the academic rules that would need to be represented.
 
-In this meeting we discussed the progress made so far and how we were going to organise the remaining work. The original project contained the basic application skeleton and some initial documentation, but several important areas still needed to be developed in more detail before we could move towards implementing the main functionality.
+We confirmed that the system would support undergraduate taught programmes and taught postgraduate programmes. We also reviewed the domain model and discussed how grades, QCA calculations, progression recommendations and award classifications should be represented.
 
-We had made progress on the project documentation by expanding the system design, developing the CRC cards and documenting assumptions about the academic regulations. We also worked on defining the scope of the system, focusing on undergraduate taught programmes and taught postgraduate programmes, while leaving research programme progression outside the initial scope.
+We worked on clarifying the responsibilities of the different classes and how they would interact within the proposed architecture. We also considered the CSV data structures required to support the system and the assumptions that still needed to be documented.
 
-We further developed the proposed class structure and created a UML class diagram to show the relationships between the main classes.
+The meeting helped establish a more detailed design that could guide implementation and testing. Following the meeting, the design documentation, CRC cards, UML diagram, help files and sample data structures were updated to reflect the agreed direction.
 
-The original CSV files were also reviewed and expanded. Additional sample data files were introduced for departments, progression reviews and programme-year weights, while the existing data files were updated to better match the revised design. DataFilesTest.java was updated to check the revised data files.
-
-We also updated the README and help documentation to explain the project structure, academic rules and current development status. A GenAI usage record was added, and the team contribution documentation was updated to reflect the work being carried out.
-
-The previous week, everyone had another project to complete. Now that this had been submitted, our schedules were clearer and we could make this project our main priority.
-
-Although the design and supporting documentation had progressed considerably, we still needed to implement the main application functionality. We agreed that the next stage would focus on developing the actual Java classes, CSV reading and writing, and the tests for the individual components.
+The project test script was also run successfully after the sample CSV schemas, fixtures and associated smoke test had been updated.
 
 
 
