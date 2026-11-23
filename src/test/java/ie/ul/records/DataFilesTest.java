@@ -18,14 +18,13 @@ public class DataFilesTest {
     private static final Map<String, String> EXPECTED_HEADERS = Map.ofEntries(
             Map.entry("students.csv", "studentId,firstName,lastName"),
             Map.entry("departments.csv", "departmentCode,name"),
-            Map.entry("programmes.csv", "programmeCode,title,level,programmeType,awardType,durationYears,departmentCode,progressionRuleSet,awardRuleSet"),
+            Map.entry("programmes.csv", "programmeCode,title,level,durationYears,departmentCode"),
             Map.entry("modules.csv", "moduleCode,title,credits,departmentCode,assessmentType"),
             Map.entry("programme_modules.csv", "programmeCode,part,yearOfStudy,semester,moduleCode,required,componentType,qcaTreatment"),
             Map.entry("programme_year_weights.csv", "programmeCode,part,yearOfStudy,qcaWeight"),
             Map.entry("registrations.csv", "studentId,programmeCode,academicYear,part,yearOfStudy,registrationStatus"),
             Map.entry("grade_scale.csv", "gradeCode,gradeType,qpv,creditsAwarded,compensationAllowed,deficient,qcaTreatment,description"),
-            Map.entry("results.csv", "resultId,studentId,programmeCode,moduleCode,academicYear,semester,part,yearOfStudy,attemptNumber,participationType,gradeCode,uncappedGradeCode,approved,recordedBy,recordedAt"),
-            Map.entry("progression_reviews.csv", "reviewId,studentId,programmeCode,academicYear,reviewStage,calculatedQca,meetsMinimumStandard,recommendation,boardDecision,boardName,decisionDate,notes"));
+            Map.entry("results.csv", "resultId,studentId,programmeCode,moduleCode,academicYear,semester,part,yearOfStudy,attemptNumber,participationType,gradeCode,uncappedGradeCode,approved,recordedBy,recordedAt"));
 
     /**
      * Runs the checks.

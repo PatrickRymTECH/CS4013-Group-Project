@@ -1,122 +1,161 @@
 classDiagram
+%% ---------- model ----------
     class Student {
-      +String studentId
-      +String firstName
-      +String lastName
+        -String studentId
+        -String firstName
+        -String lastName
     }
     class Department {
-      +String departmentCode
-      +String name
+        -String departmentCode
+        -String name
     }
     class Programme {
-      +String programmeCode
-      +String title
-      +ProgrammeLevel level
-      +ProgrammeType programmeType
-      +AwardType awardType
-      +int durationYears
-      +String progressionRuleSet
-      +String awardRuleSet
+        <<abstract>>
+        -String programmeCode
+        -String title
+        -int durationYears
+        -String departmentCode
+        +usesYearWeighting() boolean*
+        +getLevelName() String*
+    }
+    class UndergraduateProgramme {
+        +usesYearWeighting() boolean
+        +getLevelName() String
+    }
+    class PostgraduateProgramme {
+        +usesYearWeighting() boolean
+        +getLevelName() String
     }
     class Module {
-      +String moduleCode
-      +String title
-      +int credits
-      +String departmentCode
+        -String moduleCode
+        -String title
+        -int credits
+        -String departmentCode
     }
     class ProgrammeModule {
-      +int part
-      +int yearOfStudy
-      +Semester semester
-      +boolean required
-      +String componentType
-      +String qcaTreatment
+        -int part
+        -int yearOfStudy
+        -Semester semester
+        -boolean required
+        -String componentType
+        -String qcaTreatment
     }
     class ProgrammeYearWeight {
-      +int part
-      +int yearOfStudy
-      +BigDecimal qcaWeight
+        -int part
+        -int yearOfStudy
+        -BigDecimal qcaWeight
     }
     class Registration {
-      +String academicYear
-      +int part
-      +int yearOfStudy
-      +String registrationStatus
+        -String academicYear
+        -int part
+        -int yearOfStudy
+        -String registrationStatus
     }
     class ModuleResult {
-      +String resultId
-      +int attemptNumber
-      +String gradeCode
-      +boolean approved
-      +LocalDateTime recordedAt
+        -String resultId
+        -int attemptNumber
+        -String participationType
+        -String gradeCode
+        -boolean approved
     }
     class GradeDefinition {
-      +String gradeCode
-      +String gradeType
-      +BigDecimal qpv
-      +boolean creditsAwarded
-      +boolean compensationAllowed
-      +boolean deficient
-      +String qcaTreatment
+        -String gradeCode
+        -String gradeType
+        -BigDecimal qpv
+        -boolean creditsAwarded
+        -boolean deficient
+        -String qcaTreatment
     }
     class QcaResult {
-      +BigDecimal qca
-      +BigDecimal qualityCreditScore
-      +BigDecimal qualityHours
-      +BigDecimal nonQualityHours
+        -BigDecimal qca
+        -BigDecimal qualityCreditScore
+        -BigDecimal qualityHours
+        -BigDecimal nonQualityHours
     }
-    class ProgressionReview {
-      +String reviewStage
-      +String recommendation
-      +String boardDecision
-      +String notes
+    class StandardCheck {
+        -boolean qcaAtLeastMinimum
+        -boolean allPrescribedCreditsAchieved
+        +meetsStandard() boolean
     }
     class Transcript
-    class AwardEligibility
-    class ProgressionRule {
-      <<interface>>
-      +evaluate(...)
+    class UserContext
+    class UserRole {
+        <<enumeration>>
+        STUDENT
+        FACULTY
+        DEPARTMENT
+        ADMIN
     }
-    class TaughtProgressionRule
-    class AwardRule {
-      <<interface>>
-      +evaluate(...)
-    }
-    class UndergraduateAwardRule
-    class TaughtMastersAwardRule
+
+%% ---------- service ----------
+    class StudentService
+    class ProgrammeService
+    class ModuleService
+    class RegistrationService
+    class ResultService
+    class GradeService
     class QcaService
     class TranscriptService
     class ProgressionService
-    class AwardService
     class AccessPolicy
-    class UserContext
-    class UserRole {
-      <<enumeration>>
-      STUDENT
-      FACULTY
-      DEPARTMENT
-      ADMIN
-    }
 
+%% ---------- storage ----------
+    class CsvReader
+    class CsvWriter
+    class StudentRepository
+    class ProgrammeRepository
+    class ModuleRepository
+    class RegistrationRepository
+    class ResultRepository
+    class GradeDefinitionRepository
+
+%% ---------- ui ----------
+    class Main
+    class CommandLineInterface
+
+%% inheritance
+    UndergraduateProgramme --|> Programme
+    PostgraduateProgramme --|> Programme
+
+%% domain associations
     Student "1" --> "0..*" Registration
     Programme "1" --> "0..*" Registration
     Programme "1" --> "1..*" ProgrammeModule
-    Programme "1" --> "1..*" ProgrammeYearWeight
+    Programme "1" --> "0..*" ProgrammeYearWeight
+    Department "1" --> "0..*" Programme
     ProgrammeModule "*" --> "1" Module
     Student "1" --> "0..*" ModuleResult
-    Programme "1" --> "0..*" ModuleResult
     Module "1" --> "0..*" ModuleResult
     ModuleResult "*" --> "1" GradeDefinition
-    Programme "1" --> "0..*" ProgressionReview
-    ProgressionService --> ProgressionRule
-    TaughtProgressionRule ..|> ProgressionRule
-    AwardService --> AwardRule
-    UndergraduateAwardRule ..|> AwardRule
-    TaughtMastersAwardRule ..|> AwardRule
-    QcaService --> QcaResult
-    TranscriptService --> Transcript
-    TranscriptService --> QcaService
-    ProgressionService --> QcaService
-    AwardService --> QcaService
-    AccessPolicy --> UserContext
     UserContext --> UserRole
+
+%% services
+    StudentService --> StudentRepository
+    ProgrammeService --> ProgrammeRepository
+    ModuleService --> ModuleRepository
+    RegistrationService --> RegistrationRepository
+    ResultService --> ResultRepository
+    ResultService --> GradeService
+    GradeService --> GradeDefinitionRepository
+    QcaService --> Programme
+    QcaService --> QcaResult
+    TranscriptService --> QcaService
+    TranscriptService --> Transcript
+    ProgressionService --> QcaService
+    ProgressionService --> StandardCheck
+    AccessPolicy --> UserContext
+
+%% storage
+    StudentRepository --> CsvReader
+    StudentRepository --> CsvWriter
+    ProgrammeRepository --> CsvReader
+    ProgrammeRepository ..> UndergraduateProgramme : creates
+    ProgrammeRepository ..> PostgraduateProgramme : creates
+
+%% ui
+    Main --> CommandLineInterface
+    CommandLineInterface --> AccessPolicy
+    CommandLineInterface --> StudentService
+    CommandLineInterface --> ResultService
+    CommandLineInterface --> TranscriptService
+    CommandLineInterface --> ProgressionService

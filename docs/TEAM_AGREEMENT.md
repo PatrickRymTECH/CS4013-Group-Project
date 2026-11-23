@@ -75,3 +75,17 @@ We worked on clarifying the responsibilities of the different classes and how th
 The meeting helped establish a more detailed design that could guide implementation and testing. Following the meeting, the design documentation, CRC cards, UML diagram, help files and sample data structures were updated to reflect the agreed direction.
 
 The project test script was also run successfully after the sample CSV schemas, fixtures and associated smoke test had been updated.
+
+### 21/11/26, 13:00-15:00, online (Discord): Project reworks and scope cuts
+
+**Attendees:**  Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim and Glade Sarash.
+
+This point marks the end of the "prep" or structre part of the project and we are ready to code starting monday. However after debrief we have decided that we are trying to acomplish more than we could do ourselfs, and decided to cut the scope of the project and delegate our time into less good quality code rather than more bad quality code
+
+changes
+
+Gone: award classification, progression recommendations and board decisions.
+Kept: the minimum-standard check (QCA ≥ 2.00 plus all prescribed credits), which the brief requires.
+Postgraduate: stays as a small subclass. Programme is now abstract, with UndergraduateProgramme (QCA weighted by year) and PostgraduateProgramme (unweighted).
+
+

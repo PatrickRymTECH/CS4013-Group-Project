@@ -2,7 +2,7 @@
 
 A Java command-line student records system built by our group for the CS4013 Software Development Project at the University of Limerick. It stores its data in CSV files and is based on the UL Student Records System project brief and the University of Limerick *Handbook of Academic Regulations and Procedures 2026/27*.
 
-**Scope:** undergraduate taught programmes and taught postgraduate programmes. Research-programme progression is intentionally deferred because its annual review and confirmation process is different from taught-programme QCA progression.
+**Scope:** undergraduate taught programmes and taught postgraduate programmes. The system calculates QCA, produces transcripts and identifies students who do not meet the minimum performance standard. Award classification, progression recommendations, examination-board decisions and research programmes are out of scope.
 
 This is a university project, not an official UL system. It implements a documented subset of the handbook and must not be treated as a replacement for University records or Examination Board decisions.
 
@@ -38,10 +38,10 @@ You need JDK 17 or newer.
 
 | Task | macOS / Linux / Git Bash | Windows Command Prompt |
 |---|---|---|
-| Build | `./scripts/build.sh` | `scripts\\build.bat` |
-| Test | `./scripts/test.sh` | `scripts\\test.bat` |
-| Run | `./scripts/run.sh` | `scripts\\run.bat` |
-| Javadoc | `./scripts/javadoc.sh` | `scripts\\javadoc.bat` |
+| Build | `./scripts/build.sh` | `scripts\build.bat` |
+| Test | `./scripts/test.sh` | `scripts\test.bat` |
+| Run | `./scripts/run.sh` | `scripts\run.bat` |
+| Javadoc | `./scripts/javadoc.sh` | `scripts\javadoc.bat` |
 
 Run commands from the project root.
 
@@ -50,12 +50,12 @@ Run commands from the project root.
 ```text
 src/main/java/ie/ul/records/
     model/      domain objects and academic grade definitions
-    service/    validation, QCA, transcript, progression and award logic
+    service/    validation, QCA, transcript and minimum-standard logic
     storage/    CSV readers, writers and repositories
     ui/         command-line menus and formatting
 src/test/java/ie/ul/records/  tests
  data/                         CSV reference data and test records
- docs/                         design, CRC cards, assumptions and plans
+ docs/                         design, CRC cards, assumptions and logs
  scripts/                      build, run, test and Javadoc scripts
 ```
 
@@ -69,4 +69,4 @@ src/test/java/ie/ul/records/  tests
 
 ## Academic rules
 
-The design uses the UL 2026/27 handbook as its regulatory source. In particular, it distinguishes academic grades from administrative statuses, models QCA as a weighted quality-credit calculation, and separates progression recommendations from final board decisions. The implementation covers a representative subset only; programme-specific rules and exceptional cases require manual review.
+The design uses the UL 2026/27 handbook as its regulatory source. In particular, it distinguishes academic grades from administrative statuses, models QCA as a quality-credit calculation (weighted by year for undergraduate programmes), and checks the minimum performance standard without recommending a progression outcome. The implementation covers a representative subset only; programme-specific rules and exceptional cases require manual review.

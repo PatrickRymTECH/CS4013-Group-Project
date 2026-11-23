@@ -1,6 +1,6 @@
 # Class Responsibility Collaboration (CRC) cards
 
-These cards describe the agreed target design for the first release: undergraduate taught and taught postgraduate programmes. They are design artefacts; a card does not imply that the Java class has already been implemented.
+These cards describe the agreed target design for this release: undergraduate taught and taught postgraduate programmes, without award classification or progression recommendations. They are design artefacts; a card does not imply that the Java class has already been implemented.
 
 ## Domain model
 
@@ -19,11 +19,25 @@ These cards describe the agreed target design for the first release: undergradua
 | Hold department code and name; identify the academic unit responsible for programmes/modules | Programme, Module, DepartmentRepository |
 
 ### Programme
-**Superclass / interfaces:** none; uses configured rule strategies
+**Superclass / interfaces:** abstract class; superclass of `UndergraduateProgramme` and `PostgraduateProgramme`
 
 | Responsibilities | Collaborators |
 |---|---|
-| Hold programme code/title/level/type/award type/duration/department; expose its curriculum and year-weight configuration; identify progression and award rule sets | ProgrammeModule, ProgrammeYearWeight, Department, ProgressionRule, AwardRule, ProgrammeRepository |
+| Hold programme code, title, duration and department; expose its curriculum and year-weight configuration; declare abstract `usesYearWeighting()` and `getLevelName()` | ProgrammeModule, ProgrammeYearWeight, Department, ProgrammeRepository, QcaService |
+
+### UndergraduateProgramme
+**Superclass / interfaces:** extends `Programme`
+
+| Responsibilities | Collaborators |
+|---|---|
+| Report that cumulative QCA uses the configured year weights; report its level as "Undergraduate" | QcaService, TranscriptService |
+
+### PostgraduateProgramme
+**Superclass / interfaces:** extends `Programme`
+
+| Responsibilities | Collaborators |
+|---|---|
+| Report that cumulative QCA is unweighted; report its level as "Postgraduate" | QcaService, TranscriptService |
 
 ### ProgrammeModule
 **Superclass / interfaces:** none
@@ -37,7 +51,7 @@ These cards describe the agreed target design for the first release: undergradua
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store the positive QCA/classification weight for one programme part and year | Programme, QcaService, AwardService |
+| Store the positive QCA weight for one programme part and year | Programme, QcaService |
 
 ### Module
 **Superclass / interfaces:** none
@@ -74,19 +88,19 @@ These cards describe the agreed target design for the first release: undergradua
 |---|---|
 | Represent the active operator role and identifier; distinguish STUDENT, FACULTY, DEPARTMENT and optional ADMIN | AccessPolicy, CommandLineInterface |
 
-### ProgressionReview
-**Superclass / interfaces:** none
-
-| Responsibilities | Collaborators |
-|---|---|
-| Store the review stage, calculated evidence, generated recommendation, final board decision, board identity, date and rationale | Student, Programme, ProgressionService, ProgressionReviewRepository |
-
 ### QcaResult
 **Superclass / interfaces:** none
 
 | Responsibilities | Collaborators |
 |---|---|
-| Carry the calculated QCA, quality credit score, quality hours, non-quality hours and calculation notes; represent no-data safely | QcaService, TranscriptService, ProgressionService, AwardService |
+| Carry the calculated QCA, quality credit score, quality hours, non-quality hours and calculation notes; represent no-data safely | QcaService, TranscriptService, ProgressionService |
+
+### StandardCheck
+**Superclass / interfaces:** none
+
+| Responsibilities | Collaborators |
+|---|---|
+| Hold the result of the minimum-standard check: whether QCA is at least 2.00, whether all prescribed credits are achieved, and the deficient modules | ProgressionService, QcaResult, ModuleResult |
 
 ### Transcript
 **Superclass / interfaces:** none
@@ -94,13 +108,6 @@ These cards describe the agreed target design for the first release: undergradua
 | Responsibilities | Collaborators |
 |---|---|
 | Present a student's approved result history, semester/cumulative QCA and clear grade/status descriptions | TranscriptService, Student, Registration, ModuleResult, QcaResult |
-
-### AwardEligibility
-**Superclass / interfaces:** none
-
-| Responsibilities | Collaborators |
-|---|---|
-| Explain whether programme completion requirements are met; include classification when the configured award rules support one | AwardService, Programme, Transcript, QcaResult |
 
 ## Service layer
 
@@ -151,7 +158,7 @@ These cards describe the agreed target design for the first release: undergradua
 
 | Responsibilities | Collaborators |
 |---|---|
-| Calculate semester/year/cumulative QCA; apply quality vs non-quality treatment and configured year weights; return traceable calculation evidence | ModuleResult, GradeDefinition, ProgrammeModule, ProgrammeYearWeight, QcaResult |
+| Calculate semester and cumulative QCA; apply quality vs non-quality treatment; apply year weights only when `programme.usesYearWeighting()` is true | Programme, ModuleResult, GradeDefinition, ProgrammeModule, ProgrammeYearWeight, QcaResult |
 
 ### TranscriptService
 **Superclass / interfaces:** none
@@ -160,33 +167,12 @@ These cards describe the agreed target design for the first release: undergradua
 |---|---|
 | Build a transcript from approved records and QCA results; avoid duplicating source-of-truth data | StudentRepository, RegistrationRepository, ResultRepository, QcaService, Transcript |
 
-### ProgressionRule / TaughtProgressionRule
-**Superclass / interfaces:** `TaughtProgressionRule implements ProgressionRule`
-
-| Responsibilities | Collaborators |
-|---|---|
-| Evaluate a taught student's minimum standard and review stage; identify rule-based repeat options/eligibility; return a recommendation, not a final board decision | Programme, Registration, ModuleResult, QcaService, ProgressionReview |
-
 ### ProgressionService
-**Superclass / interfaces:** none; delegates to `ProgressionRule`
+**Superclass / interfaces:** none
 
 | Responsibilities | Collaborators |
 |---|---|
-| Select the programme's progression strategy; produce a recommendation; persist a separate final board decision when authorised | Programme, ProgressionRule, AccessPolicy, ProgressionReviewRepository |
-
-### AwardRule / UndergraduateAwardRule / TaughtMastersAwardRule
-**Superclass / interfaces:** concrete classes implement `AwardRule`
-
-| Responsibilities | Collaborators |
-|---|---|
-| Evaluate full-credit and QCA requirements; apply programme part/year weighting; require C3 or better in the taught master's dissertation component | Programme, ProgrammeModule, ModuleResult, QcaService, AwardEligibility |
-
-### AwardService
-**Superclass / interfaces:** none; delegates to `AwardRule`
-
-| Responsibilities | Collaborators |
-|---|---|
-| Select award policy and produce an eligibility/classification result with reasons | Programme, AwardRule, Transcript |
+| Check whether a student meets the minimum performance standard; list all students below it with the reason; does not recommend or decide an outcome | QcaService, ModuleResult, ProgrammeModule, RegistrationRepository, StandardCheck |
 
 ### AccessPolicy
 **Superclass / interfaces:** none
@@ -209,7 +195,7 @@ These cards describe the agreed target design for the first release: undergradua
 
 | Responsibilities | Collaborators |
 |---|---|
-| Load and save one record type; map CSV rows to domain objects; enforce file-level uniqueness constraints | CsvReader, CsvWriter, domain model |
+| Load and save one record type; map CSV rows to domain objects; enforce file-level uniqueness constraints; `ProgrammeRepository` creates the correct `Programme` subclass from `level` | CsvReader, CsvWriter, domain model |
 
 ### CommandLineInterface
 **Superclass / interfaces:** none
@@ -225,6 +211,6 @@ These cards describe the agreed target design for the first release: undergradua
 |---|---|
 | Start the command-line application and hand control to the CLI | CommandLineInterface |
 
-## Future extension only — research progression
+## Out of scope for this release
 
-A future `ResearchProgressionRule` must be implemented separately from `TaughtProgressionRule`. It would model annual Research Review Panels, referral to a Research Confirmation Panel and the research-specific G/NG/T/W outcomes. It is not part of the first-release scope.
+Award eligibility and classification, progression recommendations, examination-board decisions and research-programme progression are not modelled. See `DESIGN.md` section 2.2.
