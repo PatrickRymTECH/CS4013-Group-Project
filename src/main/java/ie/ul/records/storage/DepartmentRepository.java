@@ -3,7 +3,10 @@ package ie.ul.records.storage;
 import ie.ul.records.model.Department;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -31,16 +34,47 @@ public class DepartmentRepository implements Repository<Department> {
 
     @Override
     public List<Department> findAll() throws IOException {
-        throw new UnsupportedOperationException("TODO: DepartmentRepository.findAll");
+        List<Department> items = new ArrayList<>();
+        for (Map<String, String> row : CsvReader.readAll(file)) {
+            items.add(new Department(row.get("departmentCode"), row.get("name")));
+        }
+        return items;
     }
 
     @Override
     public Optional<Department> findById(String id) throws IOException {
-        throw new UnsupportedOperationException("TODO: DepartmentRepository.findById");
+        for (Department item : findAll()) {
+            if (item.getDepartmentCode().equals(id)) {
+                return Optional.of(item);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
     public void save(Department item) throws IOException {
-        throw new UnsupportedOperationException("TODO: DepartmentRepository.save");
+        if (item == null) {
+            throw new IllegalArgumentException("item must not be null");
+        }
+        List<Department> items = findAll();
+        boolean replaced = false;
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).getDepartmentCode().equals(item.getDepartmentCode())) {
+                items.set(i, item);
+                replaced = true;
+                break;
+            }
+        }
+        if (!replaced) {
+            items.add(item);
+        }
+        List<Map<String, String>> rows = new ArrayList<>();
+        for (Department existing : items) {
+            Map<String, String> row = new LinkedHashMap<>();
+            row.put("departmentCode", existing.getDepartmentCode());
+            row.put("name", existing.getName());
+            rows.add(row);
+        }
+        CsvWriter.writeAll(file, List.of("departmentCode", "name"), rows);
     }
 }

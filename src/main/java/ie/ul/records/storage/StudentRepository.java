@@ -3,7 +3,10 @@ package ie.ul.records.storage;
 import ie.ul.records.model.Student;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -31,16 +34,49 @@ public class StudentRepository implements Repository<Student> {
 
     @Override
     public List<Student> findAll() throws IOException {
-        throw new UnsupportedOperationException("TODO: StudentRepository.findAll");
+        List<Student> items = new ArrayList<>();
+        for (Map<String, String> row : CsvReader.readAll(file)) {
+            items.add(new Student(row.get("studentId"), row.get("firstName"),
+                    row.get("lastName")));
+        }
+        return items;
     }
 
     @Override
     public Optional<Student> findById(String id) throws IOException {
-        throw new UnsupportedOperationException("TODO: StudentRepository.findById");
+        for (Student item : findAll()) {
+            if (item.getStudentId().equals(id)) {
+                return Optional.of(item);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
     public void save(Student item) throws IOException {
-        throw new UnsupportedOperationException("TODO: StudentRepository.save");
+        if (item == null) {
+            throw new IllegalArgumentException("item must not be null");
+        }
+        List<Student> items = findAll();
+        boolean replaced = false;
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).getStudentId().equals(item.getStudentId())) {
+                items.set(i, item);
+                replaced = true;
+                break;
+            }
+        }
+        if (!replaced) {
+            items.add(item);
+        }
+        List<Map<String, String>> rows = new ArrayList<>();
+        for (Student existing : items) {
+            Map<String, String> row = new LinkedHashMap<>();
+            row.put("studentId", existing.getStudentId());
+            row.put("firstName", existing.getFirstName());
+            row.put("lastName", existing.getLastName());
+            rows.add(row);
+        }
+        CsvWriter.writeAll(file, List.of("studentId", "firstName", "lastName"), rows);
     }
 }
