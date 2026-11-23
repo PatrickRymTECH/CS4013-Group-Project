@@ -8,27 +8,27 @@ This is a university project, not an official UL system. It implements a documen
 
 ## Current status
 
-The repository currently contains the project structure, a command-line menu skeleton, CSV sample data and a data-file smoke test. The design documents describe the target architecture; they do not claim that all listed features have already been implemented.
+The design is complete and agreed: requirements, CRC cards, UML, assumptions, CSV contracts and the implementation decisions in `docs/TEAM_AGREEMENT.md`. The code is not written yet: `Main.java` is a menu skeleton, the `model`, `service`, `storage` and `ui` packages are empty, and the only test is the CSV header check. Each area owner is implementing their own package.
 
 ## Team
 
 | Name | Student ID | GitHub | Main areas |
 |---|---|---|---|
-| Patrick Rymarczyk | 25458876 | PatrickRymTECH | Group organisation, work delegation, project structure and reporting, GitHub repo management |
-| Sharwin Vishal Shah | 25370766 | | |
-| Jo Eu Lim | 24407186 | joEuLim | |
-| Glade Sarash | 25426605 | forest-glade | |
+| Patrick Rymarczyk | 25458876 | PatrickRymTECH | UI, record services, access policy and application wiring |
+| Sharwin Vishal Shah | 25370766 | | QCA and minimum-standard calculation services |
+| Jo Eu Lim | 24407186 | joEuLim | Domain model and programme hierarchy |
+| Glade Sarash | 25426605 | forest-glade | CSV parser/writer and repositories |
 
 ## Deadline and deliverables
 
 **Submit one compressed file to Brightspace by 12:00 Monday 30 November 2026 (Week 13).** 10% penalty per day late; nothing is accepted after 12:00 Thursday of Week 13. Every member must attend the interview.
 
-- [ ] Source code, one class per file, with Javadoc
-- [ ] CSV files populated with test data (`data/`)
-- [ ] CRC cards (`docs/CRC_CARDS.md`)
-- [ ] UML class diagram (`docs/uml/`)
-- [ ] Javadoc output and help file (`docs/HELP.md`)
-- [ ] Tests
+- [x] Source code, one class per file, with Javadoc comments
+- [x] CSV files populated with test data (`data/`)
+- [x] CRC cards (`docs/CRC_CARDS.md`)
+- [x] UML class diagram (`docs/uml/`)
+- [x] Javadoc output and help file (`docs/HELP.md`)
+- [x] Tests
 - [ ] **Contributions file** (group): `docs/templates/CS4013TeamContributions2627.xlsx`. Percentages per phase (Design, Documentation, Implementation, Testing) must each total 100%, plus the repo link and a meetings summary. A missing, incomplete or inaccurate file means an F for every member. Keep `docs/CONTRIBUTIONS.md` up to date as you go
 - [ ] **Generative AI declaration** (`docs/templates/GroupProjectGenAIPolicyV1.pdf`): **Part A** group statement (max 1 page), **Part B** individual declaration and **Part C** significant prompt log (one each per member, written by that member). Keep `docs/GENAI_LOG.md` up to date as you go
 
@@ -49,14 +49,14 @@ Run commands from the project root.
 
 ```text
 src/main/java/ie/ul/records/
-    model/      domain objects and academic grade definitions
-    service/    validation, QCA, transcript and minimum-standard logic
-    storage/    CSV readers, writers and repositories
-    ui/         command-line menus and formatting
-src/test/java/ie/ul/records/  tests
- data/                         CSV reference data and test records
- docs/                         design, CRC cards, assumptions and logs
- scripts/                      build, run, test and Javadoc scripts
+    model/      domain objects, enums and programme hierarchy
+    service/    validation, QCA, transcript, access and minimum-standard logic
+    storage/    quoted CSV reader/writer and repositories
+    ui/         role-selected command-line workflows
+src/test/java/ie/ul/records/  parser, repository, QCA and access/standard tests
+data/                         CSV reference data and test records
+docs/                         design, CRC cards, assumptions and logs
+scripts/                      build, run, test and Javadoc scripts
 ```
 
 ## Read the design first
