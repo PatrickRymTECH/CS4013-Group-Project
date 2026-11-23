@@ -15,7 +15,7 @@ The design is complete and agreed: requirements, CRC cards, UML, assumptions, CS
 | Name | Student ID | GitHub | Main areas |
 |---|---|---|---|
 | Patrick Rymarczyk | 25458876 | PatrickRymTECH | UI, record services, access policy and application wiring |
-| Sharwin Vishal Shah | 25370766 | | QCA and minimum-standard calculation services |
+| Sharwin Vishal Shah | 25370766 | Sharwin23| QCA and minimum-standard calculation services |
 | Jo Eu Lim | 24407186 | joEuLim | Domain model and programme hierarchy |
 | Glade Sarash | 25426605 | forest-glade | CSV parser/writer and repositories |
 

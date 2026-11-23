@@ -99,12 +99,12 @@ The following implementation decisions come from the team's decision sheet dated
 
 ### Area ownership
 
-| Area | Owner | Main responsibility |
+| Person| Classes| Tests|
 |---|---|---|
-| Model | Jo Eu Lim | Domain entities, enums, programme hierarchy and constructor validation |
-| Storage | Glade Sarash | `CsvReader`, `CsvWriter`, repositories and storage tests |
-| Calculation services | Sharwin Vishal Shah | `QcaService`, `ProgressionService`, `TranscriptService` and grade/QCA tests |
-| UI and record services | Patrick Rymarczyk | `Main`, CLI, student/programme/module/registration/result services, access policy and application wiring |
+| Joe Eu Lim| All of model: 6 enums, Student, Department, Module, Programme (abstract), UndergraduateProgramme, PostgraduateProgramme, ProgrammeModule, ProgrammeYearWeight, Registration, ModuleResult, GradeDefinition, QcaResult, StandardCheck, Transcript, UserContext. Then ui.CommandLineInterface| Model test|
+| Glade Sarash | All of storage: CsvReader, CsvWriter, Repository, AbstractCsvRepository and 7 repositories. Then service.GradeService and service.ResultService| CsvParserTest, RepositoryTest, GradeServiceTest|
+| Sharwin Vishal Shah| service.QcaService, service.ProgressionService, service.TranscriptService, service.RegistrationService| QcaCalculatorTest, MinimumStandardTest|
+| Patrick Rymarczyk| service.AccessPolicy, service.StudentService, service.ProgrammeService, service.ModuleService, Main; final integration run| AccessPolicyTest |
 
 Each owner writes, tests and explains the code for their own area. Record your actual work in the contributions spreadsheet and the development log as you go.
 
