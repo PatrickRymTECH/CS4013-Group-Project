@@ -15,7 +15,8 @@ public class AllTests {
         int failures = 0;
         failures += DataFilesTest.run();
         failures += ModelTest.run();
-        // failures += QcaCalculatorTest.run();   // add your tests like this
+        failures += QcaCalculatorTest.run();
+        failures += MinimumStandardTest.run();
 
         if (failures > 0) {
             System.out.println(failures + " test(s) failed.");
