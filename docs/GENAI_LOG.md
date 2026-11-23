@@ -42,6 +42,7 @@ Agree these as a team before copying them into the official form. Other members 
 | `docs/GENAI_LOG.md`, `docs/CONTRIBUTIONS.md` | Restructured around Parts A, B and C of the GenAI policy | Reviewed the structure; team to edit before the interview | Compared against the policy PDF |
 | `DESIGN.md`, `CRC_CARDS.md`, `ASSUMPTIONS.md`, `uml/class-diagram.mmd`, `README.md`, `data/programmes.csv` | Removed award classification, progression recommendations and board decisions; made `Programme` abstract with undergraduate and postgraduate subclasses | I decided the scope cut; chose to keep postgraduate programmes as a subclass | Read each file to check no award/board references remained and the design still covers the brief's core features |
 | `src/test/java/ie/ul/records/DataFilesTest.java` and `AllTests.java` | Created by Claude: Claude wrote both test classes on 05/11 (the CSV header smoke test and the runner that `scripts/test.sh` calls), and rewrote `DataFilesTest.java` on 23/11 for the reduced data model (nine files) | Removed `progression_reviews.csv` from the data folder | Ran `./scripts/test.sh`: all nine header checks passed |
+| `src/main/java/ie/ul/records/model/` | Copilot completed the constructor validation, programme subclass behaviour, `getQualityHours()` and `meetsMinimumStandard()` | *(Jo: changes made)* | *(Jo: e.g. `ModelTest` and `./scripts/test.sh` pass)* |
 
 **Member:** Sharwin Vishal Shah — *to be completed by Sharwin*
 
