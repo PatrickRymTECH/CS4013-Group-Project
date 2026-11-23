@@ -86,6 +86,7 @@ Only prompts that materially influenced a decision.
 | Date | Prompt | How output was used | Modifications made | Outcome |
 |---|---|---|---|---|
 | 23/11/26 | Asked ChatGPT to apply the implementation decision sheet to the project: area owners, repository contracts, QCA rounding, repeat-attempt selection and CSV parsing | Used its updates to the team agreement and design documents | Discarded the code it generated; none is in the submission | Partially accepted |
+| 23/11/26 | Asked GitHub Copilot to fix the failing `build-and-test` job caused by unfinished model classes | Used its completed model implementations to make `ModelTest` pass | *(Jo: what you changed or rejected)* | *(Jo: Accepted / Partially accepted)* |
 
 **Member:** Glade Sarash — *to be completed by Glade*
 
