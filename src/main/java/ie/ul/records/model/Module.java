@@ -28,8 +28,15 @@ public class Module {
             int credits,
             String departmentCode,
             String assessmentType) {
-        // TODO validate: text fields must not be null or blank
-        // TODO validate: credits must be greater than 0
+        if (moduleCode == null || moduleCode.isBlank()
+                || title == null || title.isBlank()
+                || departmentCode == null || departmentCode.isBlank()
+                || assessmentType == null || assessmentType.isBlank()) {
+            throw new IllegalArgumentException("module text fields must not be blank");
+        }
+        if (credits <= 0) {
+            throw new IllegalArgumentException("credits must be greater than 0");
+        }
         this.moduleCode = moduleCode;
         this.title = title;
         this.credits = credits;

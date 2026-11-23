@@ -30,13 +30,20 @@ public class StandardCheck {
             boolean allPrescribedCreditsAchieved,
             QcaResult qcaResult,
             List<String> deficientModules) {
-        // TODO validate: studentId must not be blank
-        // TODO validate: qcaResult and deficientModules must not be null (copy with List.copyOf)
+        if (studentId == null || studentId.isBlank()) {
+            throw new IllegalArgumentException("studentId must not be blank");
+        }
+        if (qcaResult == null) {
+            throw new IllegalArgumentException("qcaResult must not be null");
+        }
+        if (deficientModules == null) {
+            throw new IllegalArgumentException("deficientModules must not be null");
+        }
         this.studentId = studentId;
         this.qcaAtLeastMinimum = qcaAtLeastMinimum;
         this.allPrescribedCreditsAchieved = allPrescribedCreditsAchieved;
         this.qcaResult = qcaResult;
-        this.deficientModules = deficientModules;
+        this.deficientModules = List.copyOf(deficientModules);
     }
 
     /**
@@ -90,7 +97,6 @@ public class StandardCheck {
      * @return true only if both conditions are true
      */
     public boolean meetsMinimumStandard() {
-        // TODO true only if qcaAtLeastMinimum AND allPrescribedCreditsAchieved
-        return false;
+        return qcaAtLeastMinimum && allPrescribedCreditsAchieved;
     }
 }

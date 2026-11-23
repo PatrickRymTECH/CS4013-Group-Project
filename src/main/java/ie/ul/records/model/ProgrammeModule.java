@@ -37,10 +37,20 @@ public class ProgrammeModule {
             boolean required,
             String componentType,
             QcaTreatment qcaTreatment) {
-        // TODO validate: text fields must not be null or blank
-        // TODO validate: part must be 0 or more
-        // TODO validate: yearOfStudy must be 1 or more
-        // TODO validate: semester and qcaTreatment must not be null
+        if (programmeCode == null || programmeCode.isBlank()
+                || moduleCode == null || moduleCode.isBlank()
+                || componentType == null || componentType.isBlank()) {
+            throw new IllegalArgumentException("programme module text fields must not be blank");
+        }
+        if (part < 0) {
+            throw new IllegalArgumentException("part must be 0 or more");
+        }
+        if (yearOfStudy < 1) {
+            throw new IllegalArgumentException("yearOfStudy must be 1 or more");
+        }
+        if (semester == null || qcaTreatment == null) {
+            throw new IllegalArgumentException("semester and qcaTreatment must not be null");
+        }
         this.programmeCode = programmeCode;
         this.part = part;
         this.yearOfStudy = yearOfStudy;

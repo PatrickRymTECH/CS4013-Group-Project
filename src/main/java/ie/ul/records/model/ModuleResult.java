@@ -60,11 +60,27 @@ public class ModuleResult {
             boolean approved,
             String recordedBy,
             LocalDateTime recordedAt) {
-        // TODO validate: text fields must not be null or blank (except uncappedGradeCode)
-        // TODO validate: part must be 0 or more; yearOfStudy 1 or more
-        // TODO validate: attemptNumber must be 1 or more
-        // TODO validate: a blank uncappedGradeCode must be stored as null (this.uncappedGradeCode = blank ? null : value)
-        // TODO validate: semester, participationType and recordedAt must not be null
+        if (resultId == null || resultId.isBlank()
+                || studentId == null || studentId.isBlank()
+                || programmeCode == null || programmeCode.isBlank()
+                || moduleCode == null || moduleCode.isBlank()
+                || academicYear == null || academicYear.isBlank()
+                || gradeCode == null || gradeCode.isBlank()
+                || recordedBy == null || recordedBy.isBlank()) {
+            throw new IllegalArgumentException("module result text fields must not be blank");
+        }
+        if (part < 0) {
+            throw new IllegalArgumentException("part must be 0 or more");
+        }
+        if (yearOfStudy < 1) {
+            throw new IllegalArgumentException("yearOfStudy must be 1 or more");
+        }
+        if (attemptNumber < 1) {
+            throw new IllegalArgumentException("attemptNumber must be 1 or more");
+        }
+        if (semester == null || participationType == null || recordedAt == null) {
+            throw new IllegalArgumentException("semester, participationType and recordedAt must not be null");
+        }
         this.resultId = resultId;
         this.studentId = studentId;
         this.programmeCode = programmeCode;
@@ -76,7 +92,8 @@ public class ModuleResult {
         this.attemptNumber = attemptNumber;
         this.participationType = participationType;
         this.gradeCode = gradeCode;
-        this.uncappedGradeCode = uncappedGradeCode;
+        this.uncappedGradeCode = uncappedGradeCode == null || uncappedGradeCode.isBlank()
+                ? null : uncappedGradeCode;
         this.approved = approved;
         this.recordedBy = recordedBy;
         this.recordedAt = recordedAt;

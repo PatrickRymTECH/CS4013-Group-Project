@@ -22,7 +22,11 @@ public class Student {
     public Student(String studentId,
             String firstName,
             String lastName) {
-        // TODO validate: text fields must not be null or blank
+        if (studentId == null || studentId.isBlank()
+                || firstName == null || firstName.isBlank()
+                || lastName == null || lastName.isBlank()) {
+            throw new IllegalArgumentException("student text fields must not be blank");
+        }
         this.studentId = studentId;
         this.firstName = firstName;
         this.lastName = lastName;
