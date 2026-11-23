@@ -14,6 +14,7 @@ public class AllTests {
     public static void main(String[] args) {
         int failures = 0;
         failures += DataFilesTest.run();
+        failures += ModelTest.run();
         // failures += QcaCalculatorTest.run();   // add your tests like this
 
         if (failures > 0) {
