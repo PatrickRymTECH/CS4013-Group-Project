@@ -73,11 +73,16 @@ classDiagram
         -BigDecimal nonQualityHours
     }
     class StandardCheck {
+        -String studentId
         -boolean qcaAtLeastMinimum
         -boolean allPrescribedCreditsAchieved
-        +meetsStandard() boolean
+        +meetsMinimumStandard() boolean
     }
-    class Transcript
+    class Transcript {
+        +getProgramme() Programme
+        +getSemesterQcas() Map
+        +getCumulativeQca() QcaResult
+    }
     class UserContext
     class UserRole {
         <<enumeration>>
@@ -103,6 +108,7 @@ classDiagram
     class CsvReader
     class CsvWriter
     class StudentRepository
+    class DepartmentRepository
     class ProgrammeRepository
     class ModuleRepository
     class RegistrationRepository
@@ -148,6 +154,8 @@ classDiagram
 %% storage
     StudentRepository --> CsvReader
     StudentRepository --> CsvWriter
+    DepartmentRepository --> CsvReader
+    DepartmentRepository --> CsvWriter
     ProgrammeRepository --> CsvReader
     ProgrammeRepository ..> UndergraduateProgramme : creates
     ProgrammeRepository ..> PostgraduateProgramme : creates

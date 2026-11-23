@@ -60,7 +60,7 @@ We identified the three main user groups and discussed the academic information 
 
 We discussed the overall system architecture and established that a layered design would be appropriate. We also agreed that the first release should focus on taught programmes, with unresolved academic-rule assumptions documented separately rather than treated as confirmed requirements.
 
-Following this meeting, the initial design documentation was developed further to provide a clearer foundation for the implementation stage. The original short `DESIGN.md` draft was expanded to document the system requirements, user roles, architecture, academic rules and proposed data structures. The CRC cards and assumptions documentation were also revised to provide a clearer foundation for implementation.
+Following this meeting, the original short `DESIGN.md` draft was expanded to document the system requirements, user roles, architecture, academic rules and proposed data structures. The CRC cards and assumptions documentation were also revised to provide a clearer foundation for the implementation stage.
 
 ### 18/11/26, 20:00–23:00, online (Discord): Further project development
 
@@ -76,16 +76,69 @@ The meeting helped establish a more detailed design that could guide implementat
 
 The project test script was also run successfully after the sample CSV schemas, fixtures and associated smoke test had been updated.
 
-### 21/11/26, 13:00-15:00, online (Discord): Project reworks and scope cuts
+### 21/11/26, 13:00–15:00, online (Discord): Project rework and scope cut
 
-**Attendees:**  Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim and Glade Sarash.
+**Attendees:** Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim and Glade Sarash.
 
-This point marks the end of the "prep" or structre part of the project and we are ready to code starting monday. However after debrief we have decided that we are trying to acomplish more than we could do ourselfs, and decided to cut the scope of the project and delegate our time into less good quality code rather than more bad quality code
+This meeting marked the end of the preparation and structure stage of the project, and we agreed to start coding on Monday. After a debrief, we decided that we were trying to accomplish more than we could realistically build ourselves. We agreed to cut the scope of the project and spend our time on fewer features done well, rather than many features done badly.
 
-changes
+Changes agreed:
 
-Gone: award classification, progression recommendations and board decisions.
-Kept: the minimum-standard check (QCA ≥ 2.00 plus all prescribed credits), which the brief requires.
-Postgraduate: stays as a small subclass. Programme is now abstract, with UndergraduateProgramme (QCA weighted by year) and PostgraduateProgramme (unweighted).
+- **Removed:** award classification, progression recommendations and examination-board decisions.
+- **Kept:** the minimum-standard check (cumulative QCA ≥ 2.00 plus all prescribed credits), which the brief requires.
+- **Postgraduate programmes:** kept as a small subclass. `Programme` becomes abstract, with `UndergraduateProgramme` (QCA weighted by year) and `PostgraduateProgramme` (unweighted).
 
 
+
+
+
+
+## Implementation decisions adopted from the 23/11/26 decision sheet
+
+The following implementation decisions come from the team's decision sheet dated 23/11/26 and were recorded here by Jo Eu Lim. This section records the decisions and contracts; it does not claim that a separate call took place.
+
+### Area ownership
+
+| Area | Owner | Main responsibility |
+|---|---|---|
+| Model | Jo Eu Lim | Domain entities, enums, programme hierarchy and constructor validation |
+| Storage | Glade Sarash | `CsvReader`, `CsvWriter`, repositories and storage tests |
+| Calculation services | Sharwin Vishal Shah | `QcaService`, `ProgressionService`, `TranscriptService` and grade/QCA tests |
+| UI and record services | Patrick Rymarczyk | `Main`, CLI, student/programme/module/registration/result services, access policy and application wiring |
+
+Each owner writes, tests and explains the code for their own area. Record your actual work in the contributions spreadsheet and the development log as you go.
+
+### Agreed implementation contracts
+
+- `Programme` is abstract and provides `usesYearWeighting()` and `getLevelName()`.
+- Each repository exposes `findAll()`, `findById(String)` and `save(T)`.
+- `QcaService` exposes `semesterQca(String studentId, String academicYear, Semester semester)` and `cumulativeQca(String studentId)`.
+- `ProgressionService` exposes `StandardCheck check(String studentId)` and `List<StandardCheck> studentsBelowStandard()`; `StandardCheck` carries the student ID and the reasons.
+- `StudentService`, `ProgrammeService` and `ModuleService` expose `create(...)` and `find(String id)` for menu options 1–3 and 10–12.
+- Every role check goes through `AccessPolicy`, never directly in the CLI.
+- `TranscriptService` exposes `build(String studentId)`.
+- The `DepartmentRepository` is included explicitly because `Department` and `departments.csv` are part of the project. `ProgrammeRepository` reads programme-module mappings and year weights.
+
+### QCA policy
+
+- Use `BigDecimal` for QPV, QCS, weighted totals and QCA.
+- Keep intermediate arithmetic exact and round only the final QCA to two decimal places using `RoundingMode.HALF_UP`.
+- Compare the rounded QCA with `2.00` using `compareTo`.
+- Return a not-calculable result when the denominator is zero.
+- Count approved results only. For QCA, select the latest approved attempt for each student/programme/module: highest attempt number, then latest recorded timestamp. Keep approved attempt history available to transcripts.
+- `P` and `N` use `NON_QUALITY` treatment. Administrative grades are never silently converted to QPV 0.00; `REVIEW_REQUIRED` stops calculation.
+
+### CSV policy
+
+- Implement the team's own `CsvReader` and `CsvWriter`; do not add a CSV dependency.
+- Support quoted commas, escaped double quotes and empty fields, including trailing empty fields.
+- Read rows as maps keyed by header names and report malformed rows with the file and line number.
+- Embedded line breaks inside quoted values are unsupported; the writer rejects them.
+- Write through a temporary file and replace the target after the write succeeds.
+
+### Rules for all owners
+
+- One public class per file, with Javadoc on every public class and method.
+- Pull before starting work and before pushing; commit several times a week under the member's own name.
+- Add each new test class to `AllTests.java`; `./scripts/test.sh` must pass before every push.
+- Record significant AI use in the relevant member's section of `GENAI_LOG.md` as it happens.

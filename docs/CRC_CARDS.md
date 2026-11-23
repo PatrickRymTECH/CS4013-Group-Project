@@ -100,14 +100,14 @@ These cards describe the agreed target design for this release: undergraduate ta
 
 | Responsibilities | Collaborators |
 |---|---|
-| Hold the result of the minimum-standard check: whether QCA is at least 2.00, whether all prescribed credits are achieved, and the deficient modules | ProgressionService, QcaResult, ModuleResult |
+| Hold the result of the minimum-standard check for one student: the student ID, whether QCA is at least 2.00, whether all prescribed credits are achieved, the QCA used and the deficient modules | ProgressionService, QcaResult, ModuleResult |
 
 ### Transcript
 **Superclass / interfaces:** none
 
 | Responsibilities | Collaborators |
 |---|---|
-| Present a student's approved result history, semester/cumulative QCA and clear grade/status descriptions | TranscriptService, Student, Registration, ModuleResult, QcaResult |
+| Hold a student's programme (and its level), approved result history in date order, a QCA for each semester and the cumulative QCA | TranscriptService, Student, Programme, ModuleResult, QcaResult |
 
 ## Service layer
 
@@ -158,7 +158,7 @@ These cards describe the agreed target design for this release: undergraduate ta
 
 | Responsibilities | Collaborators |
 |---|---|
-| Calculate semester and cumulative QCA; apply quality vs non-quality treatment; apply year weights only when `programme.usesYearWeighting()` is true | Programme, ModuleResult, GradeDefinition, ProgrammeModule, ProgrammeYearWeight, QcaResult |
+| Calculate semester and cumulative QCA using `BigDecimal`; count only approved latest attempts; round final QCA once to scale 2 with HALF_UP; apply non-quality treatment and undergraduate year weights | Programme, ModuleResult, GradeDefinition, ProgrammeModule, ProgrammeYearWeight, QcaResult |
 
 ### TranscriptService
 **Superclass / interfaces:** none
@@ -172,14 +172,14 @@ These cards describe the agreed target design for this release: undergraduate ta
 
 | Responsibilities | Collaborators |
 |---|---|
-| Check whether a student meets the minimum performance standard; list all students below it with the reason; does not recommend or decide an outcome | QcaService, ModuleResult, ProgrammeModule, RegistrationRepository, StandardCheck |
+| Check rounded cumulative QCA and prescribed credits through the latest semester with an approved result; list students below standard; does not recommend or decide an outcome | QcaService, ModuleResult, ProgrammeModule, RegistrationRepository, StandardCheck |
 
 ### AccessPolicy
 **Superclass / interfaces:** none
 
 | Responsibilities | Collaborators |
 |---|---|
-| Decide whether a role may view a transcript, enter results or manage academic reference data; enforce own-record restriction for students | UserContext, UserRole, Student, ModuleResult |
+| Hold every role check, so the CLI never decides permissions: adding records (ADMIN), registering students (DEPARTMENT, ADMIN), entering results (FACULTY, ADMIN), viewing a student's records (students only their own) and listing students below standard (DEPARTMENT, ADMIN) | UserContext, UserRole, CommandLineInterface |
 
 ## Storage and user interface
 
@@ -188,14 +188,21 @@ These cards describe the agreed target design for this release: undergraduate ta
 
 | Responsibilities | Collaborators |
 |---|---|
-| Read/write CSV according to quoted-field rules; handle commas, escaped quotes, empty fields and line breaks; report malformed rows clearly | All repositories |
+| Parse one physical CSV line at a time; support quoted commas, escaped quotes, empty fields and CRLF; report malformed rows with file and line number. Embedded line breaks inside quoted fields are unsupported | All repositories |
 
 ### Repositories
 **Superclass / interfaces:** repository classes may implement small repository interfaces if useful
 
 | Responsibilities | Collaborators |
 |---|---|
-| Load and save one record type; map CSV rows to domain objects; enforce file-level uniqueness constraints; `ProgrammeRepository` creates the correct `Programme` subclass from `level` | CsvReader, CsvWriter, domain model |
+| Load and save one record type through `findAll()`, `findById(String)` and `save(T)`; map header-keyed CSV rows to domain objects. `ProgrammeRepository` creates the correct `Programme` subclass and reads programme curriculum/year-weight configuration | CsvReader, CsvWriter, domain model |
+
+### DepartmentRepository
+**Superclass / interfaces:** `AbstractCsvRepository<Department>`
+
+| Responsibilities | Collaborators |
+|---|---|
+| Load and save department reference records from `departments.csv` using `departmentCode` as the identifier | CsvReader, CsvWriter, Department |
 
 ### CommandLineInterface
 **Superclass / interfaces:** none
