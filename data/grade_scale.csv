@@ -10,8 +10,8 @@ C3,ACADEMIC,2.00,true,false,false,QUALITY,Minimally acceptable performance
 D1,ACADEMIC,1.60,true,true,false,QUALITY,Weak performance (compensating fail)
 F,ACADEMIC,0.00,false,false,true,QUALITY,Fail (no compensation)
 NG,ACADEMIC,0.00,false,false,true,QUALITY,Fail (no compensation)
-P,ACADEMIC,,true,false,false,REVIEW_REQUIRED,Pass on a pass/fail basis
-N,ACADEMIC,,false,false,true,REVIEW_REQUIRED,Fail on a pass/fail basis
+P,ACADEMIC,,true,false,false,NON_QUALITY,Pass on a pass/fail basis
+N,ACADEMIC,,false,false,true,NON_QUALITY,Fail on a pass/fail basis
 EX,ADMINISTRATIVE,,true,false,false,REVIEW_REQUIRED,Exempted with full credits
 R,ADMINISTRATIVE,,false,false,false,REVIEW_REQUIRED,Repeating module status
 G,ADMINISTRATIVE,,false,false,false,NON_QUALITY,Audit
