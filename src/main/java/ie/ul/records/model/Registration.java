@@ -31,10 +31,20 @@ public class Registration {
             int part,
             int yearOfStudy,
             RegistrationStatus registrationStatus) {
-        // TODO validate: text fields must not be null or blank
-        // TODO validate: part must be 0 or more
-        // TODO validate: yearOfStudy must be 1 or more
-        // TODO validate: registrationStatus must not be null
+        if (studentId == null || studentId.isBlank()
+                || programmeCode == null || programmeCode.isBlank()
+                || academicYear == null || academicYear.isBlank()) {
+            throw new IllegalArgumentException("registration text fields must not be blank");
+        }
+        if (part < 0) {
+            throw new IllegalArgumentException("part must be 0 or more");
+        }
+        if (yearOfStudy < 1) {
+            throw new IllegalArgumentException("yearOfStudy must be 1 or more");
+        }
+        if (registrationStatus == null) {
+            throw new IllegalArgumentException("registrationStatus must not be null");
+        }
         this.studentId = studentId;
         this.programmeCode = programmeCode;
         this.academicYear = academicYear;

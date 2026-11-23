@@ -25,8 +25,7 @@ public class UndergraduateProgramme extends Programme {
      */
     @Override
     public boolean usesYearWeighting() {
-        // TODO return the value from DESIGN.md section 2.3
-        return false;
+        return true;
     }
 
     /**
@@ -36,7 +35,6 @@ public class UndergraduateProgramme extends Programme {
      */
     @Override
     public String getLevelName() {
-        // TODO return the level name from DESIGN.md section 2.3
-        return "";
+        return "Undergraduate";
     }
 }

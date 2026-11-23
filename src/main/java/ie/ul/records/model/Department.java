@@ -19,7 +19,10 @@ public class Department {
      */
     public Department(String departmentCode,
             String name) {
-        // TODO validate: text fields must not be null or blank
+        if (departmentCode == null || departmentCode.isBlank()
+                || name == null || name.isBlank()) {
+            throw new IllegalArgumentException("department text fields must not be blank");
+        }
         this.departmentCode = departmentCode;
         this.name = name;
     }

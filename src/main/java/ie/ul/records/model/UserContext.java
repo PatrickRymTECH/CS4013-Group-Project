@@ -19,8 +19,12 @@ public class UserContext {
      */
     public UserContext(UserRole role,
             String userId) {
-        // TODO validate: role must not be null
-        // TODO validate: userId must not be null or blank
+        if (role == null) {
+            throw new IllegalArgumentException("role must not be null");
+        }
+        if (userId == null || userId.isBlank()) {
+            throw new IllegalArgumentException("userId must not be blank");
+        }
         this.role = role;
         this.userId = userId;
     }

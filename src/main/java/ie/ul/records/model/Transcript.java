@@ -1,7 +1,9 @@
 package ie.ul.records.model;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Collections;
 
 /**
  * A student's transcript, built from stored records.
@@ -31,11 +33,14 @@ public class Transcript {
             List<ModuleResult> results,
             Map<String, QcaResult> semesterQcas,
             QcaResult cumulativeQca) {
-        // TODO validate: no argument may be null (defensively copy the list and map)
+        if (student == null || programme == null || results == null
+                || semesterQcas == null || cumulativeQca == null) {
+            throw new IllegalArgumentException("transcript arguments must not be null");
+        }
         this.student = student;
         this.programme = programme;
-        this.results = results;
-        this.semesterQcas = semesterQcas;
+        this.results = List.copyOf(results);
+        this.semesterQcas = Collections.unmodifiableMap(new LinkedHashMap<>(semesterQcas));
         this.cumulativeQca = cumulativeQca;
     }
 

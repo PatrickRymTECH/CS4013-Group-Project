@@ -36,10 +36,18 @@ public class GradeDefinition {
             boolean compensationAllowed,
             boolean deficient,
             QcaTreatment qcaTreatment) {
-        // TODO validate: text fields must not be null or blank
-        // TODO validate: qpv must not be negative when present
-        // TODO validate: a QUALITY grade must have a QPV; P, N and administrative grades may have a null QPV
-        // TODO validate: gradeType and qcaTreatment must not be null
+        if (gradeCode == null || gradeCode.isBlank()) {
+            throw new IllegalArgumentException("gradeCode must not be blank");
+        }
+        if (gradeType == null || qcaTreatment == null) {
+            throw new IllegalArgumentException("gradeType and qcaTreatment must not be null");
+        }
+        if (qpv != null && qpv.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("qpv must not be negative");
+        }
+        if (qcaTreatment == QcaTreatment.QUALITY && qpv == null) {
+            throw new IllegalArgumentException("QUALITY grade must have a QPV");
+        }
         this.gradeCode = gradeCode;
         this.gradeType = gradeType;
         this.qpv = qpv;

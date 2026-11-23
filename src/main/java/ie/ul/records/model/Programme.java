@@ -20,7 +20,14 @@ public abstract class Programme {
      * @throws IllegalArgumentException if any argument is invalid
      */
     protected Programme(String programmeCode, String title, int durationYears, String departmentCode) {
-        // TODO validate: text fields not null or blank; durationYears greater than 0
+        if (programmeCode == null || programmeCode.isBlank()
+                || title == null || title.isBlank()
+                || departmentCode == null || departmentCode.isBlank()) {
+            throw new IllegalArgumentException("programme text fields must not be blank");
+        }
+        if (durationYears <= 0) {
+            throw new IllegalArgumentException("durationYears must be greater than 0");
+        }
         this.programmeCode = programmeCode;
         this.title = title;
         this.durationYears = durationYears;

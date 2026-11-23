@@ -33,12 +33,21 @@ public class QcaResult {
             BigDecimal nonQualityHours,
             boolean calculable,
             String note) {
-        // TODO validate: amounts must not be null (use BigDecimal.ZERO for not-calculable results)
-        // TODO validate: if calculable is false, qca should be null
-        this.qca = qca;
-        this.qualityCreditScore = qualityCreditScore;
-        this.attemptedHours = attemptedHours;
-        this.nonQualityHours = nonQualityHours;
+        if (!calculable) {
+            this.qca = null;
+            this.qualityCreditScore = qualityCreditScore == null ? BigDecimal.ZERO : qualityCreditScore;
+            this.attemptedHours = attemptedHours == null ? BigDecimal.ZERO : attemptedHours;
+            this.nonQualityHours = nonQualityHours == null ? BigDecimal.ZERO : nonQualityHours;
+        } else {
+            if (qca == null || qualityCreditScore == null || attemptedHours == null
+                    || nonQualityHours == null) {
+                throw new IllegalArgumentException("calculable QCA amounts must not be null");
+            }
+            this.qca = qca;
+            this.qualityCreditScore = qualityCreditScore;
+            this.attemptedHours = attemptedHours;
+            this.nonQualityHours = nonQualityHours;
+        }
         this.calculable = calculable;
         this.note = note;
     }
@@ -103,7 +112,6 @@ public class QcaResult {
      * @return quality hours
      */
     public BigDecimal getQualityHours() {
-        // TODO return attemptedHours minus nonQualityHours (BigDecimal.subtract)
-        return BigDecimal.ZERO;
+        return attemptedHours.subtract(nonQualityHours);
     }
 }
