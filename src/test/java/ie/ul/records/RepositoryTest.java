@@ -1,5 +1,6 @@
 package ie.ul.records;
 
+import ie.ul.records.model.PostgraduateProgramme;
 import ie.ul.records.model.Programme;
 import ie.ul.records.model.Student;
 import ie.ul.records.model.UndergraduateProgramme;
@@ -36,7 +37,7 @@ public class RepositoryTest {
             sampleDataCounts();
             programmeSubclass();
             studentSaveAndReload();
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
             System.out.println("FAIL repository test stopped: " + e.getMessage());
             failures++;
         }
@@ -58,6 +59,12 @@ public class RepositoryTest {
         check("TEST-UG1 is found", found.isPresent());
         check("TEST-UG1 is an UndergraduateProgramme",
                 found.isPresent() && found.get() instanceof UndergraduateProgramme);
+
+        Optional<Programme> postgraduate = new ProgrammeRepository().findById("TEST-PG1");
+        check("TEST-PG1 is found", postgraduate.isPresent());
+        check("TEST-PG1 is a PostgraduateProgramme",
+                postgraduate.isPresent()
+                        && postgraduate.get() instanceof PostgraduateProgramme);
     }
 
     private static void studentSaveAndReload() throws IOException {
