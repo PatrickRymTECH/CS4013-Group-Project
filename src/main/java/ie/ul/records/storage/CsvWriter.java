@@ -15,7 +15,15 @@ public final class CsvWriter {
     private CsvWriter() {
     }
 
-    /** Writes a complete CSV atomically. */
+    /**
+     * Writes a complete CSV file. The data goes to a temporary file first, which then
+     * replaces the target, so a failed write cannot leave a half-written file.
+     *
+     * @param file the CSV file to write
+     * @param header the column names, in order
+     * @param rows the data rows, each keyed by column name; a missing column is written as empty
+     * @throws IOException if a value contains a line break or the file cannot be written
+     */
     public static void writeAll(Path file, List<String> header,
             List<Map<String, String>> rows) throws IOException {
         List<String> lines = new ArrayList<>();
