@@ -13,7 +13,9 @@ import java.util.Optional;
 /**
  * CSV persistence for Registration, stored in {@code data/registrations.csv}. The ID is student ID + programme code + academic year joined together.
  *
- * <p>STUB: the signatures are agreed and final; the bodies are still to be written.</p>
+ * <p>A registration has no single ID column, so the ID is built from the three fields
+ * above. {@code save} replaces the registration with the same ID, or adds a new one.
+ * {@code findByStudent} returns every registration of one student.</p>
  */
 public class RegistrationRepository implements Repository<Registration> {
 

@@ -12,7 +12,8 @@ import java.util.Optional;
 /**
  * CSV persistence for Student, stored in {@code data/students.csv}. The ID is {@code studentId}.
  *
- * <p>STUB: the signatures are agreed and final; the bodies are still to be written.</p>
+ * <p>Each row becomes a {@code Student}. {@code save} replaces the row with the same
+ * student ID, or adds a new row if there is none.</p>
  */
 public class StudentRepository implements Repository<Student> {
 

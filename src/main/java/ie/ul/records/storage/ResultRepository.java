@@ -15,7 +15,10 @@ import java.util.Optional;
 /**
  * CSV persistence for ModuleResult, stored in {@code data/results.csv}. The ID is {@code resultId}.
  *
- * <p>STUB: the signatures are agreed and final; the bodies are still to be written.</p>
+ * <p>Each row is one attempt at a module. Rows are keyed by {@code resultId}, so a repeat
+ * attempt with a new ID is added and earlier attempts are kept. Booleans, enums and the
+ * {@code recordedAt} timestamp are parsed on load. {@code findApprovedByStudent} returns
+ * all approved attempts of one student.</p>
  */
 public class ResultRepository implements Repository<ModuleResult> {
 

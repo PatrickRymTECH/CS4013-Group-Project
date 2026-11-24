@@ -19,7 +19,10 @@ import java.util.Optional;
 /**
  * CSV persistence for Programme, stored in {@code data/programmes.csv}. The ID is {@code programmeCode}; the {@code level} column decides which {@code Programme} subclass is created.
  *
- * <p>STUB: the signatures are agreed and final; the bodies are still to be written.</p>
+ * <p>{@code findAll} throws {@code IllegalArgumentException} for an unknown level.
+ * {@code save} replaces the row with the same programme code, or adds a new row. The
+ * extra methods {@code findProgrammeModules} and {@code findYearWeights} read
+ * {@code programme_modules.csv} and {@code programme_year_weights.csv} from the same folder.</p>
  */
 public class ProgrammeRepository implements Repository<Programme> {
 

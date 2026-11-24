@@ -15,7 +15,9 @@ import java.util.Optional;
 /**
  * CSV persistence for GradeDefinition, stored in {@code data/grade_scale.csv}. The ID is {@code gradeCode}; an empty {@code qpv} becomes null.
  *
- * <p>STUB: the signatures are agreed and final; the bodies are still to be written.</p>
+ * <p>Each row becomes a {@code GradeDefinition}, with a blank {@code qpv} read as null and
+ * the true/false columns parsed strictly. {@code save} replaces the row with the same
+ * grade code, or adds a new row.</p>
  */
 public class GradeDefinitionRepository implements Repository<GradeDefinition> {
 

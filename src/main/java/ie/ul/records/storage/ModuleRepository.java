@@ -12,7 +12,8 @@ import java.util.Optional;
 /**
  * CSV persistence for Module, stored in {@code data/modules.csv}. The ID is {@code moduleCode}.
  *
- * <p>STUB: the signatures are agreed and final; the bodies are still to be written.</p>
+ * <p>Each row becomes a {@code Module}; the {@code credits} column is read as a whole
+ * number. {@code save} replaces the row with the same module code, or adds a new row.</p>
  */
 public class ModuleRepository implements Repository<Module> {
 

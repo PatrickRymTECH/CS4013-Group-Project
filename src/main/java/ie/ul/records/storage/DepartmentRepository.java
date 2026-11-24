@@ -12,7 +12,8 @@ import java.util.Optional;
 /**
  * CSV persistence for Department, stored in {@code data/departments.csv}. The ID is {@code departmentCode}.
  *
- * <p>STUB: the signatures are agreed and final; the bodies are still to be written.</p>
+ * <p>Each row becomes a {@code Department}. {@code save} replaces the row with the same
+ * department code, or adds a new row if there is none.</p>
  */
 public class DepartmentRepository implements Repository<Department> {
 
