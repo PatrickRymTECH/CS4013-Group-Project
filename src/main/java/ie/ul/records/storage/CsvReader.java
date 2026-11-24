@@ -55,7 +55,13 @@ public final class CsvReader {
         return rows;
     }
 
-    /** Convenience instance form. */
+    /**
+     * Instance-style convenience for {@link #readAll(Path)}.
+     *
+     * @param file CSV file
+     * @return rows in file order
+     * @throws IOException if the file cannot be read or its CSV is malformed
+     */
     public List<Map<String, String>> readAllFile(Path file) throws IOException {
         return readAll(file);
     }
