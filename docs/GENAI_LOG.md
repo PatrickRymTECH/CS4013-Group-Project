@@ -29,7 +29,7 @@ Agree these as a team before copying them into the official form. Other members 
 |---|---|
 | AI tools used | Claude (Anthropic), Github CoPilot and ChatGPT (OpenAI) |
 | Main purposes of use | Resolving a version conflict and generating the initial project scaffold; restructuring the GenAI and contributions logs around the GenAI policy; reviewing and reducing the project scope; updating the CSV header test to match the reduced data model; applying the agreed implementation decisions to the design documents and team agreement; aligning the menu skeleton, help file and Javadoc scripts with those decisions. |
-| Components influenced by AI | Repo scaffold (folder layout, build/test/Javadoc scripts, CI workflow, docs templates, CSV headers and sample data, `Main.java` menu skeleton). Test code: Claude created `DataFilesTest.java` and `AllTests.java`. Structure of `GENAI_LOG.md` and `CONTRIBUTIONS.md`. Scope reduction across `DESIGN.md`, `CRC_CARDS.md`, `ASSUMPTIONS.md`, `uml/class-diagram.mmd`, `README.md` and `programmes.csv`. Updated header list in `DataFilesTest`. Implementation decisions in `TEAM_AGREEMENT.md` and the matching updates to `DESIGN.md`, `CRC_CARDS.md` and the UML diagram (ChatGPT, Jo). The menu and role table in `HELP.md`, the find options in the `Main.java` skeleton and the Javadoc scripts (Claude, Patrick). Code drafts produced along the way were discarded: no AI-generated implementation code is in the submission. |
+| Components influenced by AI | Repo scaffold (folder layout, build/test/Javadoc scripts, CI workflow, docs templates, CSV headers and sample data, `Main.java` menu skeleton). Test code: Claude created `DataFilesTest.java` and `AllTests.java`. Structure of `GENAI_LOG.md` and `CONTRIBUTIONS.md`. Scope reduction across `DESIGN.md`, `CRC_CARDS.md`, `ASSUMPTIONS.md`, `uml/class-diagram.mmd`, `README.md` and `programmes.csv`. Updated header list in `DataFilesTest`. Implementation decisions in `TEAM_AGREEMENT.md` and the matching updates to `DESIGN.md`, `CRC_CARDS.md` and the UML diagram (ChatGPT, Jo). The menu and role table in `HELP.md`, the find options in the `Main.java` skeleton and the Javadoc scripts (Claude, Patrick). Sharwin's `QcaService`, `ProgressionService`, `TranscriptService`, `RegistrationService` and their tests were written by Claude from the implementation plan. Code drafts produced along the way were discarded: no AI-generated implementation code is in the submission. |
 | How AI outputs were verified | Every AI-produced file was read and checked against our own earlier work, the CS4013 project brief and the UL 2026/27 handbook. Formatting and content errors were corrected by hand. The project was built and run in IntelliJ, and `./scripts/test.sh` was run after changes to the data files and tests. |
 
 ## Significant AI-assisted contributions (individual, one table per member)
@@ -45,11 +45,12 @@ Agree these as a team before copying them into the official form. Other members 
 | `service/AccessPolicy.java`, `StudentService.java`, `ProgrammeService.java`, `ModuleService.java`, `AccessPolicyTest.java`, `RecordServicesTest.java` | Written by Claude from the contracts in the implementation plan | *(Patrick: changes made)* | All tests pass; Javadoc builds |
 
 
-**Member:** Sharwin Vishal Shah — *to be completed by Sharwin*
+**Member:** Sharwin Vishal Shah — *drafted from the work done with Claude; Sharwin to check and edit*
 
 | Artefact | Nature of AI assistance | Changes made by student | Validation method |
 |---|---|---|---|
-| | | | |
+| `service/QcaService.java`, `ProgressionService.java`, `TranscriptService.java`, `RegistrationService.java`, `QcaCalculatorTest.java`, `MinimumStandardTest.java` | Written by Claude from the implementation plan and the model and storage classes in the repository | *(Sharwin: changes made)* | Claude ran `QcaCalculatorTest` (all checks passed) and ran `MinimumStandardTest` against temporary stand-in repositories, because the storage classes were unfinished; *(Sharwin: add how you ran `./scripts/test.sh` and reviewed the code)* |
+| `TranscriptServiceTest.java`, `RegistrationServiceTest.java`, contract entries for `QcaService.calculate` and `latestAttempts` in `TEAM_AGREEMENT.md` | Tests written by Claude from the checklist in the implementation plan; contract wording drafted by Claude | *(Sharwin: changes made)* | Claude ran both tests against the same stand-in repositories and confirmed `data/` was unchanged; *(Sharwin: add your own checks)* |
 
 **Member:** Jo Eu Lim — *drafted from Jo's account of the work; Jo to check and edit*
 
@@ -79,11 +80,12 @@ Only prompts that materially influenced a decision.
 | 23/11/26 | Asked Claude to review a code draft against the agreed design, then to discard the draft so the team writes the implementation | Kept only documentation changes: the menu and role table in `HELP.md`, find options 10–12 in the `Main.java` skeleton, extra contract lines in `TEAM_AGREEMENT.md`, and Javadoc scripts set to public/protected members | All draft code discarded | Partially accepted |
 | 24/11/26 | Asked Claude to write my assigned service classes (`AccessPolicy` and the student, programme and module services) and their tests, so the CLI could be built | Used as written, then studied to be able to explain them | *(Patrick: any changes you make)* | Accepted |
 
-**Member:** Sharwin Vishal Shah — *to be completed by Sharwin*
+**Member:** Sharwin Vishal Shah — *drafted from the work done with Claude; Sharwin to check and edit*
 
 | Date | Prompt | How output was used | Modifications made | Outcome |
 |---|---|---|---|---|
-| | | | | |
+| 23/11/26 | Uploaded the project and the implementation plan, asked Claude to read everything, then asked it to write my part: `QcaService`, `ProgressionService`, `TranscriptService`, `RegistrationService`, `QcaCalculatorTest` and `MinimumStandardTest` | Used the classes and tests as written | *(Sharwin: what you changed or rejected)* | *(Sharwin: Accepted / Partially accepted)* |
+| 24/11/26 | Asked Claude to add `TranscriptServiceTest` and `RegistrationServiceTest`, record `QcaService.latestAttempts` in the contracts, and add my rows to the contributions and GenAI logs | Used both test classes as written; used the drafted log rows and contract wording | *(Sharwin: what you changed or rejected)* | *(Sharwin: Accepted / Partially accepted)* |
 
 **Member:** Jo Eu Lim — *drafted from Jo's account of the work; Jo to check and edit*
 
@@ -110,9 +112,9 @@ Only prompts that materially influenced a decision.
 
 **Sharwin Vishal Shah**
 
-- Tools used:
+- Tools used: Claude
 - Approximate frequency:
-- Tasks supported by AI:
+- Tasks supported by AI: writing `QcaService`, `ProgressionService`, `TranscriptService`, `RegistrationService` and their four test classes; drafting my rows in the contributions and GenAI logs
 - How AI improved my work:
 - Outputs I modified or rejected:
 
@@ -145,3 +147,5 @@ Only prompts that materially influenced a decision.
 | 23/11/26 | Patrick Rymarczyk | Claude | Asked Claude to review a code draft against the agreed design, then to discard the draft so the team writes the implementation | Kept only documentation changes: menu and role table in `HELP.md`, find options 10–12 in the `Main.java` skeleton, extra contract lines in `TEAM_AGREEMENT.md`, Javadoc scripts set to public/protected | Ran `./scripts/test.sh`: build OK, all nine CSV header checks passed; checked no draft code remains |
 | 23/11/26 | Jo Eu Lim | GitHub Copilot | Asked Copilot to fix the failing `build-and-test` job on the model branch, where `ModelTest` failed because the model classes were unfinished | Copilot completed the model classes: constructor validation (blank text, null enums, invalid numbers, missing objects), undergraduate year weighting and level names, `QcaResult.getQualityHours()`, `StandardCheck.meetsMinimumStandard()`, defensive copying of lists and maps, blank uncapped grades stored as null, QPV required for QUALITY grades | *(Jo: e.g. read every change, checked `ModelTest` was not edited, ran `./scripts/test.sh`)* |
 | 24/11/26 | Patrick Rymarczyk | Claude | Asked Claude to write my assigned classes so Jo could progress: `AccessPolicy`, `StudentService`, `ProgrammeService`, `ModuleService` and their tests | Used the classes and tests as written | Ran `./scripts/test.sh` (all tests passed, `data/` unchanged) and `./scripts/javadoc.sh`; *(Patrick: add how you reviewed and what you changed once you have worked through the code)* |
+| 23/11/26 | Sharwin Vishal Shah | Claude | Uploaded the project and implementation plan and asked Claude to write my part: `QcaService`, `ProgressionService`, `TranscriptService`, `RegistrationService`, `QcaCalculatorTest` and `MinimumStandardTest` | Used the classes and tests as written *(Sharwin: confirm, and add anything you changed)* | Claude ran `QcaCalculatorTest` (all passed) and `MinimumStandardTest` against temporary stand-in repositories; *(Sharwin: add how you ran `./scripts/test.sh` and reviewed the code)* |
+| 24/11/26 | Sharwin Vishal Shah | Claude | Asked Claude to add `TranscriptServiceTest` and `RegistrationServiceTest`, document `QcaService.latestAttempts` in the contracts, and draft my rows in the contributions and GenAI logs | Used the two test classes, the contract wording and the drafted rows *(Sharwin: confirm, and add anything you changed)* | Claude ran both new tests against the stand-in repositories and checked `data/` was unchanged; *(Sharwin: add your own checks)* |

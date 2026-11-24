@@ -105,7 +105,7 @@ The following implementation decisions come from the team's decision sheet dated
 |---|---|---|
 | Jo Eu Lim| All of model: 6 enums, Student, Department, Module, Programme (abstract), UndergraduateProgramme, PostgraduateProgramme, ProgrammeModule, ProgrammeYearWeight, Registration, ModuleResult, GradeDefinition, QcaResult, StandardCheck, Transcript, UserContext. Then ui.CommandLineInterface| Model test|
 | Glade Sarash | All of storage: CsvReader, CsvWriter, Repository, AbstractCsvRepository and 7 repositories. Then service.GradeService and service.ResultService| CsvParserTest, RepositoryTest, GradeServiceTest|
-| Sharwin Vishal Shah| service.QcaService, service.ProgressionService, service.TranscriptService, service.RegistrationService| QcaCalculatorTest, MinimumStandardTest|
+| Sharwin Vishal Shah| service.QcaService, service.ProgressionService, service.TranscriptService, service.RegistrationService| QcaCalculatorTest, MinimumStandardTest, TranscriptServiceTest, RegistrationServiceTest|
 | Patrick Rymarczyk| service.AccessPolicy, service.StudentService, service.ProgrammeService, service.ModuleService, Main; final integration run| AccessPolicyTest |
 
 Each owner writes, tests and explains the code for their own area. Record your actual work in the contributions spreadsheet and the development log as you go.
@@ -119,6 +119,7 @@ Each owner writes, tests and explains the code for their own area. Record your a
 - `StudentService`, `ProgrammeService` and `ModuleService` expose `create(...)` and `find(String id)` for menu options 1–3 and 10–12.
 - Every role check goes through `AccessPolicy`, never directly in the CLI.
 - `TranscriptService` exposes `build(String studentId)`.
+- `QcaService` also exposes two public static helpers: `calculate(...)`, which does the QCA arithmetic on lists passed in so tests need no files, and `latestAttempts(List<ModuleResult>)`, which keeps the highest attempt number (then the latest recorded time) for each programme and module. `ProgressionService` uses `latestAttempts` so both services apply the same attempt rule (A-03).
 - The `DepartmentRepository` is included explicitly because `Department` and `departments.csv` are part of the project. `ProgrammeRepository` reads programme-module mappings and year weights.
 
 ### QCA policy
