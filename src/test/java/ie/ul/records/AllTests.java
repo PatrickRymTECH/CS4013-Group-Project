@@ -19,6 +19,8 @@ public class AllTests {
         failures += MinimumStandardTest.run();
         failures += AccessPolicyTest.run();
         failures += RecordServicesTest.run();
+        failures += CsvParserTest.run();
+        failures += RepositoryTest.run();
 
         if (failures > 0) {
             System.out.println(failures + " test(s) failed.");
