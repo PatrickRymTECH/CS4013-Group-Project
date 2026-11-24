@@ -158,7 +158,7 @@ These cards describe the agreed target design for this release: undergraduate ta
 
 | Responsibilities | Collaborators |
 |---|---|
-| Calculate semester and cumulative QCA using `BigDecimal`; count only approved latest attempts; round final QCA once to scale 2 with HALF_UP; apply non-quality treatment and undergraduate year weights | Programme, ModuleResult, GradeDefinition, ProgrammeModule, ProgrammeYearWeight, QcaResult |
+| Calculate semester and cumulative QCA using BigDecimal; count only approved latest attempts; round final QCA once to scale 2 with HALF_UP; apply non-quality treatment and undergraduate year weights; expose static calculate and latestAttempts so tests and ProgressionService share the same rules | Programme, ModuleResult, GradeDefinition, ProgrammeModule, ProgrammeYearWeight, ProgressionService, QcaResult |
 
 ### TranscriptService
 **Superclass / interfaces:** none
