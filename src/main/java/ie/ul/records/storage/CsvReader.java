@@ -60,7 +60,17 @@ public final class CsvReader {
         return readAll(file);
     }
 
-    static List<String> parseLine(String line, Path file, int lineNumber) throws IOException {
+    /**
+     * Parses one physical CSV line into its fields. Supports quoted fields, commas and
+     * escaped double quotes ({@code ""}) inside quotes, and empty fields.
+     *
+     * @param line the text of one line, without its line ending
+     * @param file the file the line came from (used only in error messages)
+     * @param lineNumber the 1-based line number (used only in error messages)
+     * @return the fields in order
+     * @throws IOException if a quote is unclosed or misplaced
+     */
+    public static List<String> parseLine(String line, Path file, int lineNumber) throws IOException {
         List<String> fields = new ArrayList<>();
         StringBuilder field = new StringBuilder();
         boolean quoted = false;
