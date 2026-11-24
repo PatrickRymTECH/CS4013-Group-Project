@@ -17,6 +17,8 @@ public class AllTests {
         failures += ModelTest.run();
         failures += QcaCalculatorTest.run();
         failures += MinimumStandardTest.run();
+        failures += AccessPolicyTest.run();
+        failures += RecordServicesTest.run();
 
         if (failures > 0) {
             System.out.println(failures + " test(s) failed.");

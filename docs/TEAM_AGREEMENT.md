@@ -14,7 +14,9 @@ The team aims to meet twice a week, ideally with one in-person meeting and one o
 ## Git rules
 
 - `main` should always build and pass `./scripts/test.sh`.
-- All team members commit and push their work directly to the shared `main` branch.
+- Each member works on their own branch (for example `jo/model`, `glade/storage`, `sharwin/qca`, `patrick/services`) and merges into `main` through a pull request once the work builds and its tests pass.
+- Another member reads and approves each pull request before it is merged.
+- Merge `main` into your branch at least once a day to pick up teammates' work.
 - Members should pull the latest changes before starting work and before pushing their own changes to reduce the risk of conflicts.
 - Commit messages should start with a verb and clearly describe what changed. Examples:
   - `Add Module class with credit validation`
@@ -101,7 +103,7 @@ The following implementation decisions come from the team's decision sheet dated
 
 | Person| Classes| Tests|
 |---|---|---|
-| Joe Eu Lim| All of model: 6 enums, Student, Department, Module, Programme (abstract), UndergraduateProgramme, PostgraduateProgramme, ProgrammeModule, ProgrammeYearWeight, Registration, ModuleResult, GradeDefinition, QcaResult, StandardCheck, Transcript, UserContext. Then ui.CommandLineInterface| Model test|
+| Jo Eu Lim| All of model: 6 enums, Student, Department, Module, Programme (abstract), UndergraduateProgramme, PostgraduateProgramme, ProgrammeModule, ProgrammeYearWeight, Registration, ModuleResult, GradeDefinition, QcaResult, StandardCheck, Transcript, UserContext. Then ui.CommandLineInterface| Model test|
 | Glade Sarash | All of storage: CsvReader, CsvWriter, Repository, AbstractCsvRepository and 7 repositories. Then service.GradeService and service.ResultService| CsvParserTest, RepositoryTest, GradeServiceTest|
 | Sharwin Vishal Shah| service.QcaService, service.ProgressionService, service.TranscriptService, service.RegistrationService| QcaCalculatorTest, MinimumStandardTest|
 | Patrick Rymarczyk| service.AccessPolicy, service.StudentService, service.ProgrammeService, service.ModuleService, Main; final integration run| AccessPolicyTest |
