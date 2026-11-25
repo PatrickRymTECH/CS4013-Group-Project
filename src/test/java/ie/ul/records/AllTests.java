@@ -21,6 +21,8 @@ public class AllTests {
         failures += RecordServicesTest.run();
         failures += CsvParserTest.run();
         failures += RepositoryTest.run();
+        failures += TranscriptServiceTest.run();
+        failures += RegistrationServiceTest.run();
 
         if (failures > 0) {
             System.out.println(failures + " test(s) failed.");
