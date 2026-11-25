@@ -63,7 +63,11 @@ public abstract class AbstractCsvRepository<T> implements Repository<T> {
     public List<T> findAll() throws IOException {
         ArrayList<T> items = new ArrayList<>();
         for (Map<String, String> row : CsvReader.readAll(file)) {
-            items.add(fromRow(row));
+            try {
+                items.add(fromRow(row));
+            } catch (IllegalArgumentException e) {
+                throw new IOException(getFile() + ": invalid row " + row + ": " + e.getMessage(), e);
+            }
         }
         return items;
     }

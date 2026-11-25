@@ -23,6 +23,8 @@ public class AllTests {
         failures += RepositoryTest.run();
         failures += TranscriptServiceTest.run();
         failures += RegistrationServiceTest.run();
+        failures += GradeServiceTest.run();
+        failures += ResultServiceTest.run();
 
         if (failures > 0) {
             System.out.println(failures + " test(s) failed.");

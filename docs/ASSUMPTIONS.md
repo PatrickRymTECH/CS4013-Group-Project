@@ -38,6 +38,7 @@ The handbook lists EX, R, G, I, I2, M, RE, X, Y and W as administrative grades/s
 | A-14 | For the minimum-standard check, required curriculum modules in a programme part/year are treated as due up to and including the latest semester with an approved result in that academic year. A required module with no approved result by that point is deficient | Provides a practical interpretation of “prescribed modules to date” without treating future-semester modules as already due | Confirm with the detailed Student Handbook and programme calendar |
 | A-15 | `DepartmentRepository` is included because the domain model and `departments.csv` both define departments; `ProgrammeRepository` separately reads programme-module mappings and year weights | Keeps department persistence explicit and resolves the CRC/design mismatch | Implemented |
 | A-16 | Repositories expose `findAll()`, `findById(String)` and `save(T)`; result attempts are append-only when each attempt has a unique result ID | Gives service classes a stable storage contract | Implemented |
+| A-17 | `ResultService` checks that the student, programme and module exist, the student is registered for that programme year, the attempt is new, the module is in that year's curriculum and the grade suits the participation type. Capped repeats are stored with their uncapped grade, but the cap itself is not validated | Keeps result entry simple for this release; the grade/participation rules still apply | No |
 
 ## 4. Important QCA limitation
 

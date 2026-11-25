@@ -37,7 +37,7 @@ public final class CsvReader {
         for (int i = 1; i < lines.size(); i++) {
             int lineNumber = i + 1;
             String physicalLine = lines.get(i);
-            if (physicalLine.isEmpty()) {
+            if (physicalLine.isBlank()) {
                 continue;
             }
             List<String> values = parseLine(physicalLine, file, lineNumber);

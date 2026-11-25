@@ -60,11 +60,11 @@ Agree these as a team before copying them into the official form. Other members 
 | `src/main/java/ie/ul/records/model/` | Copilot completed the constructor validation, programme subclass behaviour, `getQualityHours()` and `meetsMinimumStandard()` | *(Jo: changes made)* | *(Jo: e.g. `ModelTest` and `./scripts/test.sh` pass)* |
 | `ui/CommandLineInterface.java` | ChatGPT generated the implementation from the CLI specification: role selection, `AccessPolicy` checks, menu options 1–4 and 6–12; result recording (option 5) left until `ResultService` is merged | After review: imports tidied (no fully qualified names), menu text fixed, unused import removed, class Javadoc expanded | `./scripts/test.sh` passed; every menu option run as each role, with expected QCA values 3.30, 1.30 and 3.20 |
 
-**Member:** Glade Sarash — *to be completed by Glade*
+**Member:** Glade Sarash — *drafted from Glade's account of the work; Glade to check and edit*
 
 | Artefact | Nature of AI assistance | Changes made by student | Validation method |
 |---|---|---|---|
-| | | | |
+| `service/GradeService.java`, `service/ResultService.java`, `GradeServiceTest.java`, `ResultServiceTest.java`, blank-line and error-message fixes in `CsvReader` and `AbstractCsvRepository`, assumption A-17 | ChatGPT generated the services, tests and storage fixes from the implementation brief | Kept `ResultService` to the agreed essential checks (no capped-repeat check); only the new files and fixes were merged into the current project, the rest of ChatGPT's copy was not used | `./scripts/test.sh` passed, including `GradeServiceTest` and `ResultServiceTest`; tests use temporary files so `data/` is unchanged |
 
 ## Part C prompt log (individual)
 
@@ -96,11 +96,11 @@ Only prompts that materially influenced a decision.
 | 23/11/26 | Asked GitHub Copilot to fix the failing `build-and-test` job caused by unfinished model classes | Used its completed model implementations to make `ModelTest` pass | *(Jo: what you changed or rejected)* | *(Jo: Accepted / Partially accepted)* |
 | 25/11/26 | Asked ChatGPT to implement `CommandLineInterface` from the CLI specification | Used it as the CLI for options 1–4 and 6–12 | Imports tidied, menu text fixed, unused import removed, class Javadoc expanded | Partially accepted |
 
-**Member:** Glade Sarash — *to be completed by Glade*
+**Member:** Glade Sarash — *drafted from Glade's account of the work; Glade to check and edit*
 
 | Date | Prompt | How output was used | Modifications made | Outcome |
 |---|---|---|---|---|
-| | | | | |
+| 25/11/26 | Asked ChatGPT to implement `GradeService`, a lean `ResultService`, their tests and two storage fixes from the implementation brief | Used the services, tests and fixes | Merged only the new files and fixes into the current project; its handoff note was not committed | Partially accepted |
 
 ## Part B working notes (individual: write your own, do not use AI for the reflection)
 
@@ -130,7 +130,7 @@ Only prompts that materially influenced a decision.
 
 **Glade Sarash**
 
-- Tools used:
+- Tools used: ChatGPT
 - Approximate frequency:
 - Tasks supported by AI:
 - How AI improved my work:
@@ -152,3 +152,4 @@ Only prompts that materially influenced a decision.
 | 23/11/26 | Sharwin Vishal Shah | Claude | Uploaded the project and implementation plan and asked Claude to write my part: `QcaService`, `ProgressionService`, `TranscriptService`, `RegistrationService`, `QcaCalculatorTest` and `MinimumStandardTest` | Used the classes and tests as written *(Sharwin: confirm, and add anything you changed)* | Claude ran `QcaCalculatorTest` (all passed) and `MinimumStandardTest` against temporary stand-in repositories; *(Sharwin: add how you ran `./scripts/test.sh` and reviewed the code)* |
 | 24/11/26 | Sharwin Vishal Shah | Claude | Asked Claude to add `TranscriptServiceTest` and `RegistrationServiceTest`, document `QcaService.latestAttempts` in the contracts, and draft my rows in the contributions and GenAI logs | Used the two test classes, the contract wording and the drafted rows *(Sharwin: confirm, and add anything you changed)* | Claude ran both new tests against the stand-in repositories and checked `data/` was unchanged; *(Sharwin: add your own checks)* |
 | 25/11/26 | Jo Eu Lim | ChatGPT | Asked ChatGPT to implement `CommandLineInterface` from the CLI specification (role selection, access checks, the 12 menu options) | Used its implementation of options 1–4 and 6–12; option 5 left until `ResultService` is merged; tidied imports and menu text after review | Ran `./scripts/test.sh` (all tests passed) and every menu option as each role; checked QCA 3.30, 1.30 and 3.20 and the below-standard list |
+| 25/11/26 | Glade Sarash | ChatGPT | Asked ChatGPT to implement `GradeService`, a lean `ResultService` (no capped-repeat check), `GradeServiceTest`, `ResultServiceTest` and the storage fixes from the implementation brief | Used the two services, both tests, the blank-line and error-message fixes and assumption A-17; its handoff note was not committed | Ran `./scripts/test.sh`: all tests passed, including the grade and result tests; `data/` unchanged |
