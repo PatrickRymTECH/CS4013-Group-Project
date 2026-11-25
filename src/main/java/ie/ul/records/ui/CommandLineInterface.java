@@ -2,6 +2,7 @@ package ie.ul.records.ui;
 
 import ie.ul.records.model.Module;
 import ie.ul.records.model.ModuleResult;
+import ie.ul.records.model.ParticipationType;
 import ie.ul.records.model.PostgraduateProgramme;
 import ie.ul.records.model.Programme;
 import ie.ul.records.model.QcaResult;
@@ -16,11 +17,13 @@ import ie.ul.records.model.UserContext;
 import ie.ul.records.model.UserRole;
 
 import ie.ul.records.service.AccessPolicy;
+import ie.ul.records.service.GradeService;
 import ie.ul.records.service.ModuleService;
 import ie.ul.records.service.ProgrammeService;
 import ie.ul.records.service.ProgressionService;
 import ie.ul.records.service.QcaService;
 import ie.ul.records.service.RegistrationService;
+import ie.ul.records.service.ResultService;
 import ie.ul.records.service.StudentService;
 import ie.ul.records.service.TranscriptService;
 
@@ -33,12 +36,14 @@ import ie.ul.records.storage.StudentRepository;
 
 import java.io.IOException;
 import java.math.RoundingMode;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.Scanner;
+import java.util.UUID;
 
 /**
  * The command-line interface for the UL Student Records System.
@@ -58,6 +63,7 @@ public final class CommandLineInterface {
     private final ProgrammeService programmeService;
     private final ModuleService moduleService;
     private final RegistrationService registrationService;
+    private final ResultService resultService;
     private final QcaService qcaService;
     private final TranscriptService transcriptService;
     private final ProgressionService progressionService;
@@ -95,6 +101,10 @@ public final class CommandLineInterface {
 
         registrationService = new RegistrationService(
                 students, programmes, registrations);
+
+        resultService = new ResultService(
+                students, programmes, modules, registrations, results,
+                new GradeService(grades));
     }
 
     /**
@@ -376,15 +386,66 @@ public final class CommandLineInterface {
     }
 
     /**
-     * Menu option 5: records a module result when ResultService is available.
+     * Menu option 5: records one module result attempt.
+     *
+     * @throws IOException if reading or saving results fails
      */
-    private void recordModuleResult() {
+    private void recordModuleResult() throws IOException {
         access.requireResultEntry(user);
 
-        // ResultService is not yet available in the shared main branch.
-        // Add result construction and resultService.record(result) after
-        // Glade's ResultService implementation has been merged.
-        System.out.println("Recording results is not available yet.");
+        String studentId = ask("Student ID");
+        String programmeCode = ask("Programme code");
+        String moduleCode = ask("Module code");
+        String academicYear = ask("Academic year");
+        Semester semester = Semester.valueOf(
+                ask("Semester (AUTUMN or SPRING)").toUpperCase());
+        int part = askInt("Part (0 if none)");
+        int yearOfStudy = askInt("Year of study");
+        int attempt = askInt("Attempt number");
+        ParticipationType participation = ParticipationType.valueOf(
+                ask("Participation type (NORMAL, PASS_FAIL, AUDIT, REPEAT_UNCAPPED, "
+                        + "REPEAT_CAPPED, CLEAR_INCOMPLETE)").toUpperCase());
+        String grade = ask("Grade code").toUpperCase();
+        String uncapped = ask("Uncapped grade code (blank if none)").toUpperCase();
+        boolean approved = askYesNo("Approved");
+
+        ModuleResult result = new ModuleResult(
+                "R-" + UUID.randomUUID(),
+                studentId,
+                programmeCode,
+                moduleCode,
+                academicYear,
+                semester,
+                part,
+                yearOfStudy,
+                attempt,
+                participation,
+                grade,
+                uncapped,
+                approved,
+                user.getUserId(),
+                LocalDateTime.now().withNano(0));
+
+        resultService.record(result);
+
+        System.out.println("Result saved.");
+    }
+
+    /**
+     * Prompts for a yes/no answer.
+     *
+     * @param label prompt label
+     * @return true for y or yes, false for n or no
+     */
+    private boolean askYesNo(String label) {
+        String text = ask(label + " (y/n)").toLowerCase();
+        if (text.equals("y") || text.equals("yes")) {
+            return true;
+        }
+        if (text.equals("n") || text.equals("no")) {
+            return false;
+        }
+        throw new IllegalArgumentException(label + ": enter y or n");
     }
 
     /**
