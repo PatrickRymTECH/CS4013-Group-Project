@@ -1,170 +1,588 @@
 package ie.ul.records.ui;
 
+import ie.ul.records.model.Module;
+import ie.ul.records.model.ModuleResult;
+import ie.ul.records.model.PostgraduateProgramme;
+import ie.ul.records.model.Programme;
+import ie.ul.records.model.QcaResult;
+import ie.ul.records.model.Registration;
+import ie.ul.records.model.RegistrationStatus;
+import ie.ul.records.model.Semester;
+import ie.ul.records.model.StandardCheck;
+import ie.ul.records.model.Student;
+import ie.ul.records.model.Transcript;
+import ie.ul.records.model.UndergraduateProgramme;
 import ie.ul.records.model.UserContext;
 import ie.ul.records.model.UserRole;
 
+import ie.ul.records.service.AccessPolicy;
+import ie.ul.records.service.ModuleService;
+import ie.ul.records.service.ProgrammeService;
+import ie.ul.records.service.ProgressionService;
+import ie.ul.records.service.QcaService;
+import ie.ul.records.service.RegistrationService;
+import ie.ul.records.service.StudentService;
+import ie.ul.records.service.TranscriptService;
+
+import ie.ul.records.storage.GradeDefinitionRepository;
+import ie.ul.records.storage.ModuleRepository;
+import ie.ul.records.storage.ProgrammeRepository;
+import ie.ul.records.storage.RegistrationRepository;
+import ie.ul.records.storage.ResultRepository;
+import ie.ul.records.storage.StudentRepository;
+
 import java.io.IOException;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.Optional;
 import java.util.Scanner;
 
 /**
- * Role-selected command line menu. Collects input, calls one service per option and
- * prints the result. It contains no QCA or rule logic, and every permission check goes
- * through {@code AccessPolicy} (never an {@code if} on the role in here).
+ * The command-line interface for the UL Student Records System.
  *
- * <p>Build order: start-up and menu loop first, then one option at a time as the
- * services appear. Service signatures are in docs/TEAM_AGREEMENT.md and the plan.</p>
+ * <p>Asks for a role and ID, then shows a 12-option menu. Each option checks
+ * permission through {@link AccessPolicy}, reads its inputs, calls one service
+ * and prints the result; this class holds no QCA or rule logic. Errors from any
+ * option are caught once, in {@link #run()}, and printed instead of crashing.</p>
  */
-public class CommandLineInterface {
+public final class CommandLineInterface {
 
     private final Scanner in;
     private UserContext user;
 
-    // TODO add fields for the services and AccessPolicy once they exist, e.g.
-    //   private final AccessPolicy access;
-    //   private final StudentService studentService;
-    //   private final QcaService qcaService; ... and so on
+    private final AccessPolicy access;
+    private final StudentService studentService;
+    private final ProgrammeService programmeService;
+    private final ModuleService moduleService;
+    private final RegistrationService registrationService;
+    private final QcaService qcaService;
+    private final TranscriptService transcriptService;
+    private final ProgressionService progressionService;
 
     /**
-     * Creates the interface.
+     * Creates the command-line interface and its services.
      *
-     * @param in scanner reading the operator's input
+     * @param in scanner used to read user input
      */
     public CommandLineInterface(Scanner in) {
         this.in = in;
-        // TODO construct repositories and services here (or receive them as parameters)
+
+        // Create each repository once so that services share the same data.
+        StudentRepository students = new StudentRepository();
+        ProgrammeRepository programmes = new ProgrammeRepository();
+        ModuleRepository modules = new ModuleRepository();
+        RegistrationRepository registrations = new RegistrationRepository();
+        ResultRepository results = new ResultRepository();
+        GradeDefinitionRepository grades = new GradeDefinitionRepository();
+
+        access = new AccessPolicy();
+
+        qcaService = new QcaService(
+                results, programmes, modules, grades, registrations);
+
+        transcriptService = new TranscriptService(
+                students, results, qcaService);
+
+        progressionService = new ProgressionService(
+                qcaService, results, programmes, grades, registrations);
+
+        studentService = new StudentService(students);
+        programmeService = new ProgrammeService(programmes);
+        moduleService = new ModuleService(modules);
+
+        registrationService = new RegistrationService(
+                students, programmes, registrations);
     }
 
     /**
-     * Asks for a role and ID, then runs the menu until the operator exits.
+     * Starts the CLI and repeatedly displays the menu until the user exits.
      */
     public void run() {
-        user = askUserContext();
-        boolean running = true;
-        while (running) {
-            printMenu();
-            String choice = in.nextLine().trim();
-            if (choice.equals("0")) {
-                running = false;
-            } else {
+        try {
+            askUserContext();
+
+            boolean running = true;
+            while (running) {
+                printMenu();
+
+                String choiceText = in.nextLine().trim();
+                int choice;
+
                 try {
-                    handle(choice);
-                } catch (IOException | IllegalArgumentException | SecurityException e) {
-                    // The brief: print the message instead of crashing.
-                    System.out.println("Error: " + e.getMessage());
+                    choice = Integer.parseInt(choiceText);
+                } catch (NumberFormatException e) {
+                    System.out.println("Please enter a menu number.");
+                    continue;
+                }
+
+                if (choice == 0) {
+                    running = false;
+                } else {
+                    try {
+                        handle(choice);
+                    } catch (IOException | IllegalArgumentException
+                             | SecurityException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    }
                 }
             }
+
+            System.out.println("Goodbye.");
+        } catch (NoSuchElementException e) {
+            System.out.println("Input ended.");
         }
-        System.out.println("Goodbye.");
     }
 
     /**
-     * Asks for the role (repeating until valid) and then the ID.
+     * Dispatches a menu selection to its corresponding option.
      *
-     * @return the operator's context
+     * @param choice selected menu number
+     * @throws IOException if a repository operation fails
      */
-    private UserContext askUserContext() {
-        UserRole role = null;
-        while (role == null) {
-            System.out.print("Role (STUDENT, FACULTY, DEPARTMENT, ADMIN): ");
-            // TODO read a line, upper-case it, UserRole.valueOf(...); on IllegalArgumentException
-            //      print a message and ask again
-        }
-        System.out.print("ID: ");
-        String id = in.nextLine().trim();
-        return new UserContext(role, id);
-    }
-
-    /** Prints the 12-option menu (see docs/HELP.md). */
-    private void printMenu() {
-        // TODO copy the menu from Main.printMenu()
-    }
-
-    /**
-     * Runs one menu option.
-     *
-     * @param choice the option typed by the operator
-     * @throws IOException if a CSV file cannot be read or written
-     */
-    private void handle(String choice) throws IOException {
+    private void handle(int choice) throws IOException {
         switch (choice) {
-            case "1" -> addStudent();
-            case "2" -> addProgramme();
-            case "3" -> addModule();
-            case "4" -> registerStudent();
-            case "5" -> recordResult();
-            case "6" -> semesterQca();
-            case "7" -> cumulativeQca();
-            case "8" -> transcript();
-            case "9" -> belowStandard();
-            case "10" -> findStudent();
-            case "11" -> findProgramme();
-            case "12" -> findModule();
-            default -> System.out.println("Unknown option, please try again.");
+            case 1 -> addStudent();
+            case 2 -> addProgramme();
+            case 3 -> addModule();
+            case 4 -> registerStudent();
+            case 5 -> recordModuleResult();
+            case 6 -> showSemesterQca();
+            case 7 -> showOverallQca();
+            case 8 -> showTranscript();
+            case 9 -> showStudentsBelowStandard();
+            case 10 -> findStudent();
+            case 11 -> findProgramme();
+            case 12 -> findModule();
+            default -> System.out.println("Invalid option. Choose 0-12.");
         }
     }
 
-    // Each option follows the same shape:
-    //   1. AccessPolicy check (throws SecurityException)  2. read inputs
-    //   3. call ONE service                               4. print the result
-    // For STUDENT use user.getUserId() instead of asking which student.
+    /**
+     * Prompts for a valid user role and user identifier.
+     */
+    private void askUserContext() {
+        UserRole role = null;
 
-    private void addStudent() throws IOException {
-        // TODO access.requireRecordManagement(user); read id, first, last; studentService.create(...)
-    }
+        while (role == null) {
+            System.out.print("Enter role (STUDENT, FACULTY, DEPARTMENT, ADMIN): ");
+            String typed = in.nextLine().trim();
 
-    private void addProgramme() throws IOException {
-        // TODO requireRecordManagement; read code, title, level (UNDERGRADUATE/POSTGRADUATE), years, department
-    }
+            try {
+                role = UserRole.valueOf(typed.toUpperCase());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Not a role: " + typed.toUpperCase());
+            }
+        }
 
-    private void addModule() throws IOException {
-        // TODO requireRecordManagement; read code, title, credits, department, assessment type
-    }
+        System.out.print("Enter your user ID: ");
+        String userId = in.nextLine().trim();
 
-    private void registerStudent() throws IOException {
-        // TODO requireRegistration; build a Registration; registrationService.register(...)
-    }
-
-    private void recordResult() throws IOException {
-        // TODO requireResultEntry; build a ModuleResult; resultService.record(...)
-    }
-
-    private void semesterQca() throws IOException {
-        // TODO requireStudentRecordAccess(user, id); qcaService.semesterQca(id, academicYear, semester); printQca(...)
-    }
-
-    private void cumulativeQca() throws IOException {
-        // TODO requireStudentRecordAccess; qcaService.cumulativeQca(id); printQca(...)
-    }
-
-    private void transcript() throws IOException {
-        // TODO requireStudentRecordAccess; transcriptService.build(id); print programme level,
-        //      each result by semester, each semester QCA, then cumulative QCA
-    }
-
-    private void belowStandard() throws IOException {
-        // TODO requireStandardReport; progressionService.studentsBelowStandard(); print each with the reason
-    }
-
-    private void findStudent() throws IOException {
-        // TODO requireStudentRecordAccess; studentService.find(id) returns an Optional
-    }
-
-    private void findProgramme() throws IOException {
-        // TODO programmeService.find(code); no role restriction
-    }
-
-    private void findModule() throws IOException {
-        // TODO moduleService.find(code); no role restriction
+        user = new UserContext(role, userId);
     }
 
     /**
-     * Prints a QCA to 2 decimal places, e.g. {@code QCA: 3.30 (QCS 39.60 over 12 credits)}.
-     *
-     * @param label text shown before the value
-     * @param result the QCA result to print
+     * Displays the available menu options.
      */
-    private void printQca(String label, ie.ul.records.model.QcaResult result) {
-        // TODO if not calculable print the note; else print qca, QCS and quality hours
-        //      (use setScale(2, RoundingMode.HALF_UP) and toPlainString())
+    private void printMenu() {
+        System.out.println();
+        System.out.println("=== UL Student Records System (" + user.getRole() + ") ===");
+        System.out.println("1. Add student");
+        System.out.println("2. Add programme");
+        System.out.println("3. Add module");
+        System.out.println("4. Register student");
+        System.out.println("5. Record module result");
+        System.out.println("6. View semester QCA");
+        System.out.println("7. View overall QCA");
+        System.out.println("8. View student transcript");
+        System.out.println("9. Students below minimum standard");
+        System.out.println("10. Find student");
+        System.out.println("11. Find programme");
+        System.out.println("12. Find module");
+        System.out.println("0. Exit");
+        System.out.print("Choose an option: ");
+    }
+
+    /**
+     * Prompts for a text value.
+     *
+     * @param label prompt label
+     * @return trimmed input
+     */
+    private String ask(String label) {
+        System.out.print(label + ": ");
+        return in.nextLine().trim();
+    }
+
+    /**
+     * Prompts for and parses a whole number.
+     *
+     * @param label prompt label
+     * @return parsed integer
+     */
+    private int askInt(String label) {
+        String text = ask(label);
+
+        try {
+            return Integer.parseInt(text);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(
+                    label + " must be a whole number: " + text);
+        }
+    }
+
+    /**
+     * Gets the student ID, using the logged-in ID for student users.
+     *
+     * @return student identifier
+     */
+    private String askStudentId() {
+        if (user.getRole() == UserRole.STUDENT) {
+            return user.getUserId();
+        }
+
+        return ask("Student ID");
+    }
+
+    /**
+     * Prints a QCA result and its associated credit information.
+     *
+     * @param label description of the QCA being displayed
+     * @param result QCA result to display
+     */
+    private void printQca(String label, QcaResult result) {
+        if (!result.isCalculable()) {
+            System.out.println(label + ": not calculable ("
+                    + result.getNote() + ")");
+            return;
+        }
+
+        String output = label + ": " + result.getQca().toPlainString()
+                + " (QCS "
+                + result.getQualityCreditScore()
+                        .setScale(2, RoundingMode.HALF_UP).toPlainString()
+                + " over "
+                + result.getQualityHours()
+                        .stripTrailingZeros().toPlainString()
+                + " credits";
+
+        if (result.getNonQualityHours().signum() > 0) {
+            output += "; "
+                    + result.getNonQualityHours()
+                            .stripTrailingZeros().toPlainString()
+                    + " non-quality credits excluded";
+        }
+
+        System.out.println(output + ")");
+    }
+
+    /**
+     * Menu option 1: creates a student record.
+     *
+     * @throws IOException if saving the student fails
+     */
+    private void addStudent() throws IOException {
+        access.requireRecordManagement(user);
+
+        String id = ask("Student ID");
+        String first = ask("First name");
+        String last = ask("Last name");
+
+        studentService.create(new Student(id, first, last));
+
+        System.out.println("Student saved.");
+    }
+
+    /**
+     * Menu option 2: creates an undergraduate or postgraduate programme.
+     *
+     * @throws IOException if saving the programme fails
+     */
+    private void addProgramme() throws IOException {
+        access.requireRecordManagement(user);
+
+        String code = ask("Programme code");
+        String title = ask("Title");
+        String level = ask("Level (UNDERGRADUATE or POSTGRADUATE)")
+                .toUpperCase();
+        int years = askInt("Duration in years");
+        String department = ask("Department code");
+
+        Programme programme;
+
+        if (level.equals("UNDERGRADUATE")) {
+            programme = new UndergraduateProgramme(
+                    code, title, years, department);
+        } else if (level.equals("POSTGRADUATE")) {
+            programme = new PostgraduateProgramme(
+                    code, title, years, department);
+        } else {
+            throw new IllegalArgumentException(
+                    "Level must be UNDERGRADUATE or POSTGRADUATE");
+        }
+
+        programmeService.create(programme);
+
+        System.out.println("Programme saved.");
+    }
+
+    /**
+     * Menu option 3: creates a module record.
+     *
+     * @throws IOException if saving the module fails
+     */
+    private void addModule() throws IOException {
+        access.requireRecordManagement(user);
+
+        String code = ask("Module code");
+        String title = ask("Title");
+        int credits = askInt("Credits");
+        String department = ask("Department code");
+        String assessmentType = ask("Assessment type");
+
+        moduleService.create(new Module(
+                code, title, credits, department, assessmentType));
+
+        System.out.println("Module saved.");
+    }
+
+    /**
+     * Menu option 4: registers a student on a programme.
+     *
+     * @throws IOException if saving the registration fails
+     */
+    private void registerStudent() throws IOException {
+        access.requireRegistration(user);
+
+        String studentId = ask("Student ID");
+        String programmeCode = ask("Programme code");
+        String academicYear = ask("Academic year");
+        int part = askInt("Part (0 if none)");
+        int yearOfStudy = askInt("Year of study");
+
+        Registration registration = new Registration(
+                studentId,
+                programmeCode,
+                academicYear,
+                part,
+                yearOfStudy,
+                RegistrationStatus.ACTIVE);
+
+        registrationService.register(registration);
+
+        System.out.println("Registration saved.");
+    }
+
+    /**
+     * Menu option 5: records a module result when ResultService is available.
+     */
+    private void recordModuleResult() {
+        access.requireResultEntry(user);
+
+        // ResultService is not yet available in the shared main branch.
+        // Add result construction and resultService.record(result) after
+        // Glade's ResultService implementation has been merged.
+        System.out.println("Recording results is not available yet.");
+    }
+
+    /**
+     * Menu option 6: displays a student's QCA for one semester.
+     *
+     * @throws IOException if retrieving the QCA fails
+     */
+    private void showSemesterQca() throws IOException {
+        String id = askStudentId();
+        access.requireStudentRecordAccess(user, id);
+
+        String academicYear = ask("Academic year");
+        Semester semester = Semester.valueOf(
+                ask("Semester (AUTUMN or SPRING)").toUpperCase());
+
+        QcaResult result = qcaService.semesterQca(
+                id, academicYear, semester);
+
+        printQca("Semester QCA", result);
+    }
+
+    /**
+     * Menu option 7: displays a student's cumulative QCA.
+     *
+     * @throws IOException if retrieving the QCA fails
+     */
+    private void showOverallQca() throws IOException {
+        String id = askStudentId();
+        access.requireStudentRecordAccess(user, id);
+
+        printQca("Cumulative QCA", qcaService.cumulativeQca(id));
+    }
+
+    /**
+     * Menu option 8: prints a student's transcript.
+     *
+     * @throws IOException if retrieving the transcript fails
+     */
+    private void showTranscript() throws IOException {
+        String id = askStudentId();
+        access.requireStudentRecordAccess(user, id);
+
+        Transcript transcript = transcriptService.build(id);
+
+        Student student = transcript.getStudent();
+        Programme programme = transcript.getProgramme();
+
+        System.out.println();
+        System.out.println("Transcript: "
+                + student.getStudentId() + " "
+                + student.getFirstName() + " "
+                + student.getLastName());
+
+        System.out.println("Programme:  "
+                + programme.getProgrammeCode() + " "
+                + programme.getTitle() + " ("
+                + programme.getLevelName() + ")");
+
+        System.out.println();
+
+        for (Map.Entry<String, QcaResult> entry
+                : transcript.getSemesterQcas().entrySet()) {
+
+            String semesterKey = entry.getKey();
+            System.out.println(semesterKey);
+
+            for (ModuleResult result
+                    : transcript.getResults()) {
+
+                String resultSemester = result.getAcademicYear()
+                        + " " + result.getSemester();
+
+                if (resultSemester.equals(semesterKey)) {
+                    System.out.printf(
+                            "  %-8s %-4s attempt %d%n",
+                            result.getModuleCode(),
+                            result.getGradeCode(),
+                            result.getAttemptNumber());
+                }
+            }
+
+            printQca("  Semester QCA", entry.getValue());
+            System.out.println();
+        }
+
+        printQca("Cumulative QCA", transcript.getCumulativeQca());
+    }
+
+    /**
+     * Menu option 9: lists students who are below the minimum standard.
+     *
+     * @throws IOException if retrieving progression checks fails
+     */
+    private void showStudentsBelowStandard() throws IOException {
+        access.requireStandardReport(user);
+
+        List<StandardCheck> below =
+                progressionService.studentsBelowStandard();
+
+        if (below.isEmpty()) {
+            System.out.println(
+                    "Every registered student meets the minimum standard.");
+            return;
+        }
+
+        for (StandardCheck check : below) {
+            List<String> reasons = new ArrayList<>();
+
+            if (!check.isQcaAtLeastMinimum()) {
+                QcaResult qca = check.getQcaResult();
+
+                if (qca.isCalculable()) {
+                    reasons.add("QCA "
+                            + qca.getQca().toPlainString()
+                            + " is below 2.00");
+                } else {
+                    reasons.add("QCA not calculable ("
+                            + qca.getNote() + ")");
+                }
+            }
+
+            if (!check.isAllPrescribedCreditsAchieved()) {
+                reasons.add("no credits yet for "
+                        + String.join(", ", check.getDeficientModules()));
+            }
+
+            System.out.println(check.getStudentId() + ": "
+                    + String.join("; ", reasons));
+        }
+    }
+
+    /**
+     * Menu option 10: finds and displays a student.
+     *
+     * @throws IOException if retrieving the student fails
+     */
+    private void findStudent() throws IOException {
+        String id = askStudentId();
+        access.requireStudentRecordAccess(user, id);
+
+        Optional<Student> found = studentService.find(id);
+
+        if (found.isEmpty()) {
+            System.out.println("No student with ID " + id);
+            return;
+        }
+
+        Student student = found.get();
+
+        System.out.println(student.getStudentId() + " "
+                + student.getFirstName() + " "
+                + student.getLastName());
+    }
+
+    /**
+     * Menu option 11: finds and displays a programme.
+     *
+     * @throws IOException if retrieving the programme fails
+     */
+    private void findProgramme() throws IOException {
+        String code = ask("Programme code");
+
+        Optional<Programme> found = programmeService.find(code);
+
+        if (found.isEmpty()) {
+            System.out.println("No programme with code " + code);
+            return;
+        }
+
+        Programme programme = found.get();
+
+        System.out.println(programme.getProgrammeCode() + " "
+                + programme.getTitle() + " ("
+                + programme.getLevelName() + ", "
+                + programme.getDurationYears() + " years, department "
+                + programme.getDepartmentCode() + ")");
+    }
+
+    /**
+     * Menu option 12: finds and displays a module.
+     *
+     * @throws IOException if retrieving the module fails
+     */
+    private void findModule() throws IOException {
+        String code = ask("Module code");
+
+        Optional<Module> found = moduleService.find(code);
+
+        if (found.isEmpty()) {
+            System.out.println("No module with code " + code);
+            return;
+        }
+
+        Module module = found.get();
+
+        System.out.println(module.getModuleCode() + " "
+                + module.getTitle() + " ("
+                + module.getCredits() + " credits, department "
+                + module.getDepartmentCode() + ")");
     }
 }
