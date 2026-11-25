@@ -82,8 +82,7 @@ public class QcaService {
             }
         }
         if (inSemester.isEmpty()) {
-            return notCalculable("No approved results", BigDecimal.ZERO, BigDecimal.ZERO,
-                    BigDecimal.ZERO);
+            return notCalculable("No approved results", new Totals());
         }
         Programme programme = programmeOf(studentId);
         return calculate(inSemester, gradeMap(), moduleMap(),
@@ -167,6 +166,15 @@ public class QcaService {
     /**
      * Does the QCA arithmetic on lists, so tests need no files.
      *
+     * <p>The steps, each in its own method below:</p>
+     * <ol>
+     *   <li>keep only approved results, then only the latest attempt at each module;</li>
+     *   <li>for each result, decide whether it counts as quality or non-quality;</li>
+     *   <li>find its weight (1, or the year weight for a weighted cumulative QCA);</li>
+     *   <li>add its credits and quality points to the running totals;</li>
+     *   <li>divide the quality points by the quality hours, rounding once at the end.</li>
+     * </ol>
+     *
      * @param all the results to include; unapproved ones are ignored
      * @param gradeByCode the grade definitions keyed by grade code
      * @param moduleByCode the modules keyed by module code
@@ -183,70 +191,109 @@ public class QcaService {
             List<ProgrammeYearWeight> weights,
             Programme programme,
             boolean cumulative) {
+        List<ModuleResult> counted = latestAttempts(approvedOnly(all));
+        if (counted.isEmpty()) {
+            return notCalculable("No approved results", new Totals());
+        }
+
+        boolean weighted = cumulative && programme.usesYearWeighting();
+        Totals totals = new Totals();
+        for (ModuleResult r : counted) {
+            String problem = addResult(totals, r, gradeByCode, moduleByCode, curriculum,
+                    weights, weighted);
+            if (problem != null) {
+                return notCalculable(problem, totals);
+            }
+        }
+        return divide(totals);
+    }
+
+    /**
+     * Step 1a: keeps only approved results.
+     *
+     * @param all the results
+     * @return the approved results
+     */
+    private static List<ModuleResult> approvedOnly(List<ModuleResult> all) {
         List<ModuleResult> approved = new ArrayList<>();
         for (ModuleResult r : all) {
             if (r.isApproved()) {
                 approved.add(r);
             }
         }
-        List<ModuleResult> counted = latestAttempts(approved);
-        if (counted.isEmpty()) {
-            return notCalculable("No approved results", BigDecimal.ZERO, BigDecimal.ZERO,
-                    BigDecimal.ZERO);
+        return approved;
+    }
+
+    /**
+     * Steps 2 to 4 for one result: looks up its grade and module, decides its
+     * treatment and weight, and adds it to the totals.
+     *
+     * @return null if the result was added, or a note explaining why the QCA
+     *         cannot be calculated
+     */
+    private static String addResult(Totals totals, ModuleResult r,
+            Map<String, GradeDefinition> gradeByCode, Map<String, Module> moduleByCode,
+            List<ProgrammeModule> curriculum, List<ProgrammeYearWeight> weights,
+            boolean weighted) {
+        GradeDefinition grade = gradeByCode.get(r.getGradeCode());
+        if (grade == null) {
+            return "Unknown grade " + r.getGradeCode();
+        }
+        Module module = moduleByCode.get(r.getModuleCode());
+        if (module == null) {
+            return "Unknown module " + r.getModuleCode();
         }
 
-        boolean weighted = cumulative && programme.usesYearWeighting();
-        BigDecimal qcs = BigDecimal.ZERO;
-        BigDecimal attempted = BigDecimal.ZERO;
-        BigDecimal nonQuality = BigDecimal.ZERO;
+        QcaTreatment treatment = treatmentFor(grade, curriculum, r);
+        if (treatment == QcaTreatment.REVIEW_REQUIRED) {
+            return "Grade " + r.getGradeCode() + " in " + r.getModuleCode()
+                    + " needs manual review";
+        }
 
-        for (ModuleResult r : counted) {
-            GradeDefinition grade = gradeByCode.get(r.getGradeCode());
-            Module module = moduleByCode.get(r.getModuleCode());
-            if (grade == null) {
-                return notCalculable("Unknown grade " + r.getGradeCode(), qcs, attempted, nonQuality);
-            }
-            if (module == null) {
-                return notCalculable("Unknown module " + r.getModuleCode(), qcs, attempted,
-                        nonQuality);
-            }
-
-            QcaTreatment treatment = grade.getQcaTreatment();
-            if (treatment == QcaTreatment.QUALITY) {
-                ProgrammeModule entry = findEntry(curriculum, r);
-                if (entry != null && entry.getQcaTreatment() == QcaTreatment.NON_QUALITY) {
-                    treatment = QcaTreatment.NON_QUALITY;
-                }
-            }
-            if (treatment == QcaTreatment.REVIEW_REQUIRED) {
-                return notCalculable("Grade " + r.getGradeCode() + " in " + r.getModuleCode()
-                        + " needs manual review", qcs, attempted, nonQuality);
-            }
-
-            BigDecimal weight = BigDecimal.ONE;
-            if (weighted) {
-                weight = findWeight(weights, r);
-                if (weight == null) {
-                    return notCalculable("No year weight for part " + r.getPart() + " year "
-                            + r.getYearOfStudy(), qcs, attempted, nonQuality);
-                }
-            }
-
-            BigDecimal weightedCredits = new BigDecimal(module.getCredits()).multiply(weight);
-            attempted = attempted.add(weightedCredits);
-            if (treatment == QcaTreatment.NON_QUALITY) {
-                nonQuality = nonQuality.add(weightedCredits);
-            } else {
-                qcs = qcs.add(grade.getQpv().multiply(weightedCredits));
+        BigDecimal weight = BigDecimal.ONE;
+        if (weighted) {
+            weight = findWeight(weights, r);
+            if (weight == null) {
+                return "No year weight for part " + r.getPart() + " year " + r.getYearOfStudy();
             }
         }
 
-        BigDecimal qualityHours = attempted.subtract(nonQuality);
+        BigDecimal weightedCredits = new BigDecimal(module.getCredits()).multiply(weight);
+        totals.add(weightedCredits, grade.getQpv(), treatment == QcaTreatment.NON_QUALITY);
+        return null;
+    }
+
+    /**
+     * Step 2: the grade decides the treatment, except that a quality grade in a
+     * module the curriculum marks as non-quality counts as non-quality.
+     *
+     * @return QUALITY, NON_QUALITY or REVIEW_REQUIRED
+     */
+    private static QcaTreatment treatmentFor(GradeDefinition grade,
+            List<ProgrammeModule> curriculum, ModuleResult r) {
+        QcaTreatment treatment = grade.getQcaTreatment();
+        if (treatment == QcaTreatment.QUALITY) {
+            ProgrammeModule entry = findEntry(curriculum, r);
+            if (entry != null && entry.getQcaTreatment() == QcaTreatment.NON_QUALITY) {
+                return QcaTreatment.NON_QUALITY;
+            }
+        }
+        return treatment;
+    }
+
+    /**
+     * Step 5: divides the quality credit score by the quality hours and rounds
+     * once, to 2 decimal places, HALF_UP.
+     *
+     * @return the QCA, or not calculable if there are no quality hours
+     */
+    private static QcaResult divide(Totals totals) {
+        BigDecimal qualityHours = totals.attempted.subtract(totals.nonQuality);
         if (qualityHours.compareTo(BigDecimal.ZERO) == 0) {
-            return notCalculable("No quality hours", qcs, attempted, nonQuality);
+            return notCalculable("No quality hours", totals);
         }
-        BigDecimal qca = qcs.divide(qualityHours, 2, RoundingMode.HALF_UP);
-        return new QcaResult(qca, qcs, attempted, nonQuality, true, "");
+        BigDecimal qca = totals.qcs.divide(qualityHours, 2, RoundingMode.HALF_UP);
+        return new QcaResult(qca, totals.qcs, totals.attempted, totals.nonQuality, true, "");
     }
 
     private static boolean isLater(ModuleResult a, ModuleResult b) {
@@ -279,9 +326,34 @@ public class QcaService {
         return null;
     }
 
-    private static QcaResult notCalculable(String note, BigDecimal qcs, BigDecimal attempted,
-            BigDecimal nonQuality) {
-        return new QcaResult(null, qcs, attempted, nonQuality, false, note);
+    private static QcaResult notCalculable(String note, Totals totals) {
+        return new QcaResult(null, totals.qcs, totals.attempted, totals.nonQuality, false, note);
+    }
+
+    /**
+     * Step 4: the running totals of a QCA calculation. All three start at zero
+     * and stay exact; nothing is rounded here.
+     */
+    private static final class Totals {
+        private BigDecimal qcs = BigDecimal.ZERO;
+        private BigDecimal attempted = BigDecimal.ZERO;
+        private BigDecimal nonQuality = BigDecimal.ZERO;
+
+        /**
+         * Adds one module's weighted credits.
+         *
+         * @param credits the module's credits times its weight
+         * @param qpv the grade's quality point value (unused for non-quality)
+         * @param isNonQuality true if the credits are excluded from the denominator
+         */
+        private void add(BigDecimal credits, BigDecimal qpv, boolean isNonQuality) {
+            attempted = attempted.add(credits);
+            if (isNonQuality) {
+                nonQuality = nonQuality.add(credits);
+            } else {
+                qcs = qcs.add(qpv.multiply(credits));
+            }
+        }
     }
 
     private Map<String, GradeDefinition> gradeMap() throws IOException {
