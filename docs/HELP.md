@@ -57,6 +57,10 @@ The first release targets undergraduate taught and taught postgraduate programme
 
 ## Current implementation status
 
-The design is complete, but the implementation has not been written yet. Running the program shows the menu skeleton: every option prints a "not implemented yet" message. `./scripts/test.sh` checks only that each CSV file has its agreed header.
+All 12 menu options are implemented and work as described in the table above. Run `./scripts/run.sh` from the project root; the program reads and writes the CSV files in `data/`.
 
-The menu table above describes the target behaviour. Each area owner implements their package as agreed in `docs/TEAM_AGREEMENT.md`; update this section as features start working.
+- Errors (an unknown ID, a duplicate record, a wrong role, an invalid grade) are printed as a message and the menu continues.
+- Recording a result (option 5) checks that the student, programme and module exist, the student is registered for that programme year, the attempt number is new, the module is in that year's curriculum and the grade suits the participation type. Capped repeats are stored but the cap is not checked (`docs/ASSUMPTIONS.md` A-17).
+- `./scripts/test.sh` runs the automated tests on temporary copies of the data files.
+
+Adding records through the menu changes the files in `data/`. To return to the sample data, run `git checkout data/`.
