@@ -8,7 +8,9 @@ This is a university project, not an official UL system. It implements a documen
 
 ## Current status
 
-The design is complete and agreed: requirements, CRC cards, UML, assumptions, CSV contracts and the implementation decisions in `docs/TEAM_AGREEMENT.md`. The code is not written yet: `Main.java` is a menu skeleton, the `model`, `service`, `storage` and `ui` packages are empty, and the only test is the CSV header check. Each area owner is implementing their own package.
+The system is implemented and runs from the command line: `./scripts/run.sh` (or `scripts\run.bat`) asks for a role and ID and then shows a 12-option menu. Every option works: adding students, programmes and modules; registering students; recording module results; semester and cumulative QCA; transcripts; the list of students below the minimum standard; and finding students, programmes and modules. Each option is checked against the user's role.
+
+`./scripts/test.sh` runs the automated tests for the model, CSV storage, every service and the access rules (130 checks), using temporary copies of the data files so `data/` is never changed. See `docs/HELP.md` for how to use the menu.
 
 ## Team
 
