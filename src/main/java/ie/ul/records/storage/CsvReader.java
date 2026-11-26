@@ -56,17 +56,6 @@ public final class CsvReader {
     }
 
     /**
-     * Instance-style convenience for {@link #readAll(Path)}.
-     *
-     * @param file CSV file
-     * @return rows in file order
-     * @throws IOException if the file cannot be read or its CSV is malformed
-     */
-    public List<Map<String, String>> readAllFile(Path file) throws IOException {
-        return readAll(file);
-    }
-
-    /**
      * Parses one physical CSV line into its fields. Supports quoted fields, commas and
      * escaped double quotes ({@code ""}) inside quotes, and empty fields.
      *
