@@ -1,23 +1,19 @@
 package ie.ul.records.storage;
 
 import ie.ul.records.model.Department;
-import java.io.IOException;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 /**
- * CSV persistence for Department, stored in {@code data/departments.csv}. The ID is {@code departmentCode}.
+ * CSV persistence for Department, stored in {@code data/departments.csv}. The ID is
+ * {@code departmentCode}.
  *
- * <p>Each row becomes a {@code Department}. {@code save} replaces the row with the same
- * department code, or adds a new row if there is none.</p>
+ * <p>Finding and saving are inherited from {@link AbstractCsvRepository}; this class only
+ * says how a CSV row maps to a {@code Department} and back.</p>
  */
-public class DepartmentRepository implements Repository<Department> {
-
-    private final Path file;
+public class DepartmentRepository extends AbstractCsvRepository<Department> {
 
     /** Creates a repository that uses {@code data/departments.csv}. */
     public DepartmentRepository() {
@@ -30,52 +26,29 @@ public class DepartmentRepository implements Repository<Department> {
      * @param file the CSV file to read and write
      */
     public DepartmentRepository(Path file) {
-        this.file = file;
+        super(file);
     }
 
     @Override
-    public List<Department> findAll() throws IOException {
-        List<Department> items = new ArrayList<>();
-        for (Map<String, String> row : CsvReader.readAll(file)) {
-            items.add(new Department(row.get("departmentCode"), row.get("name")));
-        }
-        return items;
+    protected Department fromRow(Map<String, String> row) {
+        return new Department(row.get("departmentCode"), row.get("name"));
     }
 
     @Override
-    public Optional<Department> findById(String id) throws IOException {
-        for (Department item : findAll()) {
-            if (item.getDepartmentCode().equals(id)) {
-                return Optional.of(item);
-            }
-        }
-        return Optional.empty();
+    protected Map<String, String> toRow(Department item) {
+        Map<String, String> row = new LinkedHashMap<>();
+        row.put("departmentCode", item.getDepartmentCode());
+        row.put("name", item.getName());
+        return row;
     }
 
     @Override
-    public void save(Department item) throws IOException {
-        if (item == null) {
-            throw new IllegalArgumentException("item must not be null");
-        }
-        List<Department> items = findAll();
-        boolean replaced = false;
-        for (int i = 0; i < items.size(); i++) {
-            if (items.get(i).getDepartmentCode().equals(item.getDepartmentCode())) {
-                items.set(i, item);
-                replaced = true;
-                break;
-            }
-        }
-        if (!replaced) {
-            items.add(item);
-        }
-        List<Map<String, String>> rows = new ArrayList<>();
-        for (Department existing : items) {
-            Map<String, String> row = new LinkedHashMap<>();
-            row.put("departmentCode", existing.getDepartmentCode());
-            row.put("name", existing.getName());
-            rows.add(row);
-        }
-        CsvWriter.writeAll(file, List.of("departmentCode", "name"), rows);
+    protected String getId(Department item) {
+        return item.getDepartmentCode();
+    }
+
+    @Override
+    protected List<String> header() {
+        return List.of("departmentCode", "name");
     }
 }
