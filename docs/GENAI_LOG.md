@@ -21,8 +21,8 @@ Agree these as a team before copying them into the official form. Other members 
 | `docs/GENAI_LOG.md`, `docs/CONTRIBUTIONS.md` | Restructured around Parts A, B and C of the GenAI policy | Reviewed the structure; team to edit before the interview | Compared against the policy PDF |
 | `DESIGN.md`, `CRC_CARDS.md`, `ASSUMPTIONS.md`, `uml/class-diagram.mmd`, `README.md`, `data/programmes.csv` | Removed award classification, progression recommendations and board decisions; made `Programme` abstract with undergraduate and postgraduate subclasses | I decided the scope cut; chose to keep postgraduate programmes as a subclass | Read each file to check no award/board references remained and the design still covers the brief's core features |
 | `src/test/java/ie/ul/records/DataFilesTest.java` and `AllTests.java` | Claude wrote both test classes on 05/11 (the CSV header smoke test and the runner that `scripts/test.sh` calls), and rewrote `DataFilesTest.java` on 23/11 for the reduced data model (nine files) | Removed `progression_reviews.csv` from the data folder | Ran `./scripts/test.sh`: all nine header checks passed |
-| `service/AccessPolicy.java`, `StudentService.java`, `ProgrammeService.java`, `ModuleService.java`, `AccessPolicyTest.java`, `RecordServicesTest.java` | Read our design doc and help/guide me to implement the policy and service classes, give me templates and exampes of code and what it all means | Used what claude gave me and changed it so it did exactly what I wanted it too| All tests pass; Javadoc builds |
-| `Main.java`, menu option 5 in `CommandLineInterface`, README/HELP status text, `QcaService` refactor |starting the CLI from `Main`, recording results through `ResultService`, splitting `QcaService.calculate` into named steps | This prompt was used to fix previous commits, we worked hard on trying to fix them ourselves but ended up asking claude to tell us what went wrong | `./scripts/test.sh` output identical before and after the refactor (130 checks); every menu option run as each role |
+| `service/AccessPolicy.java`, `StudentService.java`, `ProgrammeService.java`, `ModuleService.java`, `AccessPolicyTest.java`, `RecordServicesTest.java` | Read our design doc and help/guide me to implement the policy and service classes, give me templates and examples of code and what it all means | Used what Claude gave me and changed it so it did exactly what I wanted it too| All tests pass; Javadoc builds |
+| `Main.java`, menu option 5 in `CommandLineInterface`, README/HELP status text, `QcaService` refactor |starting the CLI from `Main`, recording results through `ResultService`, splitting `QcaService.calculate` into named steps | This prompt was used to fix previous commits; we worked hard on trying to fix them ourselves but ended up asking Claude to tell us what went wrong | `./scripts/test.sh` output identical before and after the refactor (130 checks); every menu option run as each role |
 
 
 **Member:** Sharwin Vishal Shah — *drafted from the work done with Claude; Sharwin to check and edit*
@@ -107,8 +107,8 @@ AI has also greatly helped me with parts of the implementation, with the entire 
 - Tools used: Claude
 - Approximate frequency: two sessions, on 23/11 and 24/11
 - Tasks supported by AI: writing `QcaService`, `ProgressionService`, `TranscriptService`, `RegistrationService` and their four test classes; drafting my rows in the contributions and GenAI logs
-- How AI improved my work:
-- Outputs I modified or rejected:
+- How AI improved my work: AI helped me to visualise how to progress step by step in writing code for all services. It laid down a roadmap which was easy to follow. I also used it for checking my work each step of the way so I wouldn't waste time later troubleshooting. Writing some of the verbose parts of code would be time-wasting (like import statements and Javadoc comments), so AI was used to fill them in. ProgressionService depended on QcaService, so AI helped me make sure that the QcaService code was written correctly before I started on ProgressionService.  
+- Outputs I modified or rejected: Sometimes the code generated 
 
 **Jo Eu Lim**
 
