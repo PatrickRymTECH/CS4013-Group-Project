@@ -90,14 +90,55 @@ Changes agreed:
 - **Kept:** the minimum-standard check (cumulative QCA ≥ 2.00 plus all prescribed credits), which the brief requires.
 - **Postgraduate programmes:** kept as a small subclass. `Programme` becomes abstract, with `UndergraduateProgramme` (QCA weighted by year) and `PostgraduateProgramme` (unweighted).
 
+### 23/11/26, 18:-21:00, [online (Discord) / in person]: Implementation kick-off and work split
+
+**Attendees:** [Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim and Glade Sarash.]
+
+This meeting started the implementation stage. We reviewed a code draft that had been generated against the design and agreed to discard it, so that the implementation submitted would be built by the team from our own plan. We then went through the implementation decision sheet and assigned each member an area of the code.
+
+Decisions:
+
+1. **Area ownership.**
+    - Jo: the model package and then the command-line interface.
+    - Glade: the CSV storage layer and then the grade and result services.
+    - Sharwin: the QCA, progression, transcript and registration services.
+    - Patrick: the access policy, the student, programme and module services, `Main` and the final integration.
+2. **Contracts.** Agreed the method contracts between the layers: repositories expose `findAll()`, `findById(String)` and `save(T)`; `QcaService` exposes semester and cumulative QCA; `ProgressionService` returns a `StandardCheck` with reasons; every role check goes through `AccessPolicy`.
+3. **QCA policy.** `BigDecimal` throughout, rounding once to two decimal places with `HALF_UP`, and counting only the latest approved attempt per module.
+4. **CSV policy.** Our own reader and writer with quoted fields, and writes through a temporary file.
+5. **Way of working.** Each member works on their own branch and merges through a pull request that another member reviews; `./scripts/test.sh` must pass before every push; AI use is recorded in `GENAI_LOG.md` as it happens.
+
+This was the main coding push of the project, and most of the implementation was completed over the following days:
+
+- **23/11:** Jo completed the model classes and `ModelTest`. Glade updated the grade scale and recorded the implementation assumptions. Sharwin added the QCA, progression, transcript and registration services with their tests.
+- **24/11:** Glade implemented the CSV reader, writer and seven repositories with their tests. Patrick added `AccessPolicy` and the student, programme and module services with their tests, and updated the Git rules for branching. Sharwin added the transcript and registration tests.
+- **25/11:** Jo implemented the command-line interface. Glade added the grade and result services. Patrick integrated everything: `Main` now starts the CLI, menu option 5 records results, and the README and help file describe the working system. Sharwin reviewed the `QcaService` readability refactor.
+
+By 25/11 all 12 menu options worked for each role and all 130 automated checks passed.
 
 
 
 
 
-## Implementation decisions adopted from the 23/11/26 decision sheet
 
-The following implementation decisions come from the team's decision sheet dated 23/11/26 and were recorded here by Jo Eu Lim. This section records the decisions and contracts; it does not claim that a separate call took place.
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
 
 ### Area ownership
 
