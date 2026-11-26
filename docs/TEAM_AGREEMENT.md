@@ -1,7 +1,7 @@
 
 # Team agreement
 
-Team work delegation, distribution and contribution balance are documented in the team contributions Excel spreadsheet. Individual contribution percentages should only be entered once they have been agreed upon and accurately reflect the work completed by each member.
+Team work delegation, distribution and contribution balance are documented in the team contributions Excel spreadsheet.
 
 We have created a Discord server to keep in touch with each other and hold online meetings. This is convenient because all team members are familiar with using Discord.
 
@@ -10,18 +10,6 @@ We have agreed to use Git and commit and push our work to the repository so ther
 ## Meetings
 
 The team aims to meet twice a week, ideally with one in-person meeting and one online meeting. These are preferred arrangements rather than fixed requirements, and meeting frequency or format may vary depending on members' availability and project workload. Additional meetings may be arranged when necessary.
-
-## Git rules
-
-- `main` should always build and pass `./scripts/test.sh`.
-- Each member works on their own branch (for example `jo/model`, `glade/storage`, `sharwin/qca`, `patrick/services`) and merges into `main` through a pull request once the work builds and its tests pass.
-- Another member reads and approves each pull request before it is merged.
-- Merge `main` into your branch at least once a day to pick up teammates' work.
-- Members should pull the latest changes before starting work and before pushing their own changes to reduce the risk of conflicts.
-- Commit messages should start with a verb and clearly describe what changed. Examples:
-  - `Add Module class with credit validation`
-  - `Fix QCA rounding for 0-credit modules`
-- Each member should commit at least a few times a week. Several small commits are preferable to one large commit.
 
 ## Meeting log
 
@@ -153,36 +141,3 @@ Each owner writes, tests and explains the code for their own area. Record your a
 
 ### Agreed implementation contracts
 
-- `Programme` is abstract and provides `usesYearWeighting()` and `getLevelName()`.
-- Each repository exposes `findAll()`, `findById(String)` and `save(T)`.
-- `QcaService` exposes `semesterQca(String studentId, String academicYear, Semester semester)` and `cumulativeQca(String studentId)`.
-- `ProgressionService` exposes `StandardCheck check(String studentId)` and `List<StandardCheck> studentsBelowStandard()`; `StandardCheck` carries the student ID and the reasons.
-- `StudentService`, `ProgrammeService` and `ModuleService` expose `create(...)` and `find(String id)` for menu options 1–3 and 10–12.
-- Every role check goes through `AccessPolicy`, never directly in the CLI.
-- `TranscriptService` exposes `build(String studentId)`.
-- `QcaService` also exposes two public static helpers: `calculate(...)`, which does the QCA arithmetic on lists passed in so tests need no files, and `latestAttempts(List<ModuleResult>)`, which keeps the highest attempt number (then the latest recorded time) for each programme and module. `ProgressionService` uses `latestAttempts` so both services apply the same attempt rule (A-03).
-- The `DepartmentRepository` is included explicitly because `Department` and `departments.csv` are part of the project. `ProgrammeRepository` reads programme-module mappings and year weights.
-
-### QCA policy
-
-- Use `BigDecimal` for QPV, QCS, weighted totals and QCA.
-- Keep intermediate arithmetic exact and round only the final QCA to two decimal places using `RoundingMode.HALF_UP`.
-- Compare the rounded QCA with `2.00` using `compareTo`.
-- Return a not-calculable result when the denominator is zero.
-- Count approved results only. For QCA, select the latest approved attempt for each student/programme/module: highest attempt number, then latest recorded timestamp. Keep approved attempt history available to transcripts.
-- `P` and `N` use `NON_QUALITY` treatment. Administrative grades are never silently converted to QPV 0.00; `REVIEW_REQUIRED` stops calculation.
-
-### CSV policy
-
-- Implement the team's own `CsvReader` and `CsvWriter`; do not add a CSV dependency.
-- Support quoted commas, escaped double quotes and empty fields, including trailing empty fields.
-- Read rows as maps keyed by header names and report malformed rows with the file and line number.
-- Embedded line breaks inside quoted values are unsupported; the writer rejects them.
-- Write through a temporary file and replace the target after the write succeeds.
-
-### Rules for all owners
-
-- One public class per file, with Javadoc on every public class and method.
-- Pull before starting work and before pushing; commit several times a week under the member's own name.
-- Add each new test class to `AllTests.java`; `./scripts/test.sh` must pass before every push.
-- Record significant AI use in the relevant member's section of `GENAI_LOG.md` as it happens.
