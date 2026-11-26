@@ -16,10 +16,10 @@ The system is implemented and runs from the command line: `./scripts/run.sh` (or
 
 | Name | Student ID | GitHub | Main areas |
 |---|---|---|---|
-| Patrick Rymarczyk | 25458876 | PatrickRymTECH | UI, record services, access policy and application wiring |
-| Sharwin Vishal Shah | 25370766 | Sharwin23| QCA and minimum-standard calculation services |
-| Jo Eu Lim | 24407186 | joEuLim | Domain model and programme hierarchy |
-| Glade Sarash | 25426605 | forest-glade | CSV parser/writer and repositories |
+| Patrick Rymarczyk | 25458876 | PatrickRymTECH | Access policy, student/programme/module services, Main and integration, docs and logs |
+| Sharwin Vishal Shah | 25370766 | Sharwin23 | QCA, minimum-standard, transcript and registration services |
+| Jo Eu Lim | 24407186 | joEuLim | Domain model and programme hierarchy, command-line interface, design docs and UML |
+| Glade Sarash | 25426605 | forest-glade | CSV reader/writer and repositories, grade and result services, assumptions |
 
 ## Deadline and deliverables
 
@@ -67,7 +67,7 @@ scripts/                      build, run, test and Javadoc scripts
 - `docs/CRC_CARDS.md` — class responsibilities and collaborators.
 - `docs/ASSUMPTIONS.md` — handbook rules versus project assumptions and limitations.
 - `docs/HELP.md` — setup and usage notes.
-- `docs/uml/class-diagram.mmd` — initial UML-style class diagram source.
+- `docs/uml/class-diagram.png` — UML class diagram (Mermaid source in `docs/uml/class-diagram.mmd`).
 
 ## Academic rules
 

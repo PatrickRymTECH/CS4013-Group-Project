@@ -27,7 +27,7 @@ Run from the project root so relative paths to `data/` resolve correctly.
 
 ## Using the menu
 
-This is the target behaviour; the options are not implemented yet (see the end of this file). At start-up, choose a role and give your ID. A student's ID must be their student ID: students only ever see their own records. Choosing a role is a demonstration, not a login.
+At start-up, choose a role and give your ID. A student's ID must be their student ID: students only ever see their own records. Choosing a role is a demonstration, not a login.
 
 | Option | What it does | Roles allowed |
 |---|---|---|
@@ -47,9 +47,9 @@ This is the target behaviour; the options are not implemented yet (see the end o
 
 ## Data files
 
-The `data/` directory contains the CSV fixtures. Headers and field meanings are documented in `DESIGN.md`, section 5. `CsvReader.readAll` will return one map per data row, keyed by the header. Do not rename columns without updating the repositories, `DataFilesTest` and the documentation together. CSV values containing embedded line breaks are not supported.
+The `data/` directory contains the CSV fixtures. Headers and field meanings are documented in `DESIGN.md`, section 5. `CsvReader.readAll` returns one map per data row, keyed by the header. Do not rename columns without updating the repositories, `DataFilesTest` and the documentation together. CSV values containing embedded line breaks are not supported.
 
-The CLI's Add programme option will create programme metadata only. Curriculum mappings and QCA year weights are configured in `programme_modules.csv` and `programme_year_weights.csv`; add valid rows there before recording results or calculating QCA for a new programme.
+The CLI's Add programme option creates programme metadata only. Curriculum mappings and QCA year weights are configured in `programme_modules.csv` and `programme_year_weights.csv`; add valid rows there before recording results or calculating QCA for a new programme.
 
 ## Academic rules and limitations
 
