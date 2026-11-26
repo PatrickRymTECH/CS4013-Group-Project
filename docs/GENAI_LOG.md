@@ -2,21 +2,6 @@
 
 ## What the policy requires
 
-| Part | Who | What |
-|---|---|---|
-| **A** Group AI Usage Statement | The team, once, **max one page** | AI tools used; purposes; project components influenced by AI; how outputs were verified |
-| **B** Individual AI Usage Declaration | Each member | Tools; approximate frequency; tasks; reflection on how AI helped; outputs you rejected, corrected or modified |
-| **C** Significant Prompt Log | Each member | Only prompts that **materially influenced** a design, implementation, testing or documentation decision |
-
-Key rules from the policy:
-
-- The project is designed for **AI Assessment Scale Level 3: AI assists specific tasks, the student evaluates and modifies.**
-- Do not submit AI-generated work you do not understand, or present it as solely your own.
-- Do not fabricate evidence (test results, meeting records, development activity) with AI.
-- **Do not use AI to write your individual reflection.** Part B's reflection must be yours.
-- Routine syntax, API or minor-debugging prompts do not need logging.
-- Everything must be explainable in the interview.
-
 ## Part A working notes (group)
 
 Agree these as a team before copying them into the official form. Other members add their own tools and uses.
