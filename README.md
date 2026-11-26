@@ -4,7 +4,6 @@ A Java command-line student records system built by our group for the CS4013 Sof
 
 **Scope:** undergraduate taught programmes and taught postgraduate programmes. The system calculates QCA, produces transcripts and identifies students who do not meet the minimum performance standard. Award classification, progression recommendations, examination-board decisions and research programmes are out of scope.
 
-This is a university project, not an official UL system. It implements a documented subset of the handbook and must not be treated as a replacement for University records or Examination Board decisions.
 
 ## Current status
 
