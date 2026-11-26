@@ -1,7 +1,5 @@
 # Generative AI log (working record)
 
-## What the policy requires
-
 ## Part A working notes (group)
 
 Agree these as a team before copying them into the official form. Other members add their own tools and uses.
