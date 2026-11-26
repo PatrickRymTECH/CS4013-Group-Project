@@ -1,4 +1,8 @@
 classDiagram
+%% UL Student Records System: class diagram of the implemented code.
+%% Fields and method names match src/main/java/ie/ul/records/. Getters, constructors and
+%% private helpers are left out to keep the diagram readable.
+
 %% ---------- model ----------
     class Student {
         -String studentId
@@ -15,8 +19,8 @@ classDiagram
         -String title
         -int durationYears
         -String departmentCode
-        +usesYearWeighting() boolean*
-        +getLevelName() String*
+        +usesYearWeighting()* boolean
+        +getLevelName()* String
     }
     class UndergraduateProgramme {
         +usesYearWeighting() boolean
@@ -31,59 +35,84 @@ classDiagram
         -String title
         -int credits
         -String departmentCode
+        -String assessmentType
     }
     class ProgrammeModule {
+        -String programmeCode
         -int part
         -int yearOfStudy
         -Semester semester
+        -String moduleCode
         -boolean required
         -String componentType
-        -String qcaTreatment
+        -QcaTreatment qcaTreatment
     }
     class ProgrammeYearWeight {
+        -String programmeCode
         -int part
         -int yearOfStudy
         -BigDecimal qcaWeight
     }
     class Registration {
+        -String studentId
+        -String programmeCode
         -String academicYear
         -int part
         -int yearOfStudy
-        -String registrationStatus
+        -RegistrationStatus registrationStatus
     }
     class ModuleResult {
         -String resultId
+        -String studentId
+        -String programmeCode
+        -String moduleCode
+        -String academicYear
+        -Semester semester
         -int attemptNumber
-        -String participationType
+        -ParticipationType participationType
         -String gradeCode
+        -String uncappedGradeCode
         -boolean approved
+        -String recordedBy
+        -LocalDateTime recordedAt
     }
     class GradeDefinition {
         -String gradeCode
-        -String gradeType
+        -GradeType gradeType
         -BigDecimal qpv
         -boolean creditsAwarded
+        -boolean compensationAllowed
         -boolean deficient
-        -String qcaTreatment
+        -QcaTreatment qcaTreatment
     }
     class QcaResult {
         -BigDecimal qca
         -BigDecimal qualityCreditScore
-        -BigDecimal qualityHours
+        -BigDecimal attemptedHours
         -BigDecimal nonQualityHours
+        -boolean calculable
+        -String note
+        +getQualityHours() BigDecimal
     }
     class StandardCheck {
         -String studentId
         -boolean qcaAtLeastMinimum
         -boolean allPrescribedCreditsAchieved
+        -QcaResult qcaResult
+        -List~String~ deficientModules
         +meetsMinimumStandard() boolean
     }
     class Transcript {
-        +getProgramme() Programme
-        +getSemesterQcas() Map
-        +getCumulativeQca() QcaResult
+        -Student student
+        -Programme programme
+        -List~ModuleResult~ results
+        -Map~String,QcaResult~ semesterQcas
+        -QcaResult cumulativeQca
     }
-    class UserContext
+    class UserContext {
+        -UserRole role
+        -String userId
+    }
     class UserRole {
         <<enumeration>>
         STUDENT
@@ -91,79 +120,210 @@ classDiagram
         DEPARTMENT
         ADMIN
     }
+    class Semester {
+        <<enumeration>>
+        AUTUMN
+        SPRING
+    }
+    class GradeType {
+        <<enumeration>>
+        ACADEMIC
+        ADMINISTRATIVE
+    }
+    class QcaTreatment {
+        <<enumeration>>
+        QUALITY
+        NON_QUALITY
+        REVIEW_REQUIRED
+    }
+    class ParticipationType {
+        <<enumeration>>
+        NORMAL
+        PASS_FAIL
+        AUDIT
+        REPEAT_UNCAPPED
+        REPEAT_CAPPED
+        CLEAR_INCOMPLETE
+    }
+    class RegistrationStatus {
+        <<enumeration>>
+        ACTIVE
+        WITHDRAWN
+        COMPLETED
+    }
 
 %% ---------- service ----------
-    class StudentService
-    class ProgrammeService
-    class ModuleService
-    class RegistrationService
-    class ResultService
-    class GradeService
-    class QcaService
-    class TranscriptService
-    class ProgressionService
-    class AccessPolicy
+    class StudentService {
+        +create(Student) void
+        +find(String) Optional~Student~
+    }
+    class ProgrammeService {
+        +create(Programme) void
+        +find(String) Optional~Programme~
+    }
+    class ModuleService {
+        +create(Module) void
+        +find(String) Optional~Module~
+    }
+    class RegistrationService {
+        +register(Registration) void
+    }
+    class ResultService {
+        +record(ModuleResult) void
+    }
+    class GradeService {
+        +find(String) GradeDefinition
+        +validate(ParticipationType, String) void
+    }
+    class QcaService {
+        +semesterQca(String, String, Semester) QcaResult
+        +cumulativeQca(String) QcaResult
+        +programmeOf(String) Programme
+        +latestAttempts(List~ModuleResult~)$ List~ModuleResult~
+        +calculate(...)$ QcaResult
+    }
+    class TranscriptService {
+        +build(String) Transcript
+    }
+    class ProgressionService {
+        +check(String) StandardCheck
+        +studentsBelowStandard() List~StandardCheck~
+        +meetsQcaMinimum(QcaResult)$ boolean
+    }
+    class AccessPolicy {
+        +requireRecordManagement(UserContext) void
+        +requireRegistration(UserContext) void
+        +requireResultEntry(UserContext) void
+        +requireStudentRecordAccess(UserContext, String) void
+        +requireStandardReport(UserContext) void
+    }
 
 %% ---------- storage ----------
-    class CsvReader
-    class CsvWriter
+    class Repository~T~ {
+        <<interface>>
+        +findAll() List~T~
+        +findById(String) Optional~T~
+        +save(T) void
+    }
+    class AbstractCsvRepository~T~ {
+        <<abstract>>
+        #fromRow(Map)* T
+        #toRow(T)* Map
+        #getId(T)* String
+        #header()* List~String~
+    }
+    class CsvReader {
+        +readAll(Path)$ List~Map~
+        +parseLine(String, Path, int)$ List~String~
+    }
+    class CsvWriter {
+        +writeAll(Path, List~String~, List~Map~)$ void
+    }
     class StudentRepository
     class DepartmentRepository
-    class ProgrammeRepository
     class ModuleRepository
-    class RegistrationRepository
-    class ResultRepository
+    class ProgrammeRepository {
+        +findProgrammeModules(String) List~ProgrammeModule~
+        +findYearWeights(String) List~ProgrammeYearWeight~
+    }
+    class RegistrationRepository {
+        +findByStudent(String) List~Registration~
+    }
+    class ResultRepository {
+        +findApprovedByStudent(String) List~ModuleResult~
+    }
     class GradeDefinitionRepository
 
 %% ---------- ui ----------
-    class Main
-    class CommandLineInterface
+    class Main {
+        +main(String[])$ void
+    }
+    class CommandLineInterface {
+        +run() void
+    }
 
-%% inheritance
-    UndergraduateProgramme --|> Programme
-    PostgraduateProgramme --|> Programme
+%% ---------- inheritance and interfaces ----------
+    Programme <|-- UndergraduateProgramme
+    Programme <|-- PostgraduateProgramme
+    Repository <|.. AbstractCsvRepository
+    AbstractCsvRepository <|-- StudentRepository
+    AbstractCsvRepository <|-- DepartmentRepository
+    AbstractCsvRepository <|-- ModuleRepository
+    Repository <|.. ProgrammeRepository
+    Repository <|.. RegistrationRepository
+    Repository <|.. ResultRepository
+    Repository <|.. GradeDefinitionRepository
 
-%% domain associations
-    Student "1" --> "0..*" Registration
-    Programme "1" --> "0..*" Registration
+%% ---------- domain associations (by code/ID in the CSV data) ----------
+    Department "1" --> "0..*" Programme
     Programme "1" --> "1..*" ProgrammeModule
     Programme "1" --> "0..*" ProgrammeYearWeight
-    Department "1" --> "0..*" Programme
     ProgrammeModule "*" --> "1" Module
+    Student "1" --> "0..*" Registration
+    Programme "1" --> "0..*" Registration
     Student "1" --> "0..*" ModuleResult
     Module "1" --> "0..*" ModuleResult
     ModuleResult "*" --> "1" GradeDefinition
+    StandardCheck --> QcaResult
+    Transcript --> Student
+    Transcript --> Programme
+    Transcript --> QcaResult
     UserContext --> UserRole
 
-%% services
+%% ---------- services use repositories ----------
     StudentService --> StudentRepository
     ProgrammeService --> ProgrammeRepository
     ModuleService --> ModuleRepository
+    RegistrationService --> StudentRepository
+    RegistrationService --> ProgrammeRepository
     RegistrationService --> RegistrationRepository
+    ResultService --> StudentRepository
+    ResultService --> ProgrammeRepository
+    ResultService --> ModuleRepository
+    ResultService --> RegistrationRepository
     ResultService --> ResultRepository
     ResultService --> GradeService
     GradeService --> GradeDefinitionRepository
-    QcaService --> Programme
-    QcaService --> QcaResult
+    QcaService --> ResultRepository
+    QcaService --> ProgrammeRepository
+    QcaService --> ModuleRepository
+    QcaService --> GradeDefinitionRepository
+    QcaService --> RegistrationRepository
+    QcaService ..> QcaResult : creates
+    TranscriptService --> StudentRepository
+    TranscriptService --> ResultRepository
     TranscriptService --> QcaService
-    TranscriptService --> Transcript
+    TranscriptService ..> Transcript : creates
     ProgressionService --> QcaService
-    ProgressionService --> StandardCheck
-    AccessPolicy --> UserContext
+    ProgressionService --> ResultRepository
+    ProgressionService --> ProgrammeRepository
+    ProgressionService --> GradeDefinitionRepository
+    ProgressionService --> RegistrationRepository
+    ProgressionService ..> StandardCheck : creates
+    AccessPolicy ..> UserContext : checks
 
-%% storage
-    StudentRepository --> CsvReader
-    StudentRepository --> CsvWriter
-    DepartmentRepository --> CsvReader
-    DepartmentRepository --> CsvWriter
-    ProgrammeRepository --> CsvReader
+%% ---------- storage uses the CSV classes ----------
+    AbstractCsvRepository ..> CsvReader
+    AbstractCsvRepository ..> CsvWriter
+    ProgrammeRepository ..> CsvReader
+    ProgrammeRepository ..> CsvWriter
     ProgrammeRepository ..> UndergraduateProgramme : creates
     ProgrammeRepository ..> PostgraduateProgramme : creates
+    RegistrationRepository ..> CsvReader
+    RegistrationRepository ..> CsvWriter
+    ResultRepository ..> CsvReader
+    ResultRepository ..> CsvWriter
+    GradeDefinitionRepository ..> CsvReader
+    GradeDefinitionRepository ..> CsvWriter
 
-%% ui
+%% ---------- ui ----------
     Main --> CommandLineInterface
     CommandLineInterface --> AccessPolicy
     CommandLineInterface --> StudentService
+    CommandLineInterface --> ProgrammeService
+    CommandLineInterface --> ModuleService
+    CommandLineInterface --> RegistrationService
     CommandLineInterface --> ResultService
+    CommandLineInterface --> QcaService
     CommandLineInterface --> TranscriptService
     CommandLineInterface --> ProgressionService
