@@ -109,7 +109,8 @@ Use one public Java class or enum per file. Keep domain objects focused on state
 | `ModuleResult` | `resultId`, `studentId`, `programmeCode`, `moduleCode`, `academicYear`, `semester`, `part`, `yearOfStudy`, `attemptNumber`, `participationType`, `gradeCode`, optional `uncappedGradeCode`, `approved`, `recordedBy`, `recordedAt` |
 | `GradeDefinition` | `gradeCode`, `gradeType`, optional `qpv`, `creditsAwarded`, `compensationAllowed`, `deficient`, `qcaTreatment` |
 | `UserRole` | STUDENT, FACULTY, DEPARTMENT, ADMIN |
-| `UserContext` | Current operator role and, when available, their user/staff/student identifier |
+| Other enums | `Semester` (AUTUMN, SPRING), `GradeType`, `QcaTreatment` (QUALITY, NON_QUALITY, REVIEW_REQUIRED), `ParticipationType` (six types, 4.2), `RegistrationStatus` |
+| `UserContext` | Current operator `role` and `userId` (a student's ID when the role is STUDENT) |
 | `QcaResult` | Numeric QCA plus quality hours, non-quality hours, quality credit score and completeness metadata |
 | `StandardCheck` | Result of the minimum-standard check for one student: `studentId`, `qcaAtLeastMinimum`, `allPrescribedCreditsAchieved`, the QCA used and the deficient modules |
 | `Transcript` | Student, programme (with its level), approved results in date order, a QCA per semester and the cumulative QCA; generated from stored records, not a separate source of truth |
@@ -121,13 +122,13 @@ Use one public Java class or enum per file. Keep domain objects focused on state
 | Type | Responsibility |
 |---|---|
 | `StudentService` | Create, validate and retrieve students |
-| `ProgrammeService` | Create programmes and validate their module/year structure |
+| `ProgrammeService` | Create programmes (rejecting duplicate codes) and find them by code |
 | `ModuleService` | Create and retrieve modules |
 | `RegistrationService` | Register students and check programme membership |
 | `ResultService` | Validate and record module results while preserving attempt history |
 | `GradeService` | Resolve grade codes and enforce grade/participation compatibility |
 | `QcaService` | Calculate semester and cumulative QCA, asking the `Programme` whether to apply year weights |
-| `TranscriptService` | Build a transcript from registrations, results and QCA calculations |
+| `TranscriptService` | Build a transcript from approved results and QCA calculations |
 | `ProgressionService` | Check the minimum performance standard for one student and list all students below it |
 | `AccessPolicy` | Every role check: adding records (ADMIN), registering students (DEPARTMENT, ADMIN), entering results (FACULTY, ADMIN), viewing a student's records (students see only their own) and listing students below standard (DEPARTMENT, ADMIN) |
 
@@ -136,6 +137,8 @@ Use one public Java class or enum per file. Keep domain objects focused on state
 | Type | Responsibility |
 |---|---|
 | `CsvReader` / `CsvWriter` | Correctly parse and write quoted CSV fields, including commas and quotes |
+| `Repository<T>` | Interface: `findAll()`, `findById(String)`, `save(T)` |
+| `AbstractCsvRepository<T>` | Abstract base class implementing `Repository<T>` once; subclasses supply `fromRow`, `toRow`, `getId` and `header` (template method). Extended by the student, department and module repositories |
 | `StudentRepository` | Student CSV persistence |
 | `ProgrammeRepository` | Programme and programme-structure persistence; creates the correct `Programme` subclass from `level` |
 | `DepartmentRepository` | Department reference-data persistence |
@@ -148,7 +151,7 @@ Repositories translate between CSV rows and domain objects. Business rules do no
 
 ### 3.4 `ui` package
 
-Keep `Main` as the entry point. Add a small `CommandLineInterface`/menu class to collect input and display output. The CLI calls services; it does not calculate QCA or check the minimum standard itself. Keep prompts, formatting and input parsing out of model classes.
+`Main` is the entry point and starts `CommandLineInterface`, which collects input and displays output. The CLI calls services; it does not calculate QCA or check the minimum standard itself. Prompts, formatting and input parsing are kept out of model classes.
 
 ## 4. Academic rules represented in this release
 
@@ -190,6 +193,8 @@ The grade service validates the grade against the student's participation type b
 | REPEAT_UNCAPPED | Appropriate academic grade |
 | REPEAT_CAPPED | Appropriate academic grade, capped to a maximum of C3 while retaining the actual grade for audit |
 | CLEAR_INCOMPLETE | Appropriate academic grade |
+
+This release stores the uncapped grade for a capped repeat but does not enforce the C3 cap (ASSUMPTIONS A-17).
 
 Do not confuse the participation type `PASS_FAIL` with the academic grade `P`.
 

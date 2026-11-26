@@ -1,6 +1,6 @@
 # Class Responsibility Collaboration (CRC) cards
 
-These cards describe the agreed target design for this release: undergraduate taught and taught postgraduate programmes, without award classification or progression recommendations. They are design artefacts; a card does not imply that the Java class has already been implemented.
+These cards describe the implemented design for this release: undergraduate taught and taught postgraduate programmes, without award classification or progression recommendations. Every card corresponds to a class in `src/main/java/ie/ul/records/`, and the collaborators listed are the classes it actually uses (fields, constructor parameters or return types).
 
 ## Domain model
 
@@ -23,7 +23,7 @@ These cards describe the agreed target design for this release: undergraduate ta
 
 | Responsibilities | Collaborators |
 |---|---|
-| Hold programme code, title, duration and department; expose its curriculum and year-weight configuration; declare abstract `usesYearWeighting()` and `getLevelName()` | ProgrammeModule, ProgrammeYearWeight, Department, ProgrammeRepository, QcaService |
+| Hold programme code, title, duration and department; declare abstract `usesYearWeighting()` and `getLevelName()` so QCA and transcripts treat the two programme types polymorphically. Curriculum and year weights are read separately by `ProgrammeRepository` | Department, ProgrammeRepository, QcaService, TranscriptService |
 
 ### UndergraduateProgramme
 **Superclass / interfaces:** extends `Programme`
@@ -86,14 +86,14 @@ These cards describe the agreed target design for this release: undergraduate ta
 
 | Responsibilities | Collaborators |
 |---|---|
-| Represent the active operator role and identifier; distinguish STUDENT, FACULTY, DEPARTMENT and optional ADMIN | AccessPolicy, CommandLineInterface |
+| Represent the active operator role and identifier; distinguish STUDENT, FACULTY, DEPARTMENT and ADMIN | AccessPolicy, CommandLineInterface |
 
 ### QcaResult
 **Superclass / interfaces:** none
 
 | Responsibilities | Collaborators |
 |---|---|
-| Carry the calculated QCA, quality credit score, quality hours, non-quality hours and calculation notes; represent no-data safely | QcaService, TranscriptService, ProgressionService |
+| Carry the calculated QCA, quality credit score, attempted hours, non-quality hours, quality hours (attempted minus non-quality), whether the QCA is calculable and a note explaining why not; represent no-data safely | QcaService, TranscriptService, ProgressionService |
 
 ### StandardCheck
 **Superclass / interfaces:** none
@@ -116,21 +116,21 @@ These cards describe the agreed target design for this release: undergraduate ta
 
 | Responsibilities | Collaborators |
 |---|---|
-| Create, validate and retrieve student records | Student, StudentRepository |
+| Create students (rejecting a duplicate student ID) and find them by ID; field validation is done by the `Student` constructor | Student, StudentRepository |
 
 ### ProgrammeService
 **Superclass / interfaces:** none
 
 | Responsibilities | Collaborators |
 |---|---|
-| Create programmes; validate curriculum mappings, year structure and configured weights | Programme, ProgrammeModule, ProgrammeYearWeight, ProgrammeRepository, ModuleRepository |
+| Create programmes (rejecting a duplicate programme code) and find them by code. Curriculum mappings and year weights are configured in the CSV files, not through this service | Programme, ProgrammeRepository |
 
 ### ModuleService
 **Superclass / interfaces:** none
 
 | Responsibilities | Collaborators |
 |---|---|
-| Create and retrieve module catalogue entries; validate positive credit values | Module, ModuleRepository |
+| Create modules (rejecting a duplicate module code) and find them by code; positive credits are enforced by the `Module` constructor | Module, ModuleRepository |
 
 ### RegistrationService
 **Superclass / interfaces:** none
@@ -144,35 +144,35 @@ These cards describe the agreed target design for this release: undergraduate ta
 
 | Responsibilities | Collaborators |
 |---|---|
-| Validate and record results; retain every attempt; check programme membership, curriculum mapping and grade compatibility | ModuleResult, GradeService, RegistrationRepository, ProgrammeRepository, ResultRepository |
+| Validate and record results; retain every attempt; check that the student, programme and module exist, the student is registered for that programme year, the attempt number is new, the module is in that year's curriculum and the grade suits the participation type | ModuleResult, GradeService, StudentRepository, ProgrammeRepository, ModuleRepository, RegistrationRepository, ResultRepository |
 
 ### GradeService
 **Superclass / interfaces:** none
 
 | Responsibilities | Collaborators |
 |---|---|
-| Resolve grade codes; distinguish academic grades from administrative statuses; validate grade and participation compatibility, including capped repeats | GradeDefinition, GradeDefinitionRepository, ResultService |
+| Resolve grade codes; distinguish academic grades from administrative statuses; validate grade and participation compatibility. The C3 cap on capped repeats is not checked in this release (ASSUMPTIONS A-17) | GradeDefinition, GradeDefinitionRepository, ResultService |
 
 ### QcaService
 **Superclass / interfaces:** none
 
 | Responsibilities | Collaborators |
 |---|---|
-| Calculate semester and cumulative QCA using BigDecimal; count only approved latest attempts; round final QCA once to scale 2 with HALF_UP; apply non-quality treatment and undergraduate year weights; expose static calculate and latestAttempts so tests and ProgressionService share the same rules | Programme, ModuleResult, GradeDefinition, ProgrammeModule, ProgrammeYearWeight, ProgressionService, QcaResult |
+| Calculate semester and cumulative QCA using BigDecimal; count only approved latest attempts; round final QCA once to scale 2 with HALF_UP; apply non-quality treatment and undergraduate year weights; expose static calculate and latestAttempts so tests and ProgressionService share the same rules | Programme, ModuleResult, GradeDefinition, ProgrammeModule, ProgrammeYearWeight, QcaResult, ResultRepository, ProgrammeRepository, ModuleRepository, GradeDefinitionRepository, RegistrationRepository |
 
 ### TranscriptService
 **Superclass / interfaces:** none
 
 | Responsibilities | Collaborators |
 |---|---|
-| Build a transcript from approved records and QCA results; avoid duplicating source-of-truth data | StudentRepository, RegistrationRepository, ResultRepository, QcaService, Transcript |
+| Build a transcript from approved results and QCA results (the programme comes from `QcaService.programmeOf`); avoid duplicating source-of-truth data | StudentRepository, ResultRepository, QcaService, Transcript |
 
 ### ProgressionService
 **Superclass / interfaces:** none
 
 | Responsibilities | Collaborators |
 |---|---|
-| Check rounded cumulative QCA and prescribed credits through the latest semester with an approved result; list students below standard; does not recommend or decide an outcome | QcaService, ModuleResult, ProgrammeModule, RegistrationRepository, StandardCheck |
+| Check rounded cumulative QCA and prescribed credits through the latest semester with an approved result; list students below standard; does not recommend or decide an outcome | QcaService, ModuleResult, ProgrammeModule, StandardCheck, ResultRepository, ProgrammeRepository, GradeDefinitionRepository, RegistrationRepository |
 
 ### AccessPolicy
 **Superclass / interfaces:** none
@@ -190,12 +190,19 @@ These cards describe the agreed target design for this release: undergraduate ta
 |---|---|
 | Parse one physical CSV line at a time; support quoted commas, escaped quotes, empty fields and CRLF; report malformed rows with file and line number. Embedded line breaks inside quoted fields are unsupported | All repositories |
 
-### Repositories
-**Superclass / interfaces:** repository classes may implement small repository interfaces if useful
+### Repository / AbstractCsvRepository
+**Superclass / interfaces:** `Repository<T>` is an interface; `AbstractCsvRepository<T>` is an abstract class that implements it
 
 | Responsibilities | Collaborators |
 |---|---|
-| Load and save one record type through `findAll()`, `findById(String)` and `save(T)`; map header-keyed CSV rows to domain objects. `ProgrammeRepository` creates the correct `Programme` subclass and reads programme curriculum/year-weight configuration | CsvReader, CsvWriter, domain model |
+| `Repository<T>` declares `findAll()`, `findById(String)` and `save(T)`. `AbstractCsvRepository<T>` implements them once (template method) and leaves four hooks to subclasses: `fromRow`, `toRow`, `getId` and `header`. An invalid row is reported with the file name | CsvReader, CsvWriter |
+
+### Repositories
+**Superclass / interfaces:** `StudentRepository`, `DepartmentRepository` and `ModuleRepository` extend `AbstractCsvRepository<T>`; `ProgrammeRepository`, `RegistrationRepository`, `ResultRepository` and `GradeDefinitionRepository` implement `Repository<T>` directly because each has extra logic
+
+| Responsibilities | Collaborators |
+|---|---|
+| Load and save one record type; map header-keyed CSV rows to domain objects. `ProgrammeRepository` creates the correct `Programme` subclass and also reads `programme_modules.csv` and `programme_year_weights.csv`; `RegistrationRepository` finds registrations by student; `ResultRepository` finds a student's approved results | CsvReader, CsvWriter, domain model |
 
 ### DepartmentRepository
 **Superclass / interfaces:** `AbstractCsvRepository<Department>`
