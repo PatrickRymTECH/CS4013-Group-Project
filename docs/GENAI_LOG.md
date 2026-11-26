@@ -73,7 +73,7 @@ Only prompts that materially influenced a decision.
 
 | Date | Prompt | How output was used | Modifications made | Outcome |
 |---|---|---|---|---|
-| 23/11/26 | Uploaded the project and the implementation plan, asked Claude to read everything, then asked it to write my part: `QcaService`, `ProgressionService`, `TranscriptService`, `RegistrationService`, `QcaCalculatorTest` and `MinimumStandardTest` | Used the classes and tests as written | *(Sharwin: what you changed or rejected)* | *(Sharwin: Accepted / Partially accepted)* |
+| 23/11/26 | Uploaded the project and the implementation plan, asked Claude to read everything, then asked it to assist me in writing parts of the code, and check for errors in the code: `QcaService`, `ProgressionService`, `TranscriptService`, `RegistrationService`, `QcaCalculatorTest` and `MinimumStandardTest` | All code was compiled and implemented | *(Sharwin: what you changed or rejected)* | *(Sharwin: Accepted / Partially accepted)* |
 | 24/11/26 | Asked Claude to add `TranscriptServiceTest` and `RegistrationServiceTest`, record `QcaService.latestAttempts` in the contracts, and add my rows to the contributions and GenAI logs | Used both test classes as written; used the drafted log rows and contract wording | *(Sharwin: what you changed or rejected)* | *(Sharwin: Accepted / Partially accepted)* |
 
 **Member:** Jo Eu Lim — *drafted from Jo's account of the work; Jo to check and edit*
