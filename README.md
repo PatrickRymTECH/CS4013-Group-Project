@@ -20,19 +20,6 @@ The system is implemented and runs from the command line: `./scripts/run.sh` (or
 | Jo Eu Lim | 24407186 | joEuLim | Domain model and programme hierarchy, command-line interface, design docs and UML |
 | Glade Sarash | 25426605 | forest-glade | CSV reader/writer and repositories, grade and result services, assumptions |
 
-## Deadline and deliverables
-
-**Submit one compressed file to Brightspace by 12:00 Monday 30 November 2026 (Week 13).** 10% penalty per day late; nothing is accepted after 12:00 Thursday of Week 13. Every member must attend the interview.
-
-- [x] Source code, one class per file, with Javadoc comments
-- [x] CSV files populated with test data (`data/`)
-- [x] CRC cards (`docs/CRC_CARDS.md`)
-- [x] UML class diagram (`docs/uml/`)
-- [x] Javadoc output and help file (`docs/HELP.md`)
-- [x] Tests
-- [ ] **Contributions file** (group): `docs/templates/CS4013TeamContributions2627.xlsx`. Percentages per phase (Design, Documentation, Implementation, Testing) must each total 100%, plus the repo link and a meetings summary. A missing, incomplete or inaccurate file means an F for every member. Keep `docs/CONTRIBUTIONS.md` up to date as you go
-- [ ] **Generative AI declaration** (`docs/templates/GroupProjectGenAIPolicyV1.pdf`): **Part A** group statement (max 1 page), **Part B** individual declaration and **Part C** significant prompt log (one each per member, written by that member). Keep `docs/GENAI_LOG.md` up to date as you go
-
 ## Quick start
 
 You need JDK 17 or newer.
