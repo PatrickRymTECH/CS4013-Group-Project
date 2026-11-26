@@ -1,9 +1,5 @@
 # Generative AI log (working record)
 
-The official forms are in `docs/templates/GroupProjectGenAIPolicyV1.pdf` (appendix). This
-file mirrors their structure so you can fill them in accurately at the end. It does **not**
-replace the official forms.
-
 ## What the policy requires
 
 | Part | Who | What |
