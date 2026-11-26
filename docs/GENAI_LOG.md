@@ -114,9 +114,11 @@ Only prompts that materially influenced a decision.
 
 - Tools used: Claude
 - Approximate frequency: about 11 working sessions between 05/11 and 26/11, most of them in the final week (see the running log)
-- Tasks supported by AI: resolving a version conflict and the project scaffold; restructuring the GenAI and contributions logs; reviewing and reducing the project scope; updating the CSV header test; writing the access policy and the student, programme and module services with their tests; integration of `Main` and the CLI; a readability refactor of `QcaService`; a pre-submission review of the whole project, with code and documentation fixes prepared for myself, Glade and Jo
-- How AI improved my work: *(write this yourself)*
-- Outputs I modified or rejected: *(write this yourself)*
+- Tasks supported by AI: resolving a version conflict and the project scaffold; restructuring the GenAI and contributions logs; reviewing and reducing the project scope; updating the CSV header test; writing the access policy and the student, programme and module services with their tests; integration of `Main` and the CLI; a readability refactor of `QcaService`.
+- How AI improved my work: What AI helped me with the most was organizing everything after it got messy; this project features extensive documentation, and updating one thing often meant update 5 others. Most of my commits check whether a change I made has rendered older stuff redundant or misleading/irrelevant. This saved me hours going through every doc and looking for a tiny detail to fix.
+
+AI has also greatly helped me with parts of the implementation, with the entire project designed before I started coding. We ran into a few scope issues, and the mention of this helped all of us. However, personally, my policy access and related classes had caused me many issues; I didn't understand how to implement what we designed. After using Claude, I began understanding more and improving my code with skills I previously didn't have
+- Outputs I modified or rejected: I mixed and fixed a lot of what Claude gave me, basically everything, as I was never fully happy with what was given to me. I spent a lot of time fixing and removing things Claude did. Mainly in the implementation section and the logs. As when I asked it to, for example, reformat rows, it would often go on its own and add writing or sentences even though I never asked it to
 
 **Sharwin Vishal Shah**
 
