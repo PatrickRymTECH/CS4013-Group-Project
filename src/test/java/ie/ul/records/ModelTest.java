@@ -20,7 +20,6 @@ import java.util.List;
 
 /**
  * Tests for the model package: constructor validation and the programme hierarchy.
- * Fails until the TODOs in the model classes are done; that is the point.
  */
 public class ModelTest {
 
