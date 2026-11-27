@@ -1,7 +1,7 @@
 
 # Team agreement
 
-Team work delegation, distribution and contribution balance are documented in the team contributions Excel spreadsheet. Individual contribution percentages should only be entered once they have been agreed upon and accurately reflect the work completed by each member.
+Team work delegation, distribution and contribution balance are documented in the team contributions Excel spreadsheet.
 
 We have created a Discord server to keep in touch with each other and hold online meetings. This is convenient because all team members are familiar with using Discord.
 
@@ -10,20 +10,6 @@ We have agreed to use Git and commit and push our work to the repository so ther
 ## Meetings
 
 The team aims to meet twice a week, ideally with one in-person meeting and one online meeting. These are preferred arrangements rather than fixed requirements, and meeting frequency or format may vary depending on members' availability and project workload. Additional meetings may be arranged when necessary.
-
-## Git rules
-
-The following Git rules have been agreed upon.
-
-- `main` should always build and pass `./scripts/test.sh`.
-- Each member works on their own branch (for example `jo/model`, `glade/storage`, `sharwin/qca`, `patrick/services`) and merges into `main` through a pull request once the work builds and its tests pass.
-- Another member reads and approves each pull request before it is merged.
-- Merge `main` into your branch at least once a day to pick up teammates' work.
-- Members should pull the latest changes before starting work and before pushing their own changes to reduce the risk of conflicts.
-- Commit messages should start with a verb and clearly describe what changed. Examples:
-  - `Add Module class with credit validation`
-  - `Fix QCA rounding for 0-credit modules`
-- Each member should commit at least a few times a week. Several small commits are preferable to one large commit.
 
 ## Meeting log
 
@@ -39,8 +25,7 @@ We went through `DESIGN.md` together and:
 4. Assigned each member an area of responsibility: model, storage, service or UI. Each member would be responsible for developing and testing their assigned area and explaining their work during the interview.
 5. Selected the additional features we intended to implement.
 6. Created GitHub issues to organise the initial development tasks.
-
-The meeting established the initial design direction and divided responsibilities between the team members.
+   The meeting established the initial design direction and divided responsibilities between the team members.
 
 ### 14/11/26, 19:00–21:00, online (Discord): Project planning and coordination
 
@@ -91,10 +76,9 @@ Changes agreed:
 - **Removed:** award classification, progression recommendations and examination-board decisions.
 - **Kept:** the minimum-standard check (cumulative QCA ≥ 2.00 plus all prescribed credits), which the brief requires.
 - **Postgraduate programmes:** kept as a small subclass. `Programme` becomes abstract, with `UndergraduateProgramme` (QCA weighted by year) and `PostgraduateProgramme` (unweighted).
+### 23/11/26, 18:00–21:00, in person: Implementation kick-off and work split
 
-### 23/11/26, [HH:MM–HH:MM], [online (Discord) / in person]: Implementation kick-off and work split
-
-**Attendees:** [Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim and Glade Sarash.]
+**Attendees:** Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim and Glade Sarash.
 
 This meeting started the implementation stage. We reviewed a code draft that had been generated against the design and agreed to discard it, so that the implementation submitted would be built by the team from our own plan. We then went through the implementation decision sheet and assigned each member an area of the code.
 
@@ -105,18 +89,16 @@ Decisions:
 3. **QCA policy.** `BigDecimal` throughout, rounding once to two decimal places with `HALF_UP`, counting only the latest approved attempt per module.
 4. **CSV policy.** Our own reader and writer with quoted fields, writing through a temporary file.
 5. **Way of working.** Each member works on their own branch and merges through a pull request that another member reviews; `./scripts/test.sh` must pass before every push; AI use is recorded in `GENAI_LOG.md` as it happens.
-
-This was the main coding push of the project, and most of the implementation was completed over the following days:
+   This was the main coding push of the project, and most of the implementation was completed over the following days:
 
 - **23/11:** Jo completed the model classes so that `ModelTest` passed. Glade updated the grade scale and recorded the implementation assumptions. Sharwin added the QCA, progression, transcript and registration services with their tests.
 - **24/11:** Glade implemented the CSV reader, writer and seven repositories with their tests. Patrick added `AccessPolicy` and the student, programme and module services with their tests, and updated the Git rules for branching. Sharwin added the transcript and registration tests.
 - **25/11:** Jo implemented the command-line interface. Glade added the grade and result services. Patrick integrated everything: `Main` now starts the CLI, menu option 5 records results, and the README and help file describe the working system. Sharwin reviewed the `QcaService` readability refactor.
+  By 25/11 all 12 menu options worked for each role and all 130 automated checks passed.
 
-By 25/11 all 12 menu options worked for each role and all 130 automated checks passed.
+### 26/11/26, 19:00–22:00, in person: Pre-submission review and clean-up
 
-### 26/11/26, [HH:MM–HH:MM], [online (Discord) / in person]: Pre-submission review and clean-up
-
-**Attendees:** [Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim and Glade Sarash.]
+**Attendees:** Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim and Glade Sarash.
 
 With the code complete, we reviewed the whole project against the brief and the GenAI policy and agreed a plan for everything left before submission on 30/11.
 
@@ -127,18 +109,26 @@ Work completed:
 3. **README and help file.** The team areas in the README now match who built what, and outdated "not implemented yet" text was removed from the help file (Patrick).
 4. **GenAI log.** The group statement (Part A) was corrected to describe the AI-assisted implementation accurately, and missing entries were added.
 5. **Javadoc.** The generated Javadoc is now committed with the project.
-
-Agreed next steps:
+   Agreed next steps:
 
 - Each member fills in their own placeholders in `GENAI_LOG.md` and writes their own Part B reflection, without AI.
 - Agree the contribution percentages at a meeting before the deadline and record them in the spreadsheet.
 - Code freeze on Saturday 28/11; after that only documentation changes.
 - Each member prepares to explain their own code for the interview.
+### 27/11/26, 16:00–18:00, online (Discord): Pre-submission review and clean-up 2
 
-## Implementation decisions adopted from the 23/11/26 decision sheet
+**Attendees:** Patrick Rymarczyk, Sharwin Vishal Shah, Jo Eu Lim and Glade Sarash.
 
-The following implementation decisions were agreed at the 23/11/26 meeting from the team's decision sheet and recorded here by Jo Eu Lim.
+We met to finalise all the documents, mainly to fill out the spreadsheet and agree on the percentages.
 
+Work completed:
+
+1. Following yesterday's work, we filled out our entire AI logs together.
+2. We collectively agreed on the contribution percentages and filled out the spreadsheet to accurately reflect all the documents.
+3. Prepared for the interview.
+   Agreed next steps:
+
+- One more review before submission.
 ### Area ownership
 
 | Person| Classes| Tests|
@@ -147,8 +137,6 @@ The following implementation decisions were agreed at the 23/11/26 meeting from 
 | Glade Sarash | All of storage: CsvReader, CsvWriter, Repository, AbstractCsvRepository and 7 repositories. Then service.GradeService and service.ResultService| CsvParserTest, RepositoryTest, GradeServiceTest, ResultServiceTest|
 | Sharwin Vishal Shah| service.QcaService, service.ProgressionService, service.TranscriptService, service.RegistrationService| QcaCalculatorTest, MinimumStandardTest, TranscriptServiceTest, RegistrationServiceTest|
 | Patrick Rymarczyk| service.AccessPolicy, service.StudentService, service.ProgrammeService, service.ModuleService, Main; final integration run| AccessPolicyTest, RecordServicesTest, DataFilesTest |
-
-Each owner writes, tests and explains the code for their own area. Record your actual work in the contributions spreadsheet and the development log as you go.
 
 ### Agreed implementation contracts
 
@@ -161,7 +149,6 @@ Each owner writes, tests and explains the code for their own area. Record your a
 - `TranscriptService` exposes `build(String studentId)`.
 - `QcaService` also exposes two public static helpers: `calculate(...)`, which does the QCA arithmetic on lists passed in so tests need no files, and `latestAttempts(List<ModuleResult>)`, which keeps the highest attempt number (then the latest recorded time) for each programme and module. `ProgressionService` uses `latestAttempts` so both services apply the same attempt rule (A-03).
 - The `DepartmentRepository` is included explicitly because `Department` and `departments.csv` are part of the project. `ProgrammeRepository` reads programme-module mappings and year weights.
-
 ### QCA policy
 
 - Use `BigDecimal` for QPV, QCS, weighted totals and QCA.
@@ -170,7 +157,6 @@ Each owner writes, tests and explains the code for their own area. Record your a
 - Return a not-calculable result when the denominator is zero.
 - Count approved results only. For QCA, select the latest approved attempt for each student/programme/module: highest attempt number, then latest recorded timestamp. Keep approved attempt history available to transcripts.
 - `P` and `N` use `NON_QUALITY` treatment. Administrative grades are never silently converted to QPV 0.00; `REVIEW_REQUIRED` stops calculation.
-
 ### CSV policy
 
 - Implement the team's own `CsvReader` and `CsvWriter`; do not add a CSV dependency.
@@ -178,10 +164,4 @@ Each owner writes, tests and explains the code for their own area. Record your a
 - Read rows as maps keyed by header names and report malformed rows with the file and line number.
 - Embedded line breaks inside quoted values are unsupported; the writer rejects them.
 - Write through a temporary file and replace the target after the write succeeds.
-
-### Rules for all owners
-
-- One public class per file, with Javadoc on every public class and method.
-- Pull before starting work and before pushing; commit several times a week under the member's own name.
-- Add each new test class to `AllTests.java`; `./scripts/test.sh` must pass before every push.
-- Record significant AI use in the relevant member's section of `GENAI_LOG.md` as it happens.
+ 

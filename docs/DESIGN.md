@@ -2,13 +2,11 @@
 
 **Status:** agreed baseline for the CS4013 group project  
 **Regulatory reference:** University of Limerick, *Handbook of Academic Regulations and Procedures 2026/27*  
-**Scope decision:** undergraduate taught programmes and taught postgraduate programmes. Award classification, progression recommendations, examination-board decisions and research programmes are out of scope for this release.
-
-This is a design baseline, not a claim that the application already implements these features. Update this document when the implementation or a documented assumption changes.
+**Scope decision:** undergraduate taught programmes and taught postgraduate programmes.
 
 ## 1. Purpose and requirements
 
-The application is a Java command-line student records system using CSV files for persistent data. It stores students, programmes, modules, registrations and results, calculates QCA, produces transcripts and identifies students who do not meet the minimum performance standard. It is an implementation of selected UL rules, not an official University system and not a complete implementation of every regulation.
+The application is a Java command-line student records system using CSV files for persistent data. It stores students, programmes, modules, registrations and results, calculates QCA, produces transcripts and identifies students who do not meet the minimum performance standard.
 
 ### 1.1 Functional requirements
 

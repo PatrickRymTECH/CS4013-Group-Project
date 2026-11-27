@@ -51,16 +51,4 @@ The `data/` directory contains the CSV fixtures. Headers and field meanings are 
 
 The CLI's Add programme option creates programme metadata only. Curriculum mappings and QCA year weights are configured in `programme_modules.csv` and `programme_year_weights.csv`; add valid rows there before recording results or calculating QCA for a new programme.
 
-## Academic rules and limitations
 
-The first release targets undergraduate taught and taught postgraduate programmes. It implements only a representative subset of UL's 2026/27 regulations. It does not automate every programme-specific rule or replace an Examination Board. Read `DESIGN.md` and `ASSUMPTIONS.md` before interpreting a QCA or progression result.
-
-## Current implementation status
-
-All 12 menu options are implemented and work as described in the table above. Run `./scripts/run.sh` from the project root; the program reads and writes the CSV files in `data/`.
-
-- Errors (an unknown ID, a duplicate record, a wrong role, an invalid grade) are printed as a message and the menu continues.
-- Recording a result (option 5) checks that the student, programme and module exist, the student is registered for that programme year, the attempt number is new, the module is in that year's curriculum and the grade suits the participation type. Capped repeats are stored but the cap is not checked (`docs/ASSUMPTIONS.md` A-17).
-- `./scripts/test.sh` runs the automated tests on temporary copies of the data files.
-
-Adding records through the menu changes the files in `data/`. To return to the sample data, run `git checkout data/`.

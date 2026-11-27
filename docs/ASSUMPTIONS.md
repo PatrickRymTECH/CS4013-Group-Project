@@ -40,14 +40,4 @@ The handbook lists EX, R, G, I, I2, M, RE, X, Y and W as administrative grades/s
 | A-16 | Repositories expose `findAll()`, `findById(String)` and `save(T)`; result attempts are append-only when each attempt has a unique result ID | Gives service classes a stable storage contract | Implemented |
 | A-17 | `ResultService` checks that the student, programme and module exist, the student is registered for that programme year, the attempt is new, the module is in that year's curriculum and the grade suits the participation type. Capped repeats are stored with their uncapped grade, but the cap itself is not validated | Keeps result entry simple for this release; the grade/participation rules still apply | No |
 
-## 4. Important QCA limitation
 
-The supplied Handbook formula refers to the separate Student Handbook section “Calculating QCA” for a detailed explanation of cumulative and semester QCA. That companion explanation was not supplied. Until it is checked, implementation choices around non-quality hours, repeat attempts and weighting beyond the examples in SP 3.3.1.2 must remain explicit assumptions and must be covered by tests.
-
-## 5. Explicit exclusions
-
-The following are excluded from this release:
-
-- Award eligibility and degree classification (First, 2.1, 2.2, Third), including the taught master's dissertation requirement and Part 2 award weighting.
-- Progression options (annual repeats, link-in repeats, repeat semester/year, termination) and examination-board decisions.
-- Research master's, PhD, Structured PhD and professional doctorate progression, which uses Research Review Panels and research-specific status grades rather than taught QCA progression.

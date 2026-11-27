@@ -225,6 +225,3 @@ These cards describe the implemented design for this release: undergraduate taug
 |---|---|
 | Start the command-line application and hand control to the CLI | CommandLineInterface |
 
-## Out of scope for this release
-
-Award eligibility and classification, progression recommendations, examination-board decisions and research-programme progression are not modelled. See `DESIGN.md` section 2.2.

@@ -4,13 +4,6 @@ A Java command-line student records system built by our group for the CS4013 Sof
 
 **Scope:** undergraduate taught programmes and taught postgraduate programmes. The system calculates QCA, produces transcripts and identifies students who do not meet the minimum performance standard. Award classification, progression recommendations, examination-board decisions and research programmes are out of scope.
 
-
-## Current status
-
-The system is implemented and runs from the command line: `./scripts/run.sh` (or `scripts\run.bat`) asks for a role and ID and then shows a 12-option menu. Every option works: adding students, programmes and modules; registering students; recording module results; semester and cumulative QCA; transcripts; the list of students below the minimum standard; and finding students, programmes and modules. Each option is checked against the user's role.
-
-`./scripts/test.sh` runs the automated tests for the model, CSV storage, every service and the access rules (130 checks), using temporary copies of the data files so `data/` is never changed. See `docs/HELP.md` for how to use the menu.
-
 ## Team
 
 | Name | Student ID | GitHub | Main areas |
