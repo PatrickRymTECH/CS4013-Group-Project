@@ -109,8 +109,8 @@ Only prompts that materially influenced a decision.
 - Tools used: Claude
 - Approximate frequency: two sessions, on 23/11 and 24/11
 - Tasks supported by AI: writing QcaService, ProgressionService, TranscriptService, RegistrationService and their four test classes; drafting my rows in the contributions and GenAI logs
-- How AI improved my work: It helped me break down what each service needed to do before I started coding, and helped me understand how the services depend on each other (like how ProgressionService and TranscriptService rely on QcaService). It explained with code snippets the parts I could not understand. It also gave me ideas for edge cases to test and pointed out ways to make my code cleaner and easier to read. It also helped me make sure that I mistakenly did not make someone elses work unusable with my code. 
-- Outputs I modified or rejected: Some of the Javadoc comments it suggested were way too long and detailed, so I shortened them to keep them clear and simple. I also ignored any design ideas that made the code overly complicated, tweaked the suggested test cases to fit our project's test runner without touching the real CSV files in data/.
+- How AI improved my work: It helped me break down what each service needed to do before I started coding, and helped me understand how the services depend on each other (like how ProgressionService and TranscriptService rely on QcaService). It explained, with code snippets, the parts I could not understand. It also gave me ideas for edge cases to test and pointed out ways to make my code cleaner and easier to read. It also helped me make sure that I did not mistakenly make someone else's work unusable with my code. 
+- Outputs I modified or rejected: Some of the Javadoc comments it suggested were way too long and detailed, so I shortened them to keep them clear and simple. I also ignored any design ideas that made the code overly complicated and tweaked the suggested test cases to fit our project's design.
 
 **Jo Eu Lim**
 
