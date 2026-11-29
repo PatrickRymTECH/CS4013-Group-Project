@@ -25,8 +25,7 @@ We went through `DESIGN.md` together and:
 4. Assigned each member an area of responsibility: model, storage, service or UI. Each member would be responsible for developing and testing their assigned area and explaining their work during the interview.
 5. Selected the additional features we intended to implement.
 6. Created GitHub issues to organise the initial development tasks.
-
-The meeting established the initial design direction and divided responsibilities between the team members.
+   The meeting established the initial design direction and divided responsibilities between the team members.
 
 ### 14/11/26, 19:00–21:00, online (Discord): Project planning and coordination
 
@@ -89,15 +88,13 @@ Decisions:
 2. **Contracts.** Repositories expose `findAll()`, `findById(String)` and `save(T)`; `QcaService` exposes semester and cumulative QCA; `ProgressionService` returns a `StandardCheck` with reasons; every role check goes through `AccessPolicy`.
 3. **QCA policy.** `BigDecimal` throughout, rounding once to two decimal places with `HALF_UP`, counting only the latest approved attempt per module.
 4. **CSV policy.** Our own reader and writer with quoted fields, writing through a temporary file.
-5. **Way of working.** Each member works on their own branch and merges through a pull request that another member reviews; `./scripts/test.sh` must pass before every push; AI use is recorded in `GENAI_LOG.md` as it happens.
-
-This was the main coding push of the project, and most of the implementation was completed over the following days:
+5. **Way of working.** Each member works on their own branch and merges through a pull request that another member reviews; `./scripts/test.sh` must pass before every push; AI use is recorded as it happens and declared in the GenAI declaration forms (`docs/genai-forms/`).
+   This was the main coding push of the project, and most of the implementation was completed over the following days:
 
 - **23/11:** Jo completed the model classes so that `ModelTest` passed. Glade updated the grade scale and recorded the implementation assumptions. Sharwin added the QCA, progression, transcript and registration services with their tests.
 - **24/11:** Glade implemented the CSV reader, writer and seven repositories with their tests. Patrick added `AccessPolicy` and the student, programme and module services with their tests, and updated the Git rules for branching. Sharwin added the transcript and registration tests.
 - **25/11:** Jo implemented the command-line interface. Glade added the grade and result services. Patrick integrated everything: `Main` now starts the CLI, menu option 5 records results, and the README and help file describe the working system. Sharwin refactored `QcaService` for readability.
-
-By 25/11 all 12 menu options worked for each role and all 130 automated checks passed.
+  By 25/11 all 12 menu options worked for each role and all 130 automated checks passed.
 
 ### 26/11/26, 19:00–22:00, in person: Pre-submission review and clean-up
 
@@ -110,12 +107,11 @@ Work completed:
 1. **Code.** `StudentRepository`, `DepartmentRepository` and `ModuleRepository` now extend `AbstractCsvRepository`, which had been written but not used (Glade). The unused `CsvReader.readAllFile` was removed and CI now builds on JDK 17 to match the README (Patrick). All 130 checks still pass.
 2. **Design documents.** The CRC cards, `DESIGN.md` and the UML diagram were checked against the code and corrected, and the UML was exported as a PNG (Jo).
 3. **README and help file.** The team areas in the README now match who built what, and outdated "not implemented yet" text was removed from the help file (Patrick).
-4. **GenAI log.** The group statement (Part A) was corrected to describe the AI-assisted implementation accurately, and missing entries were added.
+4. **GenAI declaration.** The group statement (Part A) was corrected to describe the AI-assisted implementation accurately, and missing entries were added.
 5. **Javadoc.** The generated Javadoc is now committed with the project.
+   Agreed next steps:
 
-Agreed next steps:
-
-- Each member fills in their own placeholders in `GENAI_LOG.md` and writes their own Part B reflection, without AI.
+- Each member completes their own Part B and Part C declaration form, writing their own Part B reflection without AI.
 - Agree the contribution percentages at a meeting before the deadline and record them in the spreadsheet.
 - Code freeze on Saturday 28/11; after that only documentation changes.
 - Each member prepares to explain their own code for the interview.
@@ -130,11 +126,9 @@ Work completed:
 1. Following yesterday's work, we filled out our entire AI logs together.
 2. We collectively agreed on the contribution percentages and filled out the spreadsheet to accurately reflect all the documents.
 3. Prepared for the interview.
-
-Agreed next steps:
+   Agreed next steps:
 
 - One more review before submission.
-
 ## Implementation decisions adopted from the 23/11/26 decision sheet
 
 The following implementation decisions were agreed at the 23/11/26 meeting from the team's decision sheet and recorded here by Jo Eu Lim.
@@ -174,4 +168,5 @@ The following implementation decisions were agreed at the 23/11/26 meeting from 
 - Read rows as maps keyed by header names and report malformed rows with the file and line number.
 - Embedded line breaks inside quoted values are unsupported; the writer rejects them.
 - Write through a temporary file and replace the target after the write succeeds.
+ 
  

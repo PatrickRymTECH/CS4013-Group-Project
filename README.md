@@ -52,7 +52,7 @@ scripts/                      build, run, test and Javadoc scripts
 | CSV files with test data | `data/` |
 | GitHub repository | <https://github.com/PatrickRymTECH/CS4013-Group-Project> |
 | Contributions document | `docs/templates/CS4013TeamContributions2627.xlsx` |
-| Generative AI declaration | `docs/genai-forms/` (Part A for the group; Part B and C for each member); working log in `docs/GENAI_LOG.md` |
+| Generative AI declaration | `docs/genai-forms/` (Part A for the group; Part B and C for each member) |
 | Assumptions and design | `docs/ASSUMPTIONS.md`, `docs/DESIGN.md` |
 
 ## Read the design first
@@ -62,7 +62,7 @@ scripts/                      build, run, test and Javadoc scripts
 - `docs/ASSUMPTIONS.md` — handbook rules versus project assumptions and limitations.
 - `docs/HELP.md` — setup and usage notes.
 - `docs/uml/class-diagram.png` — UML class diagram (Mermaid source in `docs/uml/class-diagram.mmd`).
-
 ## Academic rules
 
 The design uses the UL 2026/27 handbook as its regulatory source. In particular, it distinguishes academic grades from administrative statuses, models QCA as a quality-credit calculation (weighted by year for undergraduate programmes), and checks the minimum performance standard without recommending a progression outcome. The implementation covers a representative subset only; programme-specific rules and exceptional cases require manual review.
+ 
