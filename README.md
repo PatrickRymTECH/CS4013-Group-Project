@@ -1,6 +1,6 @@
-# UL Student Records System
+# UL Student Records System (CS4013 Group 9)
 
-A Java command-line student records system built by our group for the CS4013 Software Development Project at the University of Limerick. It stores its data in CSV files and is based on the UL Student Records System project brief and the University of Limerick *Handbook of Academic Regulations and Procedures 2026/27*.
+A Java command-line student records system built by Group 9 for the CS4013 Software Development Project at the University of Limerick. It stores its data in CSV files and is based on the UL Student Records System project brief and the University of Limerick *Handbook of Academic Regulations and Procedures 2026/27*.
 
 **Scope:** undergraduate taught programmes and taught postgraduate programmes. The system calculates QCA, produces transcripts and identifies students who do not meet the minimum performance standard. Award classification, progression recommendations, examination-board decisions and research programmes are out of scope.
 
@@ -39,6 +39,21 @@ data/                         CSV reference data and test records
 docs/                         design, CRC cards, assumptions and logs
 scripts/                      build, run, test and Javadoc scripts
 ```
+
+## Submission contents
+
+| Deliverable (project brief) | Where |
+|---|---|
+| CRC cards | `docs/CRC_CARDS.md` |
+| UML class diagram | `docs/uml/class-diagram.png` (source `docs/uml/class-diagram.mmd`) |
+| Javadoc | `docs/javadoc/index.html` |
+| Help file (how to run) | `docs/HELP.md` |
+| Source code, one class per file | `src/main/java/ie/ul/records/`, tests in `src/test/java/ie/ul/records/` |
+| CSV files with test data | `data/` |
+| GitHub repository | <https://github.com/PatrickRymTECH/CS4013-Group-Project> |
+| Contributions document | `docs/templates/CS4013TeamContributions2627.xlsx` |
+| Generative AI declaration | `docs/genai-forms/` (Part A for the group; Part B and C for each member); working log in `docs/GENAI_LOG.md` |
+| Assumptions and design | `docs/ASSUMPTIONS.md`, `docs/DESIGN.md` |
 
 ## Read the design first
 
